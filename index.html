@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Активні парки: прототип застосунку</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #e9edef;
+    --ink: #26303b;
+    --muted: #66717d;
+    --line: #d3d9dd;
+    --card: #ffffff;
+    --accent: #1ebdc1;
+    --frame: #15171a;
+    --frame-edge: #3b3f45;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.4 var(--ui);
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .panel {
+    height: 100vh;
+    overflow-y: auto;
+    padding: 28px 20px 32px 24px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .brand img { display: block; width: 126px; height: 44px; }
+  .sub { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  .label { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 400; }
+
+  .kits { display: grid; gap: 2px; margin-left: -10px; }
+  .kit {
+    all: unset;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    align-items: center;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .kit span:first-child { color: var(--muted); }
+  .kit:hover { background: rgba(255, 255, 255, .55); }
+  .kit[aria-checked="true"] { background: var(--card); box-shadow: 0 0 0 1px var(--line); font-weight: 600; }
+  .kit[aria-checked="true"] span:first-child { color: var(--ink); }
+
+  .screens { margin-left: -10px; }
+  .group + .group { margin-top: 16px; }
+  .group h3 { margin: 0 0 2px 10px; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .scr {
+    all: unset;
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .scr:hover { background: rgba(255, 255, 255, .55); }
+  .scr[aria-current="page"] { font-weight: 600; }
+  .scr[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .kit:focus-visible, .scr:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  main { position: relative; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+  .fit { position: relative; }
+  .device { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: var(--frame); }
+  .device::before, .device::after { content: ""; position: absolute; width: 4px; border-radius: 2px; background: var(--frame-edge); }
+  .iphone { width: 414px; height: 868px; padding: 12px; border-radius: 62px; box-shadow: 0 0 0 2px var(--frame-edge), 0 30px 70px rgba(18, 28, 38, .28); }
+  .iphone::before { left: -5px; top: 176px; height: 96px; }
+  .iphone::after { right: -5px; top: 228px; height: 116px; }
+  .android { width: 410px; height: 864px; padding: 10px; border-radius: 44px; box-shadow: 0 0 0 2px var(--frame-edge), 0 30px 70px rgba(18, 28, 38, .28); }
+  .android::before { right: -5px; top: 150px; height: 64px; }
+  .android::after { right: -5px; top: 250px; height: 120px; }
+
+  .screen { position: relative; width: 390px; height: 844px; overflow: hidden; border-radius: 50px; background: #fff; }
+  .android .screen { border-radius: 34px; }
+  iframe { position: absolute; inset: 0; width: 390px; height: 844px; border: 0; display: block; }
+  .status, .cam, .home { position: absolute; pointer-events: none; z-index: 2; }
+  .status {
+    left: 0; right: 0; top: 0;
+    height: 54px;
+    padding: 0 32px 0 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 600 16px/1 var(--ui);
+    color: #000;
+  }
+  .status svg { display: block; fill: currentColor; }
+  .icons { display: flex; gap: 6px; align-items: center; }
+  .cam { top: 11px; left: 50%; width: 122px; height: 35px; margin-left: -61px; border-radius: 18px; background: #000; }
+  .home { left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #000; }
+  .android .status { height: 38px; padding: 0 22px 0 28px; font: 500 14px/1 Roboto, var(--ui); }
+  .android .cam { top: 13px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; }
+  .android .home { width: 108px; height: 4px; margin-left: -54px; bottom: 9px; border-radius: 2px; }
+  .iphone .for-android, .android .for-iphone { display: none; }
+  .on-dark .status { color: #fff; }
+  .on-dark .home { background: #fff; }
+
+  .mbar { display: none; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* On a phone: no frame, the screen fills the width and the page scrolls. */
+  @media (max-width: 700px) {
+    body { display: block; height: auto; overflow: auto; }
+    .panel { display: none; }
+    .mbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .mbar select {
+      width: 100%;
+      height: 40px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink);
+      font: 16px var(--ui);
+    }
+    main { height: auto; display: block; }
+    .fit { margin: 0 auto; }
+    .device, .iphone, .android { width: auto; height: auto; padding: 0; border-radius: 0; box-shadow: none; background: none; }
+    .device::before, .device::after, .status, .cam, .home { display: none; }
+    .screen, .android .screen { border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<aside class="panel">
+  <div>
+    <a class="brand" href="./"><img src="screens/img/ap-logo.svg" alt="Активні парки" width="126" height="44"></a>
+    <p class="sub">Клікабельний прототип застосунку</p>
+  </div>
+  <section>
+    <h2 class="label" id="kits-label">Напрям дизайну</h2>
+    <div class="kits" role="radiogroup" aria-labelledby="kits-label" id="kits"></div>
+  </section>
+  <section>
+    <h2 class="label">Екрани</h2>
+    <nav class="screens" id="screens" aria-label="Екрани"></nav>
+  </section>
+</aside>
+
+<div class="mbar">
+  <label><span class="vh">Напрям дизайну</span><select id="mkit"></select></label>
+  <label><span class="vh">Екран</span><select id="mscr"></select></label>
+</div>
+
+<main>
+  <div class="fit" id="fit">
+    <div class="device iphone" id="device">
+      <div class="screen">
+        <iframe id="app" title="Екран застосунку"></iframe>
+        <div class="cam"></div>
+        <div class="status for-android" aria-hidden="true">
+          <span>9:41</span>
+          <span class="icons">
+            <svg width="16" height="13" viewBox="0 0 16 13"><path d="M8 13 0 3.6a12 12 0 0 1 16 0Z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 13 13"><path d="M13 0v13H0Z"/></svg>
+            <svg width="9" height="14" viewBox="0 0 9 14"><rect x="2.5" y="0" width="4" height="2" rx=".6"/><rect x="0" y="1.5" width="9" height="12.5" rx="1.6"/></svg>
+          </span>
+        </div>
+        <div class="status for-iphone" aria-hidden="true">
+          <span>9:41</span>
+          <span class="icons">
+            <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.5 8.5 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.6c-.4-.4-.9-.6-1.5-.6Z"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" opacity="0.4"/></svg>
+          </span>
+        </div>
+        <div class="home"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const KITS = [
+    { id: 'c', p: 'C', letter: 'В', name: 'Ясність', device: 'iphone' },
+    { id: 'ios', p: 'IOS', letter: 'Д', name: 'Нативний iOS', device: 'iphone' },
+    { id: 'android', p: 'AND', letter: 'Е', name: 'Нативний Android', device: 'android' },
+    { id: 'flow', p: 'FLOW', letter: 'Є', name: 'Течія', device: 'iphone' },
+  ];
+  const GROUPS = [
+    { title: '', items: [['Home', 'Головна'], ['Home2', 'Головна, варіант 2'], ['Blogs', 'Блоги та відео']] },
+    { title: 'Тренування в клубі', items: [['Clubs', 'Тренування у клубах'], ['Schedule', 'Розклад'], ['Calendar', 'Календар'], ['Map', 'Мапа'], ['Club', 'Клуб'], ['Event', 'Заняття клубу']] },
+    { title: 'Персональні тренування', items: [['Personal', 'Персональні тренування'], ['Videos', 'Відеотренування'], ['Locations', 'Локації'], ['Start', 'Розпочати тренування'], ['Workout', 'Тренування']] },
+    { title: 'Темна тема', only: ['ios', 'android'], items: [['EventDark', 'Заняття клубу'], ['WorkoutDark', 'Тренування']] },
+  ];
+
+  const $ = (s) => document.querySelector(s);
+  const app = $('#app');
+  const device = $('#device');
+  const fit = $('#fit');
+  const mkit = $('#mkit');
+  const mscr = $('#mscr');
+  const phone = matchMedia('(max-width: 700px)');
+  let kit = KITS[0];
+  let screen = 'Home';
+
+  const groupsFor = (k) => GROUPS.filter((g) => !g.only || g.only.includes(k.id));
+  const has = (k, s) => groupsFor(k).some((g) => g.items.some(([id]) => id === s));
+
+  // Panel and phone menus
+  for (const k of KITS) {
+    const b = document.createElement('button');
+    b.className = 'kit';
+    b.setAttribute('role', 'radio');
+    b.dataset.kit = k.id;
+    b.innerHTML = `<span>${k.letter}</span><span>${k.name}</span>`;
+    b.onclick = () => go(k.id, screen);
+    $('#kits').append(b);
+    mkit.append(new Option(`${k.letter}. ${k.name}`, k.id));
+  }
+  for (const g of GROUPS) {
+    const box = document.createElement('div');
+    box.className = 'group';
+    if (g.only) box.dataset.only = g.only.join(' ');
+    if (g.title) box.innerHTML = `<h3>${g.title}</h3>`;
+    for (const [id, name] of g.items) {
+      const b = document.createElement('button');
+      b.className = 'scr';
+      b.dataset.scr = id;
+      b.textContent = name;
+      b.onclick = () => go(kit.id, id);
+      box.append(b);
+    }
+    $('#screens').append(box);
+  }
+  mkit.onchange = () => go(mkit.value, screen);
+  mscr.onchange = () => go(kit.id, mscr.value);
+
+  function sync() {
+    for (const b of document.querySelectorAll('.kit')) b.setAttribute('aria-checked', String(b.dataset.kit === kit.id));
+    for (const g of document.querySelectorAll('.group[data-only]')) g.hidden = !g.dataset.only.split(' ').includes(kit.id);
+    for (const b of document.querySelectorAll('.scr')) {
+      if (b.dataset.scr === screen) {
+        b.setAttribute('aria-current', 'page');
+        if (!phone.matches) b.scrollIntoView({ block: 'nearest' });
+      } else b.removeAttribute('aria-current');
+    }
+    mkit.value = kit.id;
+    mscr.textContent = '';
+    for (const g of groupsFor(kit)) {
+      const box = g.title ? document.createElement('optgroup') : mscr;
+      if (g.title) { box.label = g.title; mscr.append(box); }
+      for (const [id, name] of g.items) box.append(new Option(name, id));
+    }
+    mscr.value = screen;
+    history.replaceState(null, '', `#${kit.id}/${screen}`);
+  }
+
+  function layout() {
+    const small = phone.matches;
+    const w = small ? 390 : kit.device === 'android' ? 410 : 414;
+    const h = small ? 844 : kit.device === 'android' ? 864 : 868;
+    const main = $('main');
+    const s = small
+      ? Math.min(1, innerWidth / w)
+      : Math.min(1, (main.clientWidth - 48) / w, (main.clientHeight - 48) / h);
+    fit.style.width = `${w * s}px`;
+    fit.style.height = `${h * s}px`;
+    device.style.transform = `scale(${s})`;
+  }
+
+  function go(kitId, scr) {
+    kit = KITS.find((k) => k.id === kitId) || KITS[0];
+    screen = has(kit, scr) ? scr : 'Home';
+    device.className = `device ${kit.device}`;
+    app.src = `screens/${kit.p}-${screen}.dc.html`;
+    sync();
+    layout();
+  }
+
+  // Taps inside the phone move between screens; the panel follows.
+  app.addEventListener('load', () => {
+    let file = '';
+    try { file = app.contentWindow.location.pathname.split('/').pop(); } catch (e) { return; }
+    const m = file.match(/^([A-Z]+)-(\w+)\.dc\.html$/);
+    const k = m && KITS.find((x) => x.p === m[1]);
+    if (k) { kit = k; screen = m[2]; sync(); }
+    // Light status bar over dark screens
+    let dark = false;
+    try {
+      const el = app.contentDocument.querySelector('#dc-root > div');
+      const rgb = getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number);
+      dark = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] < 110;
+    } catch (e) {}
+    device.classList.toggle('on-dark', dark);
+  });
+
+  addEventListener('resize', layout);
+  phone.addEventListener('change', layout);
+  addEventListener('hashchange', () => {
+    const [k, s] = location.hash.slice(1).split('/');
+    if (k !== kit.id || s !== screen) go(k, s);
+  });
+
+  const [k0, s0] = location.hash.slice(1).split('/');
+  go(k0, s0 || 'Home');
+</script>
+</body>
+</html>

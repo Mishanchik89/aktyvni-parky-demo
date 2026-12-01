@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Д. iOS: розклад занять</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:#1c5440}a:hover{color:#123a2c}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #f2f2f7; color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 17px; line-height: 22px">
+  <div style="padding: 54px 16px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: flex-end">
+      <button style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1c5440; font-family: inherit; font-size: 17px">Рівне</button>
+    </div>
+    <h1 style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: 0.01em">Розклад</h1>
+    <label style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 8px; border-radius: 10px; background: #e3e3e8; color: #6c6c70">
+      <svg viewBox="0 0 256 256" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+      <input aria-label="Пошук занять" placeholder="Пошук занять" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 17px; color: #000000">
+    </label>
+    <div role="group" aria-label="Аудиторія" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 2px; border-radius: 9px; background: #e3e3e8">
+      <button aria-pressed="true" style="height: 30px; border: 0; border-radius: 7px; background: #ffffff; box-shadow: 0 3px 8px rgba(0,0,0,0.12), 0 3px 1px rgba(0,0,0,0.04); color: #000000; font-family: inherit; font-size: 13px; font-weight: 600">Усі</button>
+      <button style="height: 30px; border: 0; border-radius: 7px; background: transparent; color: #000000; font-family: inherit; font-size: 13px">Діти</button>
+      <button style="height: 30px; border: 0; border-radius: 7px; background: transparent; color: #000000; font-family: inherit; font-size: 13px">Дорослі</button>
+      <button style="height: 30px; border: 0; border-radius: 7px; background: transparent; color: #000000; font-family: inherit; font-size: 13px">Ветерани</button>
+    </div>
+  </div>
+
+  <div style="padding: 20px 16px 0; display: flex; flex-direction: column; gap: 6px">
+    <span style="padding-left: 16px; color: #6c6c70; font-size: 13px; line-height: 18px">Середа, 25 листопада</span>
+    <div style="background: #ffffff; border-radius: 24px; overflow: hidden">
+      <div style="padding: 12px 16px; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; border-bottom: 0.5px solid #c6c6c8">
+        <span style="font-weight: 600; font-variant-numeric: tabular-nums">08:00</span>
+        <span style="min-width: 0">Ранкова зарядка<br><span style="color: #6c6c70; font-size: 15px; line-height: 20px">Гідропарк, дорослі, вільно 6 з 20</span></span>
+        <button data-go="IOS-Event.dc.html" style="height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(28,84,64,0.12); color: #1c5440; font-family: inherit; font-size: 15px; font-weight: 600">Записатися</button>
+      </div>
+      <div style="padding: 12px 16px; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; border-bottom: 0.5px solid #c6c6c8">
+        <span style="font-weight: 600; font-variant-numeric: tabular-nums">11:00</span>
+        <span style="min-width: 0">Адаптивна гімнастика<br><span style="color: #6c6c70; font-size: 15px; line-height: 20px">Парк Шевченка, ветерани й ветеранки, доступно на візку</span></span>
+        <button data-go="IOS-Event.dc.html" style="height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(28,84,64,0.12); color: #1c5440; font-family: inherit; font-size: 15px; font-weight: 600">Записатися</button>
+      </div>
+      <div style="padding: 12px 16px; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center">
+        <span style="font-weight: 600; font-variant-numeric: tabular-nums">16:00</span>
+        <span style="min-width: 0">Рухливі ігри<br><span style="color: #6c6c70; font-size: 15px; line-height: 20px">Парк Молоді, діти 6–9 років</span></span>
+        <span style="display: inline-flex; align-items: center; gap: 4px; color: #1c5440; font-size: 15px; font-weight: 600"><svg viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Марія</span>
+      </div>
+    </div>
+    <span style="padding: 0 16px; color: #6c6c70; font-size: 13px; line-height: 18px">Дітей записуйте з їхніх профілів у розділі «Профіль».</span>
+  </div>
+
+  <nav aria-label="Основне меню" style="position: absolute; left: 16px; right: 16px; bottom: 28px; height: 62px; border-radius: 31px; background: rgba(255,255,255,0.78); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 8px 28px rgba(0,0,0,0.12), inset 0 0 0 0.5px rgba(0,0,0,0.08); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 4px; box-sizing: border-box">
+    <a href="IOS-Home.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 27px; color: #3a3a3c; text-decoration: none; font-size: 11px; line-height: 13px; font-weight: 500"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H48V120l80-80,80,80Z"/></svg>Головна</a>
+    <a href="IOS-Schedule.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 27px; background: rgba(0,0,0,0.06); color: #1c5440; text-decoration: none; font-size: 11px; line-height: 13px; font-weight: 600"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z"/></svg>Розклад</a>
+    <a href="IOS-Map.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 27px; color: #3a3a3c; text-decoration: none; font-size: 11px; line-height: 13px; font-weight: 500"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/></svg>Мапа</a>
+    <a href="IOS-Clubs.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 27px; color: #3a3a3c; text-decoration: none; font-size: 11px; line-height: 13px; font-weight: 500"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>Клуби</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 27px; color: #3a3a3c; text-decoration: none; font-size: 11px; line-height: 13px; font-weight: 500"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg>Профіль</a>
+  </nav>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

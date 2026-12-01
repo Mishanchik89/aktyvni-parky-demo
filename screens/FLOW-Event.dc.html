@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: заняття клубу</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:#0b627c}a:hover{color:#084b5f}
+.fl-press{transition:transform 140ms ease-out}
+.fl-press:active{transform:scale(0.96);transition:transform 60ms ease-out}
+.fl-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:26px;color:#53636b;text-decoration:none;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.01em}
+.fl-tab:hover{color:#0f1c22}
+.fl-tab-on,.fl-tab-on:hover{background:rgba(11,98,124,0.10);color:#0b627c}
+.fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
+.fl-glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.9),inset 0 0 0 0.5px rgba(15,28,34,0.08),0 10px 30px rgba(15,28,34,0.14)}
+@media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}}
+@media (prefers-reduced-transparency: reduce){.fl-glass{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
+.flev-cta{width:100%;height:52px;border:0;border-radius:26px;background:#0b627c;color:#ffffff;font-family:inherit;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em;cursor:pointer}
+.flev-sec{width:100%;height:48px;border:0;border-radius:24px;background:#edf1f2;color:#0b627c;font-family:inherit;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em;cursor:pointer}
+.flev-undo{height:36px;padding:0 4px;border:0;background:transparent;color:#53636b;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.flev-undo:hover{color:#0f1c22}
+</style>
+</helmet>
+<div class="fl-root" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0f1c22; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 24px">
+
+  <div ref="{{ bgRef }}" style="position: absolute; inset: 0; overflow: hidden; background: #edf1f2; border-radius: 28px; transform-origin: 50% 0; transform: translate3d(0,10px,0) scale(0.92)">
+    <svg viewBox="0 0 390 260" width="390" height="260" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+      <rect width="390" height="260" fill="#e6e9e4"></rect>
+      <path d="M40 70 C90 30 300 28 350 84 C384 124 372 214 316 236 C250 262 110 258 66 222 C26 190 10 110 40 70Z" fill="#d3e5d2"></path>
+      <path d="M140 92 C180 64 262 72 282 110 C300 146 270 182 220 188 C170 194 130 170 126 138 C124 118 128 102 140 92Z" fill="#b9d6e1"></path>
+      <path d="M112 196 C88 170 86 110 122 82 C164 50 270 54 302 100 C330 142 310 196 256 212 C210 226 150 228 112 196Z" stroke="#0b627c" stroke-width="3" fill="none"></path>
+    </svg>
+    <div style="position: absolute; left: 0; right: 0; top: 236px; bottom: 0; background: #edf1f2; border-radius: 28px 28px 0 0; padding: 20px 20px 0">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <span aria-hidden="true" style="width: 56px; height: 56px; flex: none; border-radius: 18px; background: #0b627c; color: #ffffff; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center">Л</span>
+        <div>
+          <div style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.016em">Клуб «Липа»</div>
+          <div style="font-size: 15px; line-height: 20px; color: #53636b">Скандинавська ходьба, 34 учасники</div>
+        </div>
+      </div>
+      <sc-if value="{{ closed }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 10px">
+          <button class="flev-cta fl-press" onClick="{{ reopen }}">Відкрити заняття знову</button>
+          <a href="FLOW-Club.dc.html" style="align-self: center; padding: 8px; font-size: 15px; font-weight: 600; text-decoration: none">Перейти на сторінку клубу</a>
+          <p style="margin: 8px 0 0; font-size: 13px; line-height: 18px; color: #53636b; letter-spacing: 0.006em; text-align: center">Панель заняття закривається жестом донизу і повертається тим самим шляхом.</p>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  <div ref="{{ scrimRef }}" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(15,28,34,0.36); pointer-events: none"></div>
+
+  <section ref="{{ sheetRef }}" role="dialog" aria-label="Заняття клубу" style="position: absolute; left: 0; right: 0; top: 194px; height: 790px; box-sizing: border-box; background: #ffffff; border-radius: 28px 28px 0 0; box-shadow: 0 -12px 40px rgba(15,28,34,0.2); touch-action: none; user-select: none; -webkit-user-select: none; transform: translate3d(0,0,0)">
+    <span aria-hidden="true" style="display: block; width: 36px; height: 5px; margin: 8px auto 0; border-radius: 3px; background: #c4ccd0"></span>
+    <div style="padding: 6px 16px 0 20px; display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 15px; line-height: 20px; font-weight: 600; color: #0b627c; letter-spacing: -0.004em">Клуб «Липа»</span>
+      <button aria-label="Закрити" onClick="{{ close }}" style="width: 36px; height: 36px; border: 0; border-radius: 999px; background: #edf1f2; color: #53636b; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+    </div>
+    <div style="padding: 4px 20px 0; display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.016em">Скандинавська ходьба</h1>
+
+      <div style="margin-top: 16px; background: #edf1f2; border-radius: 24px; padding: 4px 0">
+        <div style="display: flex; gap: 14px; padding: 11px 16px; align-items: flex-start"><span style="color: #0b627c; display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"></path></svg></span><span><span style="display: block; font-size: 17px; line-height: 22px">Сьогодні, середа 25 листопада</span><span style="display: block; font-size: 15px; line-height: 20px; color: #53636b; font-variant-numeric: tabular-nums">08:00–09:30</span></span></div>
+        <div style="display: flex; gap: 14px; padding: 11px 16px; align-items: flex-start"><span style="color: #0b627c; display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"></path></svg></span><span><span style="display: block; font-size: 17px; line-height: 22px">Гідропарк, головний вхід</span><span style="display: block; font-size: 15px; line-height: 20px; color: #53636b">Коло навколо озера, 4,8 км</span></span></div>
+        <div style="display: flex; gap: 14px; padding: 11px 16px; align-items: flex-start"><span style="color: #0b627c; display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"></path></svg></span><span><span style="display: block; font-size: 17px; line-height: 22px">Тренерка Ірина Мельник</span><span style="display: block; font-size: 15px; line-height: 20px; color: #53636b">Палиці видасть на місці</span></span></div>
+      </div>
+
+      <div style="margin-top: 20px; padding: 0 4px">
+        <div style="display: flex; justify-content: space-between; font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums"><span>{{ countText }}</span><span style="color: #53636b">{{ leftText }}</span></div>
+        <div aria-hidden="true" style="margin-top: 8px; height: 6px; border-radius: 3px; background: #e1eef2; overflow: hidden"><span ref="{{ barRef }}" style="display: block; height: 6px; border-radius: 3px; background: #0b627c; transform-origin: 0 50%; transform: scaleX(0.72)"></span></div>
+      </div>
+    </div>
+
+    <div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; flex-direction: column; gap: 10px">
+      <sc-if value="{{ notJoined }}" hint-placeholder-val="{{ true }}">
+        <button class="flev-cta fl-press" onClick="{{ join }}">Записатися</button>
+      </sc-if>
+      <sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="min-height: 52px; box-sizing: border-box; padding: 6px 8px 6px 16px; border-radius: 26px; background: #e1eef2; display: flex; align-items: center; gap: 8px">
+          <span style="color: #0b627c; display: flex"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></span>
+          <span style="flex: 1; font-size: 15px; line-height: 20px"><strong style="font-weight: 600; color: #0b627c">Ви записані.</strong> Нагадаємо о 07:00.</span>
+          <button class="flev-undo" onClick="{{ unjoin }}">Скасувати</button>
+        </div>
+      </sc-if>
+      <button class="flev-sec fl-press" aria-pressed="{{ inCal }}" onClick="{{ toggleCal }}">{{ calLabel }}</button>
+    </div>
+  </section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  
+  reducedMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  // Apple-style spring: damping ratio + response (s). mass 1, stiffness (2π/response)², damping 4π·ζ/response.
+  // Always animates from the current (presentation) value, keeps velocity on re-target, so it can be interrupted.
+  springOf(value, onUpdate, precision) {
+    const self = this;
+    const s = { x: value, v: 0, target: value, k: 0, c: 0, raf: 0, last: 0, p: precision || 0.5 };
+    const step = (now) => {
+      const dt = Math.min(0.064, Math.max(0.001, (now - s.last) / 1000));
+      s.last = now;
+      const n = Math.ceil(dt / 0.004), h = dt / n;
+      for (let i = 0; i < n; i++) {
+        const a = -s.k * (s.x - s.target) - s.c * s.v;
+        s.v += a * h;
+        s.x += s.v * h;
+      }
+      if (Math.abs(s.v) < s.p * 4 && Math.abs(s.x - s.target) < s.p) {
+        s.x = s.target; s.v = 0; s.raf = 0; onUpdate(s.x, true); return;
+      }
+      onUpdate(s.x, false);
+      s.raf = requestAnimationFrame(step);
+    };
+    s.to = (target, opts) => {
+      const o = opts || {};
+      const response = o.response || 0.35;
+      const damping = o.damping == null ? 1 : o.damping;
+      if (o.velocity != null) s.v = o.velocity;
+      s.target = target;
+      const w = 2 * Math.PI / response;
+      s.k = w * w;
+      s.c = 2 * damping * w;
+      if (self.reducedMotion()) { s.set(target); return; }
+      if (!s.raf) { s.last = performance.now(); s.raf = requestAnimationFrame(step); }
+    };
+    s.stop = () => { if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0; };
+    s.set = (x) => { s.stop(); s.x = x; s.v = 0; s.target = x; onUpdate(x, true); };
+    (this._springs = this._springs || []).push(s);
+    return s;
+  }
+  stopAll() { (this._springs || []).forEach((s) => s.stop()); }
+  // Velocity from the last ~100 ms of pointer samples, px/s
+  velTracker() {
+    const h = [];
+    return {
+      add(y, t) { h.push([y, t]); while (h.length > 2 && t - h[0][1] > 100) h.shift(); },
+      vel(now) {
+        if (h.length < 2) return 0;
+        if (now != null && now - h[h.length - 1][1] > 80) return 0; // finger rested before release
+        const a = h[0], b = h[h.length - 1];
+        const dt = (b[1] - a[1]) / 1000;
+        return dt > 0.004 ? (b[0] - a[0]) / dt : 0;
+      },
+      reset() { h.length = 0; }
+    };
+  }
+  // Apple's momentum projection (Designing Fluid Interfaces): where a flick would come to rest
+  project(v, d) { d = d || 0.998; return (v / 1000) * d / (1 - d); }
+  // Rubber-banding past a boundary
+  rubber(over, dim) { const c = 0.55; return (over * dim * c) / (dim + c * Math.abs(over)); }
+  st(key, def) { const s = this.state; return s && s[key] !== undefined ? s[key] : def; }
+
+  init() {
+    if (this._ready) return;
+    this._ready = true;
+    this.H = 790;
+    this.vt = this.velTracker();
+    this.sy = this.springOf(0, (y, done) => this.applySheet(y, done), 0.5);
+    this.bar = this.springOf(18, (f) => { if (this.barEl) this.barEl.style.transform = 'scaleX(' + (f / 25).toFixed(4) + ')'; }, 0.002);
+    this.onDown = this.onDown.bind(this);
+    this.onMove = this.onMove.bind(this);
+    this.onUp = this.onUp.bind(this);
+    this.sheetRef = (el) => {
+      if (el === this.sheetEl) return;
+      if (this.sheetEl) this.unbind(this.sheetEl);
+      this.sheetEl = el;
+      if (el) { this.bind(el); this.applySheet(this.sy.x, false); }
+    };
+    this.bgRef = (el) => { this.bgEl = el; if (el) this.applySheet(this.sy.x, false); };
+    this.scrimRef = (el) => { this.scrimEl = el; if (el) this.applySheet(this.sy.x, false); };
+    this.barRef = (el) => { this.barEl = el; if (el) el.style.transform = 'scaleX(' + (this.bar.x / 25).toFixed(4) + ')'; };
+  }
+  bind(el) {
+    el.addEventListener('pointerdown', this.onDown);
+    el.addEventListener('pointermove', this.onMove);
+    el.addEventListener('pointerup', this.onUp);
+    el.addEventListener('pointercancel', this.onUp);
+  }
+  unbind(el) {
+    el.removeEventListener('pointerdown', this.onDown);
+    el.removeEventListener('pointermove', this.onMove);
+    el.removeEventListener('pointerup', this.onUp);
+    el.removeEventListener('pointercancel', this.onUp);
+  }
+  componentWillUnmount() {
+    this.stopAll();
+    if (this.sheetEl) this.unbind(this.sheetEl);
+  }
+  // The page behind is pushed back and dimmed in proportion to how open the sheet is
+  applySheet(y, done) {
+    const p = this.clamp(y / this.H, 0, 1);
+    if (this.sheetEl) this.sheetEl.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+    if (this.bgEl) {
+      this.bgEl.style.transform = 'translate3d(0,' + (10 * (1 - p)).toFixed(2) + 'px,0) scale(' + (0.92 + 0.08 * p).toFixed(4) + ')';
+      this.bgEl.style.borderRadius = (28 * (1 - p)).toFixed(1) + 'px';
+    }
+    if (this.scrimEl) this.scrimEl.style.opacity = String(1 - p);
+    if (done) {
+      const closed = y >= this.H - 1;
+      if (closed !== this.st('closed', false)) this.setState({ closed: closed });
+    }
+  }
+  onDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    this.drag = { id: e.pointerId, y0: e.clientY, s0: this.sy.x, active: false };
+    this.wasMoving = this.sy.raf !== 0;
+    this.sy.stop();
+    this.vt.reset();
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onMove(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.active) {
+      if (Math.abs(e.clientY - d.y0) < 10) return;
+      d.active = true;
+      d.y0 = e.clientY;
+      d.s0 = this.sy.x;
+      try { this.sheetEl.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const raw = d.s0 + e.clientY - d.y0;
+    this.sy.set(raw < 0 ? -this.rubber(-raw, 844) : raw);
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onUp(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    this.drag = null;
+    if (!d.active) {
+      if (this.wasMoving) this.sy.to(this.sy.target, { damping: 1, response: 0.35 });
+      return;
+    }
+    const v = this.vt.vel(e.timeStamp);
+    const rest = this.sy.x + this.project(v);
+    if (rest > this.H * 0.4) this.sy.to(this.H, { damping: 1, response: 0.35, velocity: v });
+    else this.sy.to(0, Math.abs(v) > 500 ? { damping: 0.8, response: 0.3, velocity: v } : { damping: 1, response: 0.35, velocity: v });
+  }
+  renderVals() {
+    this.init();
+    const joined = this.st('joined', false);
+    const n = joined ? 19 : 18;
+    const left = 25 - n;
+    return {
+      sheetRef: this.sheetRef, bgRef: this.bgRef, scrimRef: this.scrimRef, barRef: this.barRef,
+      closed: this.st('closed', false),
+      close: () => this.sy.to(this.H, { damping: 1, response: 0.35 }),
+      reopen: () => { this.setState({ closed: false }); this.sy.to(0, { damping: 1, response: 0.42 }); },
+      joined: joined, notJoined: !joined,
+      inCal: this.st('cal', false),
+      calLabel: this.st('cal', false) ? 'Додано в календар' : 'Додати в календар',
+      toggleCal: () => this.setState({ cal: !this.st('cal', false) }),
+      join: () => { this.setState({ joined: true }); this.bar.to(19, { damping: 1, response: 0.4 }); },
+      unjoin: () => { this.setState({ joined: false }); this.bar.to(18, { damping: 1, response: 0.4 }); },
+      countText: 'Записалися ' + n + ' з 25',
+      leftText: left + ' ' + (left === 1 ? 'місце' : (left >= 2 && left <= 4 ? 'місця' : 'місць'))
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

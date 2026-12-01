@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: мапа</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:#0b627c}a:hover{color:#084b5f}
+.fl-press{transition:transform 140ms ease-out}
+.fl-press:active{transform:scale(0.96);transition:transform 60ms ease-out}
+.fl-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:26px;color:#53636b;text-decoration:none;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.01em}
+.fl-tab:hover{color:#0f1c22}
+.fl-tab-on,.fl-tab-on:hover{background:rgba(11,98,124,0.10);color:#0b627c}
+.fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
+.fl-glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.9),inset 0 0 0 0.5px rgba(15,28,34,0.08),0 10px 30px rgba(15,28,34,0.14)}
+@media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}}
+@media (prefers-reduced-transparency: reduce){.fl-glass{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
+.flmap-q::placeholder{color:#53636b;opacity:1}
+.fl-pin{position:absolute;width:44px;height:52px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;transform-origin:50% 44px;transition:transform 220ms cubic-bezier(.2,.8,.2,1)}
+.fl-pin-tail{position:absolute;left:50%;top:30px;width:12px;height:12px;margin-left:-6px;background:#0b627c;transform:rotate(45deg);border-radius:0 0 3px 0}
+.fl-pin-head{position:absolute;left:4px;top:0;width:36px;height:36px;border-radius:999px;background:#ffffff;color:#0b627c;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #0b627c,0 4px 10px rgba(15,28,34,0.22)}
+.fl-pin-on{transform:scale(1.18)}
+.fl-pin-on .fl-pin-head{background:#0b627c;color:#ffffff;box-shadow:0 0 0 3px #ffffff,0 6px 14px rgba(15,28,34,0.28)}
+.fl-route{opacity:0;transition:opacity 220ms ease}
+.fl-route-on{opacity:1}
+.fl-act{flex:1;height:56px;border:0;border-radius:16px;background:#edf1f2;color:#0b627c;font-family:inherit;font-size:13px;line-height:18px;font-weight:600;letter-spacing:0.006em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;cursor:pointer}
+</style>
+</helmet>
+<div class="fl-root" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #e6e9e4; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 24px">
+  <svg viewBox="0 0 390 844" width="390" height="844" aria-hidden="true" style="position: absolute; inset: 0">
+    <rect width="390" height="844" fill="#e6e9e4"/>
+    <g fill="#dadfd9">
+      <rect x="292" y="70" width="74" height="54" rx="6"/><rect x="186" y="58" width="44" height="58" rx="6"/><rect x="246" y="40" width="34" height="40" rx="6"/>
+      <rect x="18" y="476" width="62" height="42" rx="6"/><rect x="24" y="536" width="54" height="50" rx="6"/><rect x="96" y="548" width="44" height="42" rx="6"/>
+      <rect x="226" y="610" width="60" height="44" rx="6"/><rect x="40" y="640" width="70" height="60" rx="6"/><rect x="300" y="680" width="70" height="56" rx="6"/>
+    </g>
+    <path d="M96 214 C150 176 290 178 336 236 C372 282 360 388 310 430 C256 474 142 470 104 420 C70 376 60 252 96 214Z" fill="#d3e5d2"/>
+    <path d="M20 108 C60 88 140 94 160 128 C176 158 150 194 110 202 C70 210 26 194 18 158 C14 138 14 120 20 108Z" fill="#d3e5d2"/>
+    <path d="M262 470 C300 454 372 462 384 504 C394 544 362 584 318 588 C276 592 246 568 244 532 C242 504 248 480 262 470Z" fill="#d3e5d2"/>
+    <path d="M-20 700 C60 660 120 610 160 560 C196 512 210 470 250 452 C300 430 360 400 410 340" stroke="#b9d6e1" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M160 248 C196 222 262 228 280 262 C298 298 272 338 226 346 C182 354 146 330 142 298 C140 276 146 260 160 248Z" fill="#b9d6e1"/>
+    <g stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round">
+      <path d="M-10 462 C60 462 110 470 150 500 C200 540 250 620 400 640"/>
+      <path d="M236 -10 C236 70 240 140 252 186"/>
+      <path d="M150 854 C156 770 170 700 200 650"/>
+      <path d="M-10 250 L70 256"/>
+    </g>
+    <g stroke="#f7f9f5" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M150 360 C130 330 128 270 156 240 C190 208 266 212 294 252 C318 290 300 346 254 366 C218 380 180 380 150 360Z"/>
+      <path d="M104 420 C130 400 140 380 150 360"/>
+      <path d="M294 252 C316 232 330 230 336 236"/>
+    </g>
+    <path class="{{ routeHydro }}" d="M196 590 C190 540 172 474 162 424 C158 402 154 382 150 364" stroke="#0b627c" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+    <path class="{{ routeShev }}" d="M196 590 C180 500 122 424 104 336 C94 286 102 208 110 168" stroke="#0b627c" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+    <path class="{{ routeMol }}" d="M196 590 C230 590 276 570 314 548" stroke="#0b627c" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+    <g font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" text-anchor="middle">
+      <text x="246" y="410" font-size="13" font-weight="600" fill="#2c4a33" letter-spacing="0.01em">Гідропарк</text>
+      <text x="211" y="292" font-size="11" font-style="italic" fill="#245b6f" letter-spacing="0.02em">Басівкутське</text>
+      <text x="211" y="306" font-size="11" font-style="italic" fill="#245b6f" letter-spacing="0.02em">озеро</text>
+      <text x="92" y="222" font-size="12" font-weight="600" fill="#3f4f56" letter-spacing="0.01em">Парк Шевченка</text>
+      <text x="330" y="450" font-size="12" font-weight="600" fill="#3f4f56" letter-spacing="0.01em">Парк Молоді</text>
+    </g>
+  </svg>
+
+  <span role="img" aria-label="Ви тут" style="position: absolute; left: 176px; top: 570px; width: 40px; height: 40px; border-radius: 999px; background: rgba(11,98,124,0.18); display: flex; align-items: center; justify-content: center"><span style="width: 16px; height: 16px; border-radius: 999px; background: #0b627c; box-shadow: 0 0 0 3px #ffffff, 0 2px 6px rgba(15,28,34,0.3)"></span></span>
+
+  <button class="{{ pinHydro }}" aria-label="Гідропарк" aria-pressed="{{ hydroOn }}" onClick="{{ pickHydro }}" style="left: 128px; top: 316px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></svg></span></button>
+  <button class="{{ pinShev }}" aria-label="Парк Шевченка" aria-pressed="{{ shevOn }}" onClick="{{ pickShev }}" style="left: 88px; top: 106px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></svg></span></button>
+  <button class="{{ pinMol }}" aria-label="Парк Молоді" aria-pressed="{{ molOn }}" onClick="{{ pickMol }}" style="left: 294px; top: 496px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></svg></span></button>
+
+  <div ref="{{ searchRef }}" class="fl-glass" style="position: absolute; left: 16px; right: 16px; top: 56px; height: 48px; border-radius: 24px; display: flex; align-items: center; gap: 10px; padding: 0 16px; box-sizing: border-box; color: #53636b; z-index: 4">
+    <svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+    <label for="flmap-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Пошук на мапі</label>
+    <input id="flmap-q" class="flmap-q" type="search" placeholder="Парк, заняття чи клуб" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; color: #0f1c22; font-family: inherit; font-size: 17px; letter-spacing: -0.008em; outline-offset: 4px">
+  </div>
+
+  <button ref="{{ locRef }}" class="fl-glass" aria-label="Показати, де я" onClick="{{ showMe }}" style="position: absolute; right: 16px; top: 0; width: 48px; height: 48px; border: 0; border-radius: 999px; color: #0b627c; display: flex; align-items: center; justify-content: center; transform: translate3d(0,576px,0); z-index: 6; cursor: pointer"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M237.33,106.21,61.41,41l-.16-.05A16,16,0,0,0,40.9,61.25a1,1,0,0,0,.05.16l65.26,175.92A15.77,15.77,0,0,0,121.28,248h.3a15.77,15.77,0,0,0,15-11.29l.06-.2,21.84-78,78-21.84.2-.06a16,16,0,0,0,.62-30.38ZM149.84,144.3a8,8,0,0,0-5.54,5.54L121.3,232l-.06-.17L56,56l175.82,65.22.16.06Z"/></svg></button>
+
+  <section ref="{{ sheetRef }}" aria-label="Про парк" style="position: absolute; left: 0; right: 0; top: 0; height: 774px; box-sizing: border-box; background: #ffffff; border-radius: 28px 28px 0 0; box-shadow: 0 -0.5px 0 rgba(15,28,34,0.08), 0 -12px 40px rgba(15,28,34,0.16); transform: translate3d(0,640px,0); touch-action: none; user-select: none; -webkit-user-select: none; z-index: 10">
+    <button aria-label="Змінити висоту панелі" onClick="{{ cycle }}" style="display: block; margin: 0 auto; width: 88px; height: 26px; padding: 0; border: 0; background: transparent; cursor: grab"><span style="display: block; width: 36px; height: 5px; margin: 0 auto; border-radius: 3px; background: #c4ccd0"></span></button>
+    <div style="padding: 0 20px; display: flex; flex-direction: column">
+      <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.012em">{{ park.name }}</h2>
+      <div style="font-size: 15px; line-height: 20px; color: #53636b">{{ park.sub }}</div>
+
+      <div style="margin-top: 16px; display: flex; gap: 8px">
+        <button class="fl-act fl-press" aria-pressed="{{ routeOn }}" onClick="{{ toggleRoute }}"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg>{{ routeLabel }}</button>
+        <a class="fl-act fl-press" href="FLOW-Schedule.dc.html"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg>Розклад</a>
+        <a class="fl-act fl-press" href="FLOW-Club.dc.html"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>Клуби</a>
+      </div>
+
+      <h3 style="margin: 24px 0 8px; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.008em">{{ park.today }}</h3>
+      <div style="background: #edf1f2; border-radius: 20px; padding: 4px 0">
+        <sc-for list="{{ park.sessions }}" as="s" hint-placeholder-count="3">
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; padding: 10px 16px; align-items: baseline">
+            <span style="font-size: 17px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.008em">{{ s.t }}</span>
+            <span><span style="display: block; font-size: 17px; line-height: 22px">{{ s.title }}</span><span style="display: block; font-size: 13px; line-height: 18px; color: #53636b; letter-spacing: 0.006em">{{ s.meta }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+
+      <h3 style="margin: 24px 0 8px; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.008em">Клуби в цьому парку</h3>
+      <sc-if value="{{ park.hasClubs }}" hint-placeholder-val="{{ true }}">
+        <div style="background: #edf1f2; border-radius: 20px; padding: 4px 0">
+          <sc-for list="{{ park.clubs }}" as="c" hint-placeholder-count="2">
+            <a href="{{ c.href }}" style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; color: #0f1c22; text-decoration: none">
+              <span style="width: 36px; height: 36px; flex: none; border-radius: 12px; background: #0b627c; color: #ffffff; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ c.letter }}</span>
+              <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 17px; line-height: 22px">{{ c.name }}</span><span style="display: block; font-size: 13px; line-height: 18px; color: #53636b; letter-spacing: 0.006em">{{ c.meta }}</span></span>
+              <span style="color: #53636b"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ park.noClubs }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; font-size: 15px; line-height: 20px; color: #53636b">Тут поки немає клубу. Заняття проводять тренери міської програми.</p>
+      </sc-if>
+    </div>
+  </section>
+
+  <nav aria-label="Основне меню" class="fl-glass" style="position: absolute; left: 16px; right: 16px; bottom: 24px; height: 64px; box-sizing: border-box; padding: 6px; border-radius: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); z-index: 20"><a href="FLOW-Schedule.dc.html" class="fl-tab"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg>Заняття</a><a href="FLOW-Club.dc.html" class="fl-tab"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>Клуби</a><a href="FLOW-Map.dc.html" class="fl-tab fl-tab-on" aria-current="page"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM96,176a8,8,0,0,0-1.94.24L40,189.75V62.25L95.07,48.48l.93.46Zm120,17.75-55.07,13.77-.93-.46V80a8,8,0,0,0,1.94-.23L216,66.25Z"/></svg>Мапа</a><a href="FLOW-Workout.dc.html" class="fl-tab"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M152,88a32,32,0,1,0-32-32A32,32,0,0,0,152,88Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,40Zm67.31,100.68c-.61.28-7.49,3.28-19.67,3.28-13.85,0-34.55-3.88-60.69-20a169.31,169.31,0,0,1-15.41,32.34,104.29,104.29,0,0,1,31.31,15.81C173.92,186.65,184,207.35,184,232a8,8,0,0,1-16,0c0-41.7-34.69-56.71-54.14-61.85-.55.7-1.12,1.41-1.69,2.1-19.64,23.8-44.25,36.18-71.63,36.18A92.29,92.29,0,0,1,31.2,208,8,8,0,0,1,32.8,192c25.92,2.58,48.47-7.49,67-30,12.49-15.14,21-33.61,25.25-47C86.13,92.35,61.27,111.63,61,111.84A8,8,0,1,1,51,99.36c1.5-1.2,37.22-29,89.51,6.57,45.47,30.91,71.93,20.31,72.18,20.19a8,8,0,1,1,6.63,14.56Z"/></svg>Тренування</a></nav>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  
+  reducedMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  // Apple-style spring: damping ratio + response (s). mass 1, stiffness (2π/response)², damping 4π·ζ/response.
+  // Always animates from the current (presentation) value, keeps velocity on re-target, so it can be interrupted.
+  springOf(value, onUpdate, precision) {
+    const self = this;
+    const s = { x: value, v: 0, target: value, k: 0, c: 0, raf: 0, last: 0, p: precision || 0.5 };
+    const step = (now) => {
+      const dt = Math.min(0.064, Math.max(0.001, (now - s.last) / 1000));
+      s.last = now;
+      const n = Math.ceil(dt / 0.004), h = dt / n;
+      for (let i = 0; i < n; i++) {
+        const a = -s.k * (s.x - s.target) - s.c * s.v;
+        s.v += a * h;
+        s.x += s.v * h;
+      }
+      if (Math.abs(s.v) < s.p * 4 && Math.abs(s.x - s.target) < s.p) {
+        s.x = s.target; s.v = 0; s.raf = 0; onUpdate(s.x, true); return;
+      }
+      onUpdate(s.x, false);
+      s.raf = requestAnimationFrame(step);
+    };
+    s.to = (target, opts) => {
+      const o = opts || {};
+      const response = o.response || 0.35;
+      const damping = o.damping == null ? 1 : o.damping;
+      if (o.velocity != null) s.v = o.velocity;
+      s.target = target;
+      const w = 2 * Math.PI / response;
+      s.k = w * w;
+      s.c = 2 * damping * w;
+      if (self.reducedMotion()) { s.set(target); return; }
+      if (!s.raf) { s.last = performance.now(); s.raf = requestAnimationFrame(step); }
+    };
+    s.stop = () => { if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0; };
+    s.set = (x) => { s.stop(); s.x = x; s.v = 0; s.target = x; onUpdate(x, true); };
+    (this._springs = this._springs || []).push(s);
+    return s;
+  }
+  stopAll() { (this._springs || []).forEach((s) => s.stop()); }
+  // Velocity from the last ~100 ms of pointer samples, px/s
+  velTracker() {
+    const h = [];
+    return {
+      add(y, t) { h.push([y, t]); while (h.length > 2 && t - h[0][1] > 100) h.shift(); },
+      vel(now) {
+        if (h.length < 2) return 0;
+        if (now != null && now - h[h.length - 1][1] > 80) return 0; // finger rested before release
+        const a = h[0], b = h[h.length - 1];
+        const dt = (b[1] - a[1]) / 1000;
+        return dt > 0.004 ? (b[0] - a[0]) / dt : 0;
+      },
+      reset() { h.length = 0; }
+    };
+  }
+  // Apple's momentum projection (Designing Fluid Interfaces): where a flick would come to rest
+  project(v, d) { d = d || 0.998; return (v / 1000) * d / (1 - d); }
+  // Rubber-banding past a boundary
+  rubber(over, dim) { const c = 0.55; return (over * dim * c) / (dim + c * Math.abs(over)); }
+  st(key, def) { const s = this.state; return s && s[key] !== undefined ? s[key] : def; }
+
+  parks() {
+    return {
+      hydro: {
+        name: 'Гідропарк', sub: 'Парк, 1,2 км, 15 хв пішки', today: 'Сьогодні 3 заняття',
+        sessions: [
+          { t: '08:00', title: 'Ранкова зарядка', meta: 'дорослі, вільно 6 місць з 20' },
+          { t: '08:00', title: 'Скандинавська ходьба', meta: 'клуб «Липа», від головного входу' },
+          { t: '18:30', title: 'Біг для початківців', meta: 'клуб «Старт»' }
+        ],
+        clubs: [
+          { letter: 'Л', name: 'Клуб «Липа»', meta: 'скандинавська ходьба, 34 учасники', href: 'FLOW-Club.dc.html' },
+          { letter: 'С', name: 'Клуб «Старт»', meta: 'біг, 21 учасник', href: '#' }
+        ]
+      },
+      shev: {
+        name: 'Парк Шевченка', sub: 'Парк, 2,6 км, 32 хв пішки', today: 'Сьогодні 1 заняття',
+        sessions: [{ t: '11:00', title: 'Адаптивна гімнастика', meta: 'ветерани й ветеранки, доступно на візку' }],
+        clubs: []
+      },
+      mol: {
+        name: 'Парк Молоді', sub: 'Парк, 3,4 км, 41 хв пішки', today: 'Сьогодні 1 заняття',
+        sessions: [{ t: '16:00', title: 'Рухливі ігри', meta: 'діти 6–9 років' }],
+        clubs: []
+      }
+    };
+  }
+  init() {
+    if (this._ready) return;
+    this._ready = true;
+    this.TOP = 70; this.MID = 430; this.LOW = 640;
+    this.vt = this.velTracker();
+    this.sy = this.springOf(this.LOW, (y) => this.applySheet(y), 0.5);
+    this.onDown = this.onDown.bind(this);
+    this.onMove = this.onMove.bind(this);
+    this.onUp = this.onUp.bind(this);
+    this.sheetRef = (el) => {
+      if (el === this.sheetEl) return;
+      if (this.sheetEl) this.unbind(this.sheetEl);
+      this.sheetEl = el;
+      if (el) { this.bind(el); this.applySheet(this.sy.x); }
+    };
+    this.searchRef = (el) => { this.searchEl = el; if (el) this.applySheet(this.sy.x); };
+    this.locRef = (el) => { this.locEl = el; if (el) this.applySheet(this.sy.x); };
+  }
+  bind(el) {
+    el.addEventListener('pointerdown', this.onDown);
+    el.addEventListener('pointermove', this.onMove);
+    el.addEventListener('pointerup', this.onUp);
+    el.addEventListener('pointercancel', this.onUp);
+  }
+  unbind(el) {
+    el.removeEventListener('pointerdown', this.onDown);
+    el.removeEventListener('pointermove', this.onMove);
+    el.removeEventListener('pointerup', this.onUp);
+    el.removeEventListener('pointercancel', this.onUp);
+  }
+  componentWillUnmount() {
+    this.stopAll();
+    if (this.sheetEl) this.unbind(this.sheetEl);
+  }
+  // Everything that rides on the sheet is a function of one value, so it follows the finger 1:1
+  applySheet(y) {
+    if (this.sheetEl) this.sheetEl.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+    if (this.locEl) {
+      const o = this.clamp((y - 330) / 90, 0, 1);
+      this.locEl.style.transform = 'translate3d(0,' + (y - 64).toFixed(2) + 'px,0)';
+      this.locEl.style.opacity = String(o);
+      this.locEl.style.visibility = o < 0.02 ? 'hidden' : 'visible';
+    }
+    if (this.searchEl) {
+      const o = this.clamp((y - 110) / 150, 0, 1);
+      this.searchEl.style.opacity = String(o);
+      this.searchEl.style.visibility = o < 0.02 ? 'hidden' : 'visible';
+    }
+  }
+  band(y) {
+    if (y < this.TOP) return this.TOP - this.rubber(this.TOP - y, 844);
+    if (y > this.LOW) return this.LOW + this.rubber(y - this.LOW, 844);
+    return y;
+  }
+  onDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    this.drag = { id: e.pointerId, y0: e.clientY, s0: this.sy.x, active: false };
+    this.wasMoving = this.sy.raf !== 0;
+    this.sy.stop(); // grab the sheet mid-flight: it stays where it is on screen
+    this.vt.reset();
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onMove(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.active) {
+      if (Math.abs(e.clientY - d.y0) < 10) return; // hysteresis: a tap stays a tap
+      d.active = true;
+      d.y0 = e.clientY;
+      d.s0 = this.sy.x;
+      try { this.sheetEl.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    this.sy.set(this.band(d.s0 + e.clientY - d.y0));
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onUp(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    this.drag = null;
+    if (!d.active) {
+      if (this.wasMoving) this.sy.to(this.sy.target, { damping: 1, response: 0.35 });
+      return;
+    }
+    const v = this.vt.vel(e.timeStamp);
+    const rest = this.sy.x + this.project(v);
+    const stops = [this.TOP, this.MID, this.LOW];
+    const target = stops.reduce((a, b) => (Math.abs(b - rest) < Math.abs(a - rest) ? b : a));
+    const flick = Math.abs(v) > 500;
+    this.sy.to(target, flick ? { damping: 0.8, response: 0.3, velocity: v } : { damping: 1, response: 0.35, velocity: v });
+  }
+  cycle() {
+    const t = this.sy.target;
+    const next = t > this.MID + 1 ? this.MID : (t > this.TOP + 1 ? this.TOP : this.LOW);
+    this.sy.to(next, { damping: 1, response: 0.35 });
+  }
+  pick(id) {
+    this.setState({ park: id });
+    if (this.sy.target > this.MID + 1) this.sy.to(this.MID, { damping: 1, response: 0.35 });
+  }
+  renderVals() {
+    this.init();
+    const id = this.st('park', 'hydro');
+    const route = this.st('route', false);
+    const p = this.parks()[id];
+    const pin = (k) => (k === id ? 'fl-pin fl-pin-on' : 'fl-pin');
+    const rt = (k) => (route && k === id ? 'fl-route fl-route-on' : 'fl-route');
+    return {
+      sheetRef: this.sheetRef, searchRef: this.searchRef, locRef: this.locRef,
+      cycle: () => this.cycle(),
+      showMe: () => this.sy.to(this.LOW, { damping: 1, response: 0.35 }),
+      toggleRoute: () => this.setState({ route: !route }),
+      routeOn: route,
+      routeLabel: route ? 'Сховати' : 'Маршрут',
+      pickHydro: () => this.pick('hydro'), pickShev: () => this.pick('shev'), pickMol: () => this.pick('mol'),
+      pinHydro: pin('hydro'), pinShev: pin('shev'), pinMol: pin('mol'),
+      hydroOn: id === 'hydro', shevOn: id === 'shev', molOn: id === 'mol',
+      routeHydro: rt('hydro'), routeShev: rt('shev'), routeMol: rt('mol'),
+      park: { name: p.name, sub: p.sub, today: p.today, sessions: p.sessions, clubs: p.clubs, hasClubs: p.clubs.length > 0, noClubs: p.clubs.length === 0 }
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
