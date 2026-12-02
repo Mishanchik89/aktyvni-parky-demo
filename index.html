@@ -120,7 +120,7 @@
   .android .cam { top: 13px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; }
   .android .home { width: 108px; height: 4px; margin-left: -54px; bottom: 9px; border-radius: 2px; }
   .iphone .for-android, .android .for-iphone { display: none; }
-  .on-dark .status { color: #fff; }
+  .on-dark .status, .photo-top .status { color: #fff; }
   .on-dark .home { background: #fff; }
 
   .mbar { display: none; }
@@ -214,13 +214,17 @@
     { id: 'ios', p: 'IOS', letter: 'Д', name: 'Нативний iOS', device: 'iphone' },
     { id: 'android', p: 'AND', letter: 'Е', name: 'Нативний Android', device: 'android' },
     { id: 'flow', p: 'FLOW', letter: 'Є', name: 'Течія', device: 'iphone' },
+    { id: 'glass', p: 'GLASS', letter: 'Ж', name: 'Скло', device: 'iphone' },
   ];
   const GROUPS = [
     { title: '', items: [['Home', 'Головна'], ['Home2', 'Головна, варіант 2'], ['Blogs', 'Блоги та відео']] },
     { title: 'Тренування в клубі', items: [['Clubs', 'Тренування у клубах'], ['Schedule', 'Розклад'], ['Calendar', 'Календар'], ['Map', 'Мапа'], ['Club', 'Клуб'], ['Event', 'Заняття клубу']] },
     { title: 'Персональні тренування', items: [['Personal', 'Персональні тренування'], ['Videos', 'Відеотренування'], ['Locations', 'Локації'], ['Start', 'Розпочати тренування'], ['Workout', 'Тренування']] },
-    { title: 'Темна тема', only: ['ios', 'android'], items: [['EventDark', 'Заняття клубу'], ['WorkoutDark', 'Тренування']] },
+    { title: 'Темна тема', only: ['ios', 'android', 'glass'], items: [['EventDark', 'Заняття клубу'], ['WorkoutDark', 'Тренування']] },
   ];
+
+  // Screens with a photo under the status bar: light status bar text there, as on iOS.
+  const PHOTO_TOP = ['GLASS-Club', 'GLASS-Event', 'GLASS-Personal'];
 
   const $ = (s) => document.querySelector(s);
   const app = $('#app');
@@ -321,6 +325,7 @@
       dark = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] < 110;
     } catch (e) {}
     device.classList.toggle('on-dark', dark);
+    device.classList.toggle('photo-top', PHOTO_TOP.includes(file.replace('.dc.html', '')));
   });
 
   addEventListener('resize', layout);

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Ж. Скло: мапа</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--tink)}
+.g-root{--paper:#eef2ef;--card:#ffffff;--ink:#000000;--ink2:#444f60;--line:rgba(0,0,0,0.12);--tint:rgba(30,189,193,0.15);--tink:#00767a;--tg:#0e9ca0;--gl:rgba(255,255,255,0.5);--glx:rgba(255,255,255,0.8);--rim:rgba(255,255,255,0.95);--rim2:rgba(255,255,255,0.28);--sheen:rgba(255,255,255,0.45);--gsh:0 8px 24px rgba(0,0,0,0.12),0 1px 2px rgba(0,0,0,0.08);--fill:rgba(0,0,0,0.06);-webkit-font-smoothing:antialiased}
+.g-dark{--paper:#000000;--card:#1c1c1e;--ink:#ffffff;--ink2:#aeb6c2;--line:rgba(255,255,255,0.14);--tint:rgba(30,189,193,0.2);--tink:#5fd6d9;--tg:#1ebdc1;--gl:rgba(52,56,60,0.5);--glx:rgba(30,32,36,0.86);--rim:rgba(255,255,255,0.5);--rim2:rgba(255,255,255,0.1);--sheen:rgba(255,255,255,0.1);--gsh:0 8px 24px rgba(0,0,0,0.5),0 1px 2px rgba(0,0,0,0.5);--fill:rgba(255,255,255,0.12)}
+.g-root :focus-visible{outline:2px solid var(--tg);outline-offset:2px}
+.g{position:relative;isolation:isolate;background:var(--gl);-webkit-backdrop-filter:blur(7px) saturate(190%);backdrop-filter:blur(7px) saturate(190%);box-shadow:var(--gsh)}
+.g::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.2px;background:linear-gradient(155deg,var(--rim),var(--rim2) 28%,rgba(255,255,255,0) 50%,var(--rim2) 76%,var(--rim));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.g::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(90% 60% at 50% 0%,var(--sheen),rgba(255,255,255,0) 72%);pointer-events:none}
+.gx{background:var(--glx);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
+.g-press{transition:transform 180ms cubic-bezier(0.3,0.7,0.4,1)}
+.g-press:active{transform:scale(0.96);transition-duration:80ms}
+.g-chrome{display:contents}
+.g-top{position:absolute;left:16px;right:16px;top:56px;height:44px;display:flex;align-items:center;gap:10px;z-index:25}
+.g-circ{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;border:0;padding:0;font:inherit;cursor:pointer;flex:none}
+.g-pill{height:44px;border-radius:22px;display:inline-flex;align-items:center;gap:7px;padding:0 16px;color:var(--ink);text-decoration:none;font-size:15px;line-height:20px;font-weight:600;border:0;font-family:inherit;cursor:pointer;white-space:nowrap}
+.g-chip{height:32px;border-radius:16px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:600;color:var(--ink)}
+.g-cta{height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;line-height:22px;font-weight:600;text-decoration:none;border:0;font-family:inherit;cursor:pointer;letter-spacing:-0.01em;box-sizing:border-box;color:var(--ink)}
+.g-btn-s{height:40px;border-radius:20px;padding:0 18px;font:inherit;font-size:15px;line-height:20px;font-weight:600;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.g-done{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:20px;background:var(--tint);color:var(--tink);font-size:15px;line-height:20px;font-weight:600;box-sizing:border-box}
+.g-link{border:0;background:transparent;font:inherit;font-size:15px;line-height:20px;color:var(--tink);font-weight:600;cursor:pointer;padding:0 8px;height:40px}
+.g.g-lime,.g-root a.g-lime{background:rgba(197,229,5,0.94);color:#1c2600;box-shadow:0 8px 22px rgba(96,116,0,0.26),0 1px 2px rgba(0,0,0,0.1),inset 0 0 0 0.5px rgba(80,100,0,0.35)}
+.g-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.g-scroll::-webkit-scrollbar{display:none}
+.g-edge-t{position:absolute;left:0;right:0;top:0;height:116px;z-index:20;pointer-events:none;opacity:0;transition:opacity 220ms ease;background:linear-gradient(var(--paper) 35%,rgba(0,0,0,0));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.g-sc .g-edge-t{opacity:1}
+.g-edge-b{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:20;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),var(--paper) 92%);opacity:0.8}
+.g-dock{position:absolute;left:16px;right:16px;bottom:24px;height:62px;display:flex;justify-content:space-between;z-index:30}
+.g-tabs{width:286px;height:62px;border-radius:31px;box-sizing:border-box;padding:4px;display:flex;transition:width 460ms cubic-bezier(0.3,1.2,0.5,1)}
+.g-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:27px;color:var(--ink);text-decoration:none;font-size:10px;line-height:12px;font-weight:600;overflow:hidden;white-space:nowrap;transition:flex-grow 460ms cubic-bezier(0.3,1.2,0.5,1),opacity 200ms ease}
+.g-tab-on{background:var(--fill);color:var(--tink)}
+.g-tab-l{max-height:14px;transition:opacity 160ms ease,max-height 300ms ease}
+.g-rec{width:62px;height:62px;border-radius:31px;display:flex;align-items:center;justify-content:center;color:#ff3b30;text-decoration:none;flex:none}
+.g-min .g-tabs{width:62px}
+.g-min .g-tab:not(.g-tab-on){flex-grow:0;opacity:0;pointer-events:none}
+.g-min .g-tab-l{opacity:0;max-height:0}
+.g-h1{margin:0;font-size:34px;line-height:41px;font-weight:700;letter-spacing:-0.022em}
+.g-h2{margin:0;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-0.016em}
+.g-sub{font-size:15px;line-height:20px;color:var(--ink2)}
+.g-foot{font-size:13px;line-height:18px;color:var(--ink2)}
+.g-num{font-family:ui-rounded,'SF Pro Rounded',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.g-card{background:var(--card);border-radius:26px;overflow:hidden}
+.g-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:56px;padding:0 16px;color:var(--ink);text-decoration:none;position:relative;font-size:17px;line-height:22px;letter-spacing:-0.01em}
+.g-row+.g-row::before{content:"";position:absolute;left:64px;right:0;top:0;border-top:0.5px solid var(--line)}
+.g-ico{width:36px;height:36px;border-radius:18px;background:var(--tint);color:var(--tink);display:flex;align-items:center;justify-content:center;flex:none}
+.g-chev{color:var(--ink2);display:flex;opacity:0.7}
+.g-tag{display:inline-flex;align-items:center;gap:6px;color:var(--tink);font-size:13px;line-height:18px;font-weight:600}
+.g-seg{height:44px;border-radius:22px;padding:3px;box-sizing:border-box;display:grid}
+.g-seg-lens{position:absolute;top:3px;bottom:3px;left:3px;z-index:0;border-radius:19px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.12),0 0 0 0.5px rgba(0,0,0,0.04);transition:transform 420ms cubic-bezier(0.3,1.25,0.5,1)}
+.g-dark .g-seg-lens{background:rgba(255,255,255,0.16)}
+.g-at1{transform:translateX(100%)}.g-at2{transform:translateX(200%)}.g-at3{transform:translateX(300%)}
+.g-seg-b{position:relative;z-index:1;border:0;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border-radius:19px;padding:0 4px;white-space:nowrap}
+.g-sel{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink2);text-align:right;text-align-last:right;padding:0 2px;margin:0;cursor:pointer;max-width:160px}
+.g-sw{width:51px;height:31px;border-radius:16px;border:0;padding:0;background:rgba(120,120,128,0.24);position:relative;cursor:pointer;transition:background-color 200ms ease;flex:none}
+.g-sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#ffffff;box-shadow:0 3px 8px rgba(0,0,0,0.15),0 1px 1px rgba(0,0,0,0.16);transition:transform 360ms cubic-bezier(0.3,1.3,0.5,1)}
+.g-sw-on{background:var(--tg)}
+.g-sw-on::after{transform:translateX(20px)}
+.ap-layer{transition:opacity 200ms ease}
+.ap-off{opacity:0}
+@media (prefers-reduced-motion: reduce){.g-root *,.g-root *::before,.g-root *::after{transition-duration:0ms!important;animation:none!important}}
+@media (prefers-reduced-transparency: reduce){.g,.gx{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.g-lime,.g-root a.g-lime{background:#c5e505}}
+@media (prefers-contrast: more){.g,.gx{background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}}
+.g-route{opacity:0;transition:opacity 260ms ease}.g-route-on{opacity:1}
+.g-pin{position:absolute;width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;border:0;padding:0;cursor:pointer;color:var(--tink);z-index:5;transition:transform 320ms cubic-bezier(0.3,1.4,0.5,1)}
+.g-pin-on{transform:scale(1.18)}
+.g-me{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:8px;background:#0e9ca0;box-shadow:0 0 0 3px #ffffff,0 2px 6px rgba(0,0,0,0.3);z-index:4}
+.g-me::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:rgba(14,156,160,0.22);animation:g-ping 2.4s ease-out infinite}
+@keyframes g-ping{0%{transform:scale(0.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.g-mapcard{position:absolute;left:10px;right:10px;bottom:10px;border-radius:40px;padding:6px 18px 18px;box-sizing:border-box;max-height:212px;overflow:hidden;z-index:10;transition:max-height 520ms cubic-bezier(0.3,1.1,0.4,1)}
+.g-mapcard-x{max-height:560px}
+.g-grab{display:block;width:100%;height:20px;border:0;background:transparent;padding:0;cursor:pointer;position:relative}
+.g-grab::after{content:"";position:absolute;left:50%;top:7px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--line)}
+.g-more{opacity:0;transition:opacity 220ms ease}
+.g-mapcard-x .g-more{opacity:1;transition-delay:120ms}
+.g-mapcard-x .g-summ{opacity:0}
+.g-summ{transition:opacity 160ms ease}
+</style>
+</helmet>
+<div class="g-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <svg viewBox="0 0 390 844" width="390" height="844" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+    <rect width="390" height="844" fill="#e7ebe5"/>
+    <g fill="#dce1da">
+      <rect x="292" y="70" width="74" height="54" rx="6"/><rect x="186" y="58" width="44" height="58" rx="6"/><rect x="246" y="40" width="34" height="40" rx="6"/>
+      <rect x="18" y="476" width="62" height="42" rx="6"/><rect x="24" y="536" width="54" height="50" rx="6"/><rect x="96" y="548" width="44" height="42" rx="6"/>
+      <rect x="226" y="610" width="60" height="44" rx="6"/><rect x="40" y="640" width="70" height="60" rx="6"/><rect x="300" y="680" width="70" height="56" rx="6"/>
+    </g>
+    <path d="M96 214 C150 176 290 178 336 236 C372 282 360 388 310 430 C256 474 142 470 104 420 C70 376 60 252 96 214Z" fill="#cfe4cc"/>
+    <path d="M20 108 C60 88 140 94 160 128 C176 158 150 194 110 202 C70 210 26 194 18 158 C14 138 14 120 20 108Z" fill="#cfe4cc"/>
+    <path d="M262 470 C300 454 372 462 384 504 C394 544 362 584 318 588 C276 592 246 568 244 532 C242 504 248 480 262 470Z" fill="#cfe4cc"/>
+    <path d="M-20 700 C60 660 120 610 160 560 C196 512 210 470 250 452 C300 430 360 400 410 340" stroke="#b3d7e2" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M160 248 C196 222 262 228 280 262 C298 298 272 338 226 346 C182 354 146 330 142 298 C140 276 146 260 160 248Z" fill="#b3d7e2"/>
+    <g stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round">
+      <path d="M-10 462 C60 462 110 470 150 500 C200 540 250 620 400 640"/><path d="M236 -10 C236 70 240 140 252 186"/>
+      <path d="M150 854 C156 770 170 700 200 650"/><path d="M-10 250 L70 256"/>
+    </g>
+    <g stroke="#f6f9f4" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M150 360 C130 330 128 270 156 240 C190 208 266 212 294 252 C318 290 300 346 254 366 C218 380 180 380 150 360Z"/>
+      <path d="M104 420 C130 400 140 380 150 360"/><path d="M294 252 C316 232 330 230 336 236"/>
+    </g>
+    <g class="{{ rHydro }}"><path d="M196 590 C190 540 172 474 162 424 C158 402 154 382 150 364" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M196 590 C190 540 172 474 162 424 C158 402 154 382 150 364" stroke="#0e9ca0" stroke-width="5" stroke-linecap="round" fill="none"/></g><g class="{{ rShev }}"><path d="M196 590 C180 500 122 424 104 336 C94 286 102 208 110 168" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M196 590 C180 500 122 424 104 336 C94 286 102 208 110 168" stroke="#0e9ca0" stroke-width="5" stroke-linecap="round" fill="none"/></g><g class="{{ rMol }}"><path d="M196 590 C230 590 276 570 314 548" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M196 590 C230 590 276 570 314 548" stroke="#0e9ca0" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+    <g font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" text-anchor="middle">
+      <text x="246" y="410" font-size="13" font-weight="600" fill="#2c4a33">Гідропарк</text>
+      <text x="211" y="292" font-size="11" font-style="italic" fill="#245b6f">Басівкутське</text>
+      <text x="211" y="306" font-size="11" font-style="italic" fill="#245b6f">озеро</text>
+      <text x="92" y="222" font-size="12" font-weight="600" fill="#3f4f56">Парк Шевченка</text>
+      <text x="330" y="450" font-size="12" font-weight="600" fill="#3f4f56">Парк Молоді</text>
+    </g>
+  </svg>
+  <button type="button" class="{{ pinHydro }}" aria-label="Гідропарк" aria-pressed="{{ hydroOn }}" onClick="{{ pickHydro }}" style="left: 128px; top: 342px"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M231.19,195.51A8,8,0,0,1,224,200H136v40a8,8,0,0,1-16,0V200H32a8,8,0,0,1-6.31-12.91l46-59.09H48a8,8,0,0,1-6.34-12.88l80-104a8,8,0,0,1,12.68,0l80,104A8,8,0,0,1,208,128H184.36l45.95,59.09A8,8,0,0,1,231.19,195.51Z"/></svg></button><button type="button" class="{{ pinShev }}" aria-label="Парк Шевченка" aria-pressed="{{ shevOn }}" onClick="{{ pickShev }}" style="left: 88px; top: 146px"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M231.19,195.51A8,8,0,0,1,224,200H136v40a8,8,0,0,1-16,0V200H32a8,8,0,0,1-6.31-12.91l46-59.09H48a8,8,0,0,1-6.34-12.88l80-104a8,8,0,0,1,12.68,0l80,104A8,8,0,0,1,208,128H184.36l45.95,59.09A8,8,0,0,1,231.19,195.51Z"/></svg></button><button type="button" class="{{ pinMol }}" aria-label="Парк Молоді" aria-pressed="{{ molOn }}" onClick="{{ pickMol }}" style="left: 292px; top: 526px"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M231.19,195.51A8,8,0,0,1,224,200H136v40a8,8,0,0,1-16,0V200H32a8,8,0,0,1-6.31-12.91l46-59.09H48a8,8,0,0,1-6.34-12.88l80-104a8,8,0,0,1,12.68,0l80,104A8,8,0,0,1,208,128H184.36l45.95,59.09A8,8,0,0,1,231.19,195.51Z"/></svg></button><span class="g-me" aria-label="Ви тут" role="img" style="left: 196px; top: 590px"></span>
+  <div class="g-top"><a href="GLASS-Schedule.dc.html" aria-label="Назад" class="g g-circ g-press"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><a href="#" class="g g-pill g-press" style="flex: 1; min-width: 0; color: var(--ink2); font-weight: 400; gap: 8px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span style="overflow: hidden; text-overflow: ellipsis">Пошук парку чи клубу</span></a><a href="#" aria-label="Моє місце" class="g g-circ g-press"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V184a8,8,0,0,0-16,0v31.63A88.13,88.13,0,0,1,40.37,136H72a8,8,0,0,0,0-16H40.37A88.13,88.13,0,0,1,120,40.37V72a8,8,0,0,0,16,0V40.37A88.13,88.13,0,0,1,215.63,120H184a8,8,0,0,0,0,16h31.63A88.13,88.13,0,0,1,136,215.63Z"/></svg></a></div>
+  <section class="{{ cardCls }}" aria-label="{{ park.name }}"><button type="button" class="g-grab" aria-label="{{ expLabel }}" onClick="{{ toggleExp }}"></button><div style="display: flex; align-items: flex-start; gap: 12px"><div style="flex: 1; min-width: 0"><h1 class="g-h2">{{ park.name }}</h1><p class="g-sub" style="margin: 2px 0 0">{{ park.sub }}</p></div><a href="GLASS-Schedule.dc.html" aria-label="Закрити мапу" class="g-circ" style="width: 36px; height: 36px; background: var(--fill)"><svg viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></a></div><div style="display: flex; gap: 8px; margin-top: 14px"><a href="#" class="g g-lime g-pill g-press" style="flex: 1; justify-content: center"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M248,121.58a15.76,15.76,0,0,1-11.29,15l-.2.06-78,21.84-21.84,78-.06.2a15.77,15.77,0,0,1-15,11.29h-.3a15.77,15.77,0,0,1-15.07-10.67L41,61.41a1,1,0,0,1-.05-.16A16,16,0,0,1,61.25,40.9l.16.05,175.92,65.26A15.78,15.78,0,0,1,248,121.58Z"/></svg>Маршрут</a><a href="GLASS-Schedule.dc.html" class="g g-pill g-press" style="flex: 1; justify-content: center"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></svg>Розклад</a><a href="#" aria-label="Поділитися" class="g g-circ g-press"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg></a></div><button type="button" class="g-summ" onClick="{{ toggleExp }}" style="margin-top: 14px; width: 100%; border: 0; background: transparent; padding: 0; font: inherit; display: flex; align-items: center; gap: 6px; color: var(--ink2); font-size: 15px; line-height: 20px; cursor: pointer; text-align: left"><span style="flex: 1">{{ summary }}</span><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z"/></svg></button><div class="g-more" style="margin-top: -20px"><h2 class="g-foot" style="margin: 0 0 2px; font-weight: 600; text-transform: none">{{ park.today }}</h2><sc-for list="{{ park.sessions }}" as="s" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 8px; padding: 8px 0"><span class="g-num" style="font-size: 17px; line-height: 22px">{{ s.t }}</span><span style="display: flex; flex-direction: column"><span style="font-size: 17px; line-height: 22px; font-weight: 600">{{ s.title }}</span><span class="g-sub">{{ s.meta }}</span></span></div></sc-for><h2 class="g-foot" style="margin: 10px 0 2px; font-weight: 600">Клуби в цьому парку</h2><sc-for list="{{ park.clubs }}" as="c" hint-placeholder-count="2"><a href="{{ c.href }}" class="g-row" style="padding: 0; grid-template-columns: 36px minmax(0, 1fr) auto; min-height: 58px"><span class="g-ico" style="background: var(--tink); color: #ffffff; font-weight: 700; font-size: 17px">{{ c.letter }}</span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">{{ c.name }}</span><span class="g-foot">{{ c.meta }}</span></span><span class="g-chev"><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span></a></sc-for><sc-if value="{{ noClubs }}" hint-placeholder-val="{{ false }}"><p class="g-sub" style="margin: 6px 0 0">Тут поки немає клубу. Заняття проводять тренери міської програми.</p></sc-if></div></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  init() {
+    if (this._ready) return;
+    this._ready = true;
+  }
+  componentDidMount() {
+  }
+  componentWillUnmount() {
+  }
+  renderVals() {
+    this.init();
+    const P = {
+      hydro: {
+        name: 'Гідропарк', sub: 'Парк, 1,2 км, 15 хв пішки', today: 'Сьогодні 3 заняття', clubLine: 'клуби «Липа» і «Старт»',
+        sessions: [
+          { t: '08:00', title: 'Ранкова зарядка', meta: 'дорослі, вільно 6 місць з 20' },
+          { t: '08:00', title: 'Скандинавська ходьба', meta: 'клуб «Липа», від головного входу' },
+          { t: '18:30', title: 'Біг для початківців', meta: 'клуб «Старт»' }
+        ],
+        clubs: [
+          { letter: 'Л', name: 'Клуб «Липа»', meta: 'скандинавська ходьба, 34 учасники', href: 'GLASS-Club.dc.html' },
+          { letter: 'С', name: 'Клуб «Старт»', meta: 'біг, 21 учасник', href: '#' }
+        ]
+      },
+      shev: {
+        name: 'Парк Шевченка', sub: 'Парк, 2,6 км, 32 хв пішки', today: 'Сьогодні 1 заняття', clubLine: 'клубу поки немає',
+        sessions: [{ t: '11:00', title: 'Адаптивна гімнастика', meta: 'ветерани й ветеранки, доступно на візку' }],
+        clubs: []
+      },
+      mol: {
+        name: 'Парк Молоді', sub: 'Парк, 3,4 км, 41 хв пішки', today: 'Сьогодні 1 заняття', clubLine: 'клубу поки немає',
+        sessions: [{ t: '16:00', title: 'Рухливі ігри', meta: 'діти 6–9 років' }],
+        clubs: []
+      }
+    };
+    const key = this.st('park', 'hydro');
+    const exp = this.st('exp', false);
+    const park = P[key];
+    const pin = (k) => (k === key ? 'g g-lime g-pin g-pin-on' : 'g g-pin');
+    const route = (k) => (k === key ? 'g-route g-route-on' : 'g-route');
+    const pick = (k) => () => this.setState({ park: k, exp: false });
+    return {
+      park: park, summary: park.today + ', ' + park.clubLine,
+      hasClubs: park.clubs.length > 0, noClubs: park.clubs.length === 0,
+      cardCls: 'g gx g-mapcard' + (exp ? ' g-mapcard-x' : ''),
+      expLabel: exp ? 'Згорнути картку парку' : 'Розгорнути картку парку',
+      toggleExp: () => this.setState({ exp: !exp }),
+      pinHydro: pin('hydro'), pinShev: pin('shev'), pinMol: pin('mol'),
+      hydroOn: key === 'hydro', shevOn: key === 'shev', molOn: key === 'mol',
+      pickHydro: pick('hydro'), pickShev: pick('shev'), pickMol: pick('mol'),
+      rHydro: route('hydro'), rShev: route('shev'), rMol: route('mol')
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
