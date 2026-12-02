@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Ж. Відео (рівень 1)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--tink)}
+.g-root{--paper:#eef2ef;--card:#ffffff;--ink:#000000;--ink2:#444f60;--line:rgba(0,0,0,0.12);--tint:rgba(30,189,193,0.15);--tink:#00767a;--tg:#0e9ca0;--gl:rgba(255,255,255,0.5);--glx:rgba(255,255,255,0.8);--rim:rgba(255,255,255,0.95);--rim2:rgba(255,255,255,0.28);--sheen:rgba(255,255,255,0.45);--gsh:0 8px 24px rgba(0,0,0,0.12),0 1px 2px rgba(0,0,0,0.08);--fill:rgba(0,0,0,0.06);-webkit-font-smoothing:antialiased}
+.g-root :focus-visible{outline:2px solid var(--tg);outline-offset:2px}
+.g{position:relative;isolation:isolate;background:var(--gl);-webkit-backdrop-filter:blur(7px) saturate(190%);backdrop-filter:blur(7px) saturate(190%);box-shadow:var(--gsh)}
+.g::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.2px;background:linear-gradient(155deg,var(--rim),var(--rim2) 28%,rgba(255,255,255,0) 50%,var(--rim2) 76%,var(--rim));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.g::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(90% 60% at 50% 0%,var(--sheen),rgba(255,255,255,0) 72%);pointer-events:none}
+.g-press{transition:transform 180ms cubic-bezier(0.3,0.7,0.4,1)}
+.g-press:active{transform:scale(0.96);transition-duration:80ms}
+.g-chrome{display:contents}
+.g-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.g-scroll::-webkit-scrollbar{display:none}
+.g-edge-t{position:absolute;left:0;right:0;top:0;height:116px;z-index:20;pointer-events:none;opacity:0;transition:opacity 220ms ease;background:linear-gradient(var(--paper) 35%,rgba(0,0,0,0));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.g-sc .g-edge-t{opacity:1}
+.g-edge-b{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:20;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),var(--paper) 92%);opacity:0.8}
+.g-dock{position:absolute;left:16px;right:16px;bottom:24px;height:62px;display:flex;justify-content:space-between;z-index:30}
+.g-tabs{width:286px;height:62px;border-radius:31px;box-sizing:border-box;padding:4px;display:flex;transition:width 460ms cubic-bezier(0.3,1.2,0.5,1)}
+.g-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:27px;color:var(--ink);text-decoration:none;font-size:10px;line-height:12px;font-weight:600;overflow:hidden;white-space:nowrap;transition:flex-grow 460ms cubic-bezier(0.3,1.2,0.5,1),opacity 200ms ease}
+.g-tab-on{background:var(--fill);color:var(--tink)}
+.g-tab-l{max-height:14px;transition:opacity 160ms ease,max-height 300ms ease}
+.g-min .g-tabs{width:62px}
+.g-min .g-tab:not(.g-tab-on){flex-grow:0;opacity:0;pointer-events:none}
+.g-min .g-tab-l{opacity:0;max-height:0}
+.g-h1{margin:0;font-size:34px;line-height:41px;font-weight:700;letter-spacing:-0.022em}
+.g-card{background:var(--card);border-radius:26px;overflow:hidden}
+.g-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:56px;padding:0 16px;color:var(--ink);text-decoration:none;position:relative;font-size:17px;line-height:22px;letter-spacing:-0.01em}
+.g-row+.g-row::before{content:"";position:absolute;left:64px;right:0;top:0;border-top:0.5px solid var(--line)}
+.g-ico{width:36px;height:36px;border-radius:18px;background:var(--tint);color:var(--tink);display:flex;align-items:center;justify-content:center;flex:none}
+.g-chev{color:var(--ink2);display:flex;opacity:0.7}
+.g-at1{transform:translateX(100%)}
+.g-at2{transform:translateX(200%)}
+.g-at3{transform:translateX(300%)}
+.g-sw{width:51px;height:31px;border-radius:16px;border:0;padding:0;background:rgba(120,120,128,0.24);position:relative;cursor:pointer;transition:background-color 200ms ease;flex:none}
+.g-sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#ffffff;box-shadow:0 3px 8px rgba(0,0,0,0.15),0 1px 1px rgba(0,0,0,0.16);transition:transform 360ms cubic-bezier(0.3,1.3,0.5,1)}
+.g-sw-on{background:var(--tg)}
+.g-sw-on::after{transform:translateX(20px)}
+@media (prefers-reduced-motion: reduce){.g-root *,.g-root *::before,.g-root *::after{transition-duration:0ms!important;animation:none!important}}
+@media (prefers-reduced-transparency: reduce){.g,.gx{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.g-lime,.g-root a.g-lime{background:#c5e505}}
+@media (prefers-contrast: more){.g,.gx{background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}}
+.g-tabs5{width:358px}
+.g-min .g-tabs5{width:62px}
+.g-sw:focus-visible{outline:2px solid var(--tg);outline-offset:2px}
+.g-root .g-edge-t{height:124px;background:linear-gradient(var(--paper) 62%,rgba(0,0,0,0));-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+</style>
+</helmet>
+<div class="g-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div class="g-scroll" ref="{{ scrollRef }}"><div style="padding: 64px 16px 132px; display: flex; flex-direction: column; gap: 14px"><h1 class="g-h1">Тренуйся з відомими українцями</h1><nav aria-label="Категорії відео" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><a href="#" class="g-card g-press" style="height: 104px; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); text-decoration: none"><span class="g-ico" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(143,166,0,0.16); color: #5f7a00"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M160,40a32,32,0,1,0-32,32A32,32,0,0,0,160,40ZM128,56a16,16,0,1,1,16-16A16,16,0,0,1,128,56ZM231.5,87.71A19.62,19.62,0,0,0,212,72H44a20,20,0,0,0-8.38,38.16l.13,0,50.75,22.35-21,79.72A20,20,0,0,0,102,228.8l26-44.87,26,44.87a20,20,0,0,0,36.4-16.52l-21-79.72,50.75-22.35.13,0A19.64,19.64,0,0,0,231.5,87.71Zm-17.8,7.9-56.93,25.06a8,8,0,0,0-4.51,9.36L175.13,217a7,7,0,0,0,.49,1.35,4,4,0,0,1-5,5.45,4,4,0,0,1-2.25-2.07,6.31,6.31,0,0,0-.34-.63L134.92,164a8,8,0,0,0-13.84,0L88,221.05a6.31,6.31,0,0,0-.34.63,4,4,0,0,1-2.25,2.07,4,4,0,0,1-5-5.45,7,7,0,0,0,.49-1.35L103.74,130a8,8,0,0,0-4.51-9.36L42.3,95.61A4,4,0,0,1,44,88H212a4,4,0,0,1,1.73,7.61Z"/></svg></span><span style="font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em">Гнучкість</span></a><a href="#" class="g-card g-press" style="height: 104px; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); text-decoration: none"><span class="g-ico" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(255,90,31,0.14); color: #c2410c"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M200,80H184V64a32,32,0,0,0-56-21.13A32,32,0,0,0,72.21,60.42,32,32,0,0,0,24,88v40a104,104,0,0,0,208,0V112A32,32,0,0,0,200,80ZM152,48a16,16,0,0,1,16,16V80H136V64A16,16,0,0,1,152,48ZM88,64a16,16,0,0,1,32,0v40a16,16,0,0,1-32,0ZM40,88a16,16,0,0,1,32,0v16a16,16,0,0,1-32,0Zm176,40a88,88,0,0,1-175.92,3.75A31.93,31.93,0,0,0,80,125.13a31.93,31.93,0,0,0,44.58,3.35,32.21,32.21,0,0,0,11.8,11.44A47.88,47.88,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,0-16H152a16,16,0,0,1-16-16V96h64a16,16,0,0,1,16,16Z"/></svg></span><span style="font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em">Тонус м’язів</span></a><a href="#" class="g-card g-press" style="height: 104px; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); text-decoration: none"><span class="g-ico" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(180,106,216,0.16); color: #8a3fb0"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M128,88A32,32,0,1,0,96,56,32,32,0,0,0,128,88Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,128,40ZM48,96a16,16,0,1,1,16,16A16,16,0,0,1,48,96Zm174.24,14.61A8,8,0,0,1,211,111.87c-1.15-.89-23.71-17.7-59.32.61a214.93,214.93,0,0,1-3,30.35l32.43,27a8,8,0,0,1,2.47,8.68l-16,48a8,8,0,0,1-15.18-5.06l14.27-42.82-22.08-18.4a141.86,141.86,0,0,1-5.1,14.33c-13.75,32.74-38.38,54.63-73.2,65.08a8,8,0,0,1-4.6-15.32c60.68-18.21,71.14-72.22,73.42-101.65C108,139.88,86.57,144,72.36,144a59.59,59.59,0,0,1-19.67-3.27A8,8,0,0,1,56,125.4a7.82,7.82,0,0,1,3.31.73s26.76,10.68,72.19-20.2c52.29-35.54,88-7.77,89.51-6.57A8,8,0,0,1,222.24,110.61Z"/></svg></span><span style="font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em">Координація</span></a><a href="#" class="g-card g-press" style="height: 104px; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); text-decoration: none"><span class="g-ico" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(30,189,193,0.15); color: #00767a"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.82c0,.06,0,.12,0,.18s0,.12,0,.18V192Zm32-24H208V88h16Z"/></svg></span><span style="font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em">Сила</span></a><a href="#" class="g-card g-press" style="height: 104px; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); text-decoration: none"><span class="g-ico" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(122,126,168,0.18); color: #4f5383"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M128,80A32,32,0,1,0,96,48,32,32,0,0,0,128,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,128,32Zm96,72a8,8,0,0,1-8,8H136v26.72l51.15,21.93A8,8,0,0,1,192,168v48a8,8,0,0,1-16,0V173.28l-46.45-19.91L53.35,222a8,8,0,1,1-10.7-11.9L120,140.44V112H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,104Z"/></svg></span><span style="font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em">Фітнес</span></a><a href="#" class="g-card g-press" style="height: 104px; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); text-decoration: none"><span class="g-ico" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(243,182,31,0.22); color: #8a5d00"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24ZM152,144h48v24H112V144Zm8-16V104h40v24Zm40-88V88H152a8,8,0,0,0-8,8v32H104a8,8,0,0,0-8,8v32H56V40Zm0,176H56V184H200v32Z"/></svg></span><span style="font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em">Витривалість</span></a></nav><div class="g-card"><a href="#" class="g-row g-press"><span class="g-ico"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z"/></svg></span><span>Розминка</span><span class="g-chev"><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span></a><div class="g-row"><span class="g-ico"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z"/></svg></span><span>Офіційні відео</span><button type="button" role="switch" aria-checked="{{ ofcOn }}" aria-label="Офіційні відео" class="{{ ofcSw }}" onClick="{{ ofcFlip }}"></button></div><a href="#" class="g-row g-press"><span class="g-ico"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,200H40V72H216V200Zm-56-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V144H104a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,136Z"/></svg></span><span>Поради лікаря</span><span class="g-chev"><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span></a></div></div></div>
+  <div class="{{ chromeCls }}"><div class="g-edge-t" aria-hidden="true"></div><div class="g-edge-b" aria-hidden="true"></div><div class="g-dock"><nav aria-label="Основне меню" class="g g-tabs g-tabs5"><a href="GLASS-L1Home.dc.html" class="g-tab"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span class="g-tab-l">Головна</span></a><a href="GLASS-L1Map.dc.html" class="g-tab"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><span class="g-tab-l">Локації</span></a><a href="GLASS-L1Video.dc.html" class="g-tab g-tab-on" aria-current="page"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm40.55,110.58-52,36A8,8,0,0,1,104,164V92a8,8,0,0,1,12.55-6.58l52,36a8,8,0,0,1,0,13.16Z"/></svg><span class="g-tab-l">Відео</span></a><a href="GLASS-L1Workout.dc.html" class="g-tab"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.82c0,.06,0,.12,0,.18s0,.12,0,.18V192Zm32-24H208V88h16Z"/></svg><span class="g-tab-l">Тренування</span></a><a href="GLASS-L1Profile.dc.html" class="g-tab"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg><span class="g-tab-l">Профіль</span></a></nav></div></div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  init() {
+    if (this._ready) return;
+    this._ready = true;
+    this.lastY = 0;
+    this.onScroll = () => {
+      const el = this.scrollEl;
+      if (!el) return;
+      const y = el.scrollTop, dy = y - this.lastY;
+      const sc = y > 8;
+      if (sc !== this.st('sc', false)) this.setState({ sc: sc });
+      if (Math.abs(dy) < 8) return;
+      this.lastY = y;
+      const min = dy > 0 && y > 60;
+      if (min !== this.st('min', false)) this.setState({ min: min });
+    };
+    this.scrollRef = (el) => {
+      if (el === this.scrollEl) return;
+      if (this.scrollEl) this.scrollEl.removeEventListener('scroll', this.onScroll);
+      this.scrollEl = el;
+      this.lastY = el ? el.scrollTop : 0;
+      if (el) el.addEventListener('scroll', this.onScroll, { passive: true });
+    };
+  }
+  componentDidMount() {
+  }
+  componentWillUnmount() {
+    if (this.scrollEl) this.scrollEl.removeEventListener('scroll', this.onScroll);
+  }
+  renderVals() {
+    this.init();
+    return {
+      scrollRef: this.scrollRef,
+      chromeCls: 'g-chrome' + (this.st('min', false) ? ' g-min' : '') + (this.st('sc', false) ? ' g-sc' : ''),
+      ofcOn: this.st('ofc', true), ofcSw: this.st('ofc', true) ? 'g-sw g-sw-on' : 'g-sw', ofcFlip: () => this.setState({ ofc: !this.st('ofc', true) }),
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

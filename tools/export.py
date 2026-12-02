@@ -24,6 +24,7 @@ BLOBS = {
     '8a84f8326362afd40eb39b7a51fe3756': 'ap-vid2.jpg',
     'abe988f8ff1423c53a690b639bb7a22c': 'ap-vid3.jpg',
     'ab753f14493dbffb05994acc7add4275': 'ap-logo.svg',
+    '5dc3b75f9cd44945a9fa71e899c5ac90': 'ap-avatar.jpg',
 }
 
 # Older screens of В, Д and Е: menu, back links and a few buttons get the screen they point to.
