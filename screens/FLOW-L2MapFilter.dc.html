@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Фільтр мапи (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:#0b627c}a:hover{color:#084b5f}
+.fl-press{transition:transform 140ms ease-out}
+.fl-press:active{transform:scale(0.96);transition:transform 60ms ease-out}
+.fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
+.fl-glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.9),inset 0 0 0 0.5px rgba(15,28,34,0.08),0 10px 30px rgba(15,28,34,0.14)}
+.fl-dot{width:34px;height:34px;border-radius:17px;background:#e1eef2;color:#0b627c;display:flex;align-items:center;justify-content:center}
+.fl-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:999px;background:rgba(15,28,34,0.07)}
+.fl-seg-lens{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.12),0 0 0 0.5px rgba(15,28,34,0.05);transition:transform 420ms cubic-bezier(0.32,1.25,0.5,1)}
+.fl-seg-btn{position:relative;z-index:1;height:36px;border:0;padding:0 6px;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.004em;color:#53636b;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:color 200ms ease}
+.fl-seg-btn[aria-pressed=true]{color:#0f1c22}
+.fl-lens-0{transform:translateX(0)}
+.fl-lens-1{transform:translateX(100%)}
+.fl-lens-2{transform:translateX(200%)}
+.fl-lens-3{transform:translateX(300%)}
+.fl-hide{display:none !important}
+@media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}.fl-seg-lens,.fl-sw,.fl-sw::after,.fl-fade,.fl-fade-off{transition:none}}
+@media (prefers-reduced-transparency: reduce){.fl-glass,.fl-bar{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
+.fl-i-tree{display:inline-block;flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.fl-seg-lake .fl-seg-lens{background:#0b627c;box-shadow:0 3px 8px rgba(11,98,124,0.3)}
+.fl-seg-lake .fl-seg-btn{color:#53636b}
+.fl-seg-lake .fl-seg-btn[aria-pressed=true]{color:#ffffff}
+.fl-layer{transition:opacity 220ms ease}
+.fl-pin{position:absolute;width:44px;height:52px}
+.fl-pin-tail{position:absolute;left:50%;top:30px;width:12px;height:12px;margin-left:-6px;background:#0b627c;transform:rotate(45deg);border-radius:0 0 3px 0}
+.fl-pin-head{position:absolute;left:4px;top:0;width:36px;height:36px;border-radius:999px;background:#ffffff;color:#0b627c;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #0b627c,0 4px 10px rgba(15,28,34,0.22)}
+.f2-dim{position:absolute;inset:0;z-index:30;display:block;background:rgba(8,24,30,0.42)}
+.f2-sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;box-sizing:border-box;background:#ffffff;border-radius:28px 28px 0 0;box-shadow:0 -0.5px 0 rgba(15,28,34,0.08),0 -12px 40px rgba(15,28,34,0.18);will-change:transform}
+.f2-drag{touch-action:none;cursor:grab}
+.f2-grab{display:block;height:26px;position:relative}
+.f2-grab::after{content:"";position:absolute;left:50%;top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:#c4ccd0}
+.f2-stitle{margin:0;padding:0 20px 12px;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-0.018em}
+.f2-opt{display:grid;grid-template-columns:34px minmax(0,1fr) 24px;column-gap:12px;align-items:center;width:100%;min-height:54px;padding:0 16px;border:0;background:transparent;font:inherit;font-size:17px;line-height:22px;color:#0f1c22;text-align:left;cursor:pointer;position:relative;letter-spacing:-0.008em;transition:background-color 160ms ease;box-sizing:border-box}
+.f2-opt+.f2-opt::before{content:"";position:absolute;left:62px;right:0;top:0;border-top:0.5px solid rgba(15,28,34,0.14)}
+.f2-opt-on{background:#e1eef2}
+.f2-tick{width:24px;height:24px;border-radius:12px;box-shadow:inset 0 0 0 2px #c4ccd0;color:#ffffff;display:flex;align-items:center;justify-content:center}
+.f2-tick>*{opacity:0}
+.f2-opt-on .f2-tick{background:#0b627c;box-shadow:none}
+.f2-opt-on .f2-tick>*{opacity:1}
+@keyframes f2-in{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:none}}
+@keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes f2-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
+.f2-i-check{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");display:inline-block;flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.f2-i-a0{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm64,112a8,8,0,0,1-8,8c-35.31,0-52.95-17.81-67.12-32.12-2.74-2.77-5.36-5.4-8-7.84l-13.43,30.88,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92,1.2-34.7,8.58a163.88,163.88,0,0,0-30.57,21.77,8,8,0,0,1-10.95-11.66c2.5-2.35,61.69-57.23,98.72-25.08,3.83,3.32,7.48,7,11,10.57C166.19,122.7,179.36,136,208,136A8,8,0,0,1,216,144Z'/%3E%3C/svg%3E");display:inline-block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.f2-i-a1{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm48,112v88a8,8,0,0,1-16,0V151.66c-25.75-2.25-34.35-15.52-42-27.36-2.85-4.39-5.56-8.57-9.13-12.19l-13.4,30.81,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.14-10.52L122.19,96.5a8,8,0,0,1,11-3.92,40.92,40.92,0,0,1,8,5.47c6.37,5.52,10.51,11.91,14.16,17.55,7.68,11.84,13.22,20.4,36.6,20.4A8,8,0,0,1,200,144ZM72,152a8,8,0,0,0,7.35-4.85l24-56a8,8,0,0,0-4.2-10.5l-28-12a8,8,0,0,0-10.5,4.2l-24,56a8,8,0,0,0,4.2,10.5l28,12A8,8,0,0,0,72,152ZM54.51,127.8,72.2,86.5l13.3,5.7L67.8,133.49Z'/%3E%3C/svg%3E");display:inline-block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.f2-i-a2{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M152,88a32,32,0,1,0-32-32A32,32,0,0,0,152,88Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,40Zm67.31,100.68c-.61.28-7.49,3.28-19.67,3.28-13.85,0-34.55-3.88-60.69-20a169.31,169.31,0,0,1-15.41,32.34,104.29,104.29,0,0,1,31.31,15.81C173.92,186.65,184,207.35,184,232a8,8,0,0,1-16,0c0-41.7-34.69-56.71-54.14-61.85-.55.7-1.12,1.41-1.69,2.1-19.64,23.8-44.25,36.18-71.63,36.18A92.29,92.29,0,0,1,31.2,208,8,8,0,0,1,32.8,192c25.92,2.58,48.47-7.49,67-30,12.49-15.14,21-33.61,25.25-47C86.13,92.35,61.27,111.63,61,111.84A8,8,0,1,1,51,99.36c1.5-1.2,37.22-29,89.51,6.57,45.47,30.91,71.93,20.31,72.18,20.19a8,8,0,1,1,6.63,14.56Z'/%3E%3C/svg%3E");display:inline-block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.f2-i-a3{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208,112a47.81,47.81,0,0,0-16.93,3.09L165.93,72H192a8,8,0,0,1,8,8,8,8,0,0,0,16,0,24,24,0,0,0-24-24H152a8,8,0,0,0-6.91,12l11.65,20H99.26L82.91,60A8,8,0,0,0,76,56H48a8,8,0,0,0,0,16H71.41L85.12,95.51,69.41,117.06a48.13,48.13,0,1,0,12.92,9.44l11.59-15.9L125.09,164A8,8,0,1,0,138.91,156l-30.32-52h57.48l11.19,19.17A48,48,0,1,0,208,112ZM80,160a32,32,0,1,1-20.21-29.74l-18.25,25a8,8,0,1,0,12.92,9.42l18.25-25A31.88,31.88,0,0,1,80,160Zm128,32a32,32,0,0,1-22.51-54.72L201.09,164A8,8,0,1,0,214.91,156L199.3,129.21A32,32,0,1,1,208,192Z'/%3E%3C/svg%3E");display:inline-block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.f2-fchips{display:flex;gap:8px;padding:0 20px}
+.fl-dot>[class^=f2-i-a]{width:20px;height:20px}
+.f2-fchip{height:40px;min-width:48px;padding:0 14px;border:0;border-radius:20px;background:#edf1f2;color:#0b627c;font:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color 180ms ease,color 180ms ease}
+.f2-fchip-on{background:#0b627c;color:#ffffff}
+.f2-sub{display:block;font-size:13px;line-height:18px;color:#53636b}
+</style>
+</helmet>
+<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #e6e9e4; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div aria-hidden="true" inert style="position: absolute; inset: 0">
+<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #e6e9e4; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <svg viewBox="0 0 390 844" width="390" height="844" aria-hidden="true" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0"><rect x="-400" y="-400" width="1190" height="1644" fill="#e6e9e4"/>
+<g fill="#dadfd9"><rect x="292" y="70" width="74" height="54" rx="6"/><rect x="186" y="58" width="44" height="58" rx="6"/><rect x="246" y="40" width="34" height="40" rx="6"/><rect x="18" y="476" width="62" height="42" rx="6"/><rect x="24" y="536" width="54" height="50" rx="6"/><rect x="96" y="548" width="44" height="42" rx="6"/><rect x="226" y="610" width="60" height="44" rx="6"/><rect x="40" y="640" width="70" height="60" rx="6"/><rect x="300" y="680" width="70" height="56" rx="6"/><rect x="30" y="20" width="60" height="46" rx="6"/><rect x="320" y="760" width="58" height="50" rx="6"/><rect x="190" y="740" width="70" height="52" rx="6"/></g>
+<path d="M96 214 C150 176 290 178 336 236 C372 282 360 388 310 430 C256 474 142 470 104 420 C70 376 60 252 96 214Z" fill="#d3e5d2"/>
+<path d="M20 108 C60 88 140 94 160 128 C176 158 150 194 110 202 C70 210 26 194 18 158 C14 138 14 120 20 108Z" fill="#d3e5d2"/>
+<path d="M262 470 C300 454 372 462 384 504 C394 544 362 584 318 588 C276 592 246 568 244 532 C242 504 248 480 262 470Z" fill="#d3e5d2"/>
+<path d="M-20 700 C60 660 120 610 160 560 C196 512 210 470 250 452 C300 430 360 400 410 340" stroke="#b9d6e1" stroke-width="22" fill="none" stroke-linecap="round"/>
+<path d="M160 248 C196 222 262 228 280 262 C298 298 272 338 226 346 C182 354 146 330 142 298 C140 276 146 260 160 248Z" fill="#b9d6e1"/>
+<g stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M-10 462 C60 462 110 470 150 500 C200 540 250 620 400 640"/><path d="M236 -10 C236 70 240 140 252 186"/><path d="M150 854 C156 770 170 700 200 650"/><path d="M-10 250 L70 256"/><path d="M-10 760 C80 750 200 790 400 770"/></g>
+<g stroke="#f7f9f5" stroke-width="3" fill="none" stroke-linecap="round"><path d="M150 360 C130 330 128 270 156 240 C190 208 266 212 294 252 C318 290 300 346 254 366 C218 380 180 380 150 360Z"/><path d="M104 420 C130 400 140 380 150 360"/><path d="M294 252 C316 232 330 230 336 236"/></g></svg>
+  <div class="fl-layer"><a href="FLOW-L2ParkSheet.dc.html" aria-label="Майданчик з флорболу" class="fl-pin" style="left: 52px; top: 150px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="ДП «Спортивний комплекс" class="fl-pin" style="left: 262px; top: 128px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="Маріїнський парк" class="fl-pin" style="left: 128px; top: 300px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="Куренівський парк" class="fl-pin" style="left: 304px; top: 262px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="Спортивно-оздоровчий клуб" class="fl-pin" style="left: 70px; top: 430px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="м. Київ, проспект Академіка" class="fl-pin" style="left: 236px; top: 372px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="Мій парк (проспект Володимира" class="fl-pin" style="left: 318px; top: 520px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a></div>
+  <span role="img" aria-label="Ви тут" style="position: absolute; left: 176px; top: 476px; width: 40px; height: 40px; border-radius: 999px; background: rgba(11,98,124,0.18); display: flex; align-items: center; justify-content: center"><span style="width: 16px; height: 16px; border-radius: 999px; background: #0b627c; box-shadow: 0 0 0 3px #ffffff, 0 2px 6px rgba(15,28,34,0.3)"></span></span>
+  <div style="position: absolute; left: 16px; right: 16px; top: 56px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; align-items: center; z-index: 12"><a href="FLOW-L2Bookmarks.dc.html" aria-label="Обрані маршрути" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0b627c"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"/></svg></a><div class="fl-glass" style="border-radius: 22px"><div class="fl-seg fl-seg-lake" role="group" aria-label="Вигляд"><span class="fl-seg-lens fl-lens-0" style="width: calc((100% - 8px) / 2)"></span><button type="button" class="fl-seg-btn" aria-pressed="true" style="height: 36px; font-size: 15px">Мапа</button><button type="button" class="fl-seg-btn" aria-pressed="false" style="height: 36px; font-size: 15px">Список</button></div></div><a href="FLOW-L2Search.dc.html" aria-label="Пошук адреси" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0b627c"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></a></div>
+</div>
+  </div>
+  <a href="FLOW-L1Map.dc.html" aria-label="Закрити" class="f2-dim" ref="{{ dimRef }}"></a>
+  <section class="f2-sheet" ref="{{ sheetRef }}" role="dialog" aria-label="Фільтр мапи" style="height: 476px"><div class="f2-drag" ref="{{ dragRef }}"><a href="FLOW-L1Map.dc.html" aria-label="Закрити" class="f2-grab" ref="{{ backRef }}"></a><h2 class="f2-stitle">Фільтр</h2></div><div style="padding: 0 20px 14px"><div class="fl-seg" role="group" aria-label="Фільтр"><span class="{{ lensCls }}" style="width: calc((100% - 8px) / 2)"></span><button type="button" class="fl-seg-btn" aria-pressed="{{ isAct }}" onClick="{{ pickAct }}" style="height: 36px; font-size: 15px">Активність</button><button type="button" class="fl-seg-btn" aria-pressed="{{ isDiff }}" onClick="{{ pickDiff }}" style="height: 36px; font-size: 15px">Важкість</button></div></div><div class="{{ actCls }}"><div class="f2-fchips" role="group" aria-label="Активність"><button type="button" class="{{ a0Cls }}" aria-pressed="{{ a0 }}" onClick="{{ pa0 }}">Всі</button><button type="button" class="{{ a1Cls }}" aria-pressed="{{ a1 }}" aria-label="Ходьба" onClick="{{ pa1 }}"><span class="f2-i-a0"></span></button><button type="button" class="{{ a2Cls }}" aria-pressed="{{ a2 }}" aria-label="Скандинавська ходьба" onClick="{{ pa2 }}"><span class="f2-i-a1"></span></button><button type="button" class="{{ a3Cls }}" aria-pressed="{{ a3 }}" aria-label="Біг" onClick="{{ pa3 }}"><span class="f2-i-a2"></span></button><button type="button" class="{{ a4Cls }}" aria-pressed="{{ a4 }}" aria-label="Велоспорт" onClick="{{ pa4 }}"><span class="f2-i-a3"></span></button></div><div style="margin-top: 10px"><button type="button" class="{{ ar1Cls }}" aria-pressed="{{ a1 }}" onClick="{{ pa1 }}"><span class="fl-dot"><span class="f2-i-a0"></span></span><span>Ходьба</span><span class="f2-tick"><span class="f2-i-check"></span></span></button><button type="button" class="{{ ar2Cls }}" aria-pressed="{{ a2 }}" onClick="{{ pa2 }}"><span class="fl-dot"><span class="f2-i-a1"></span></span><span>Скандинавська ходьба</span><span class="f2-tick"><span class="f2-i-check"></span></span></button><button type="button" class="{{ ar3Cls }}" aria-pressed="{{ a3 }}" onClick="{{ pa3 }}"><span class="fl-dot"><span class="f2-i-a2"></span></span><span>Біг</span><span class="f2-tick"><span class="f2-i-check"></span></span></button><button type="button" class="{{ ar4Cls }}" aria-pressed="{{ a4 }}" onClick="{{ pa4 }}"><span class="fl-dot"><span class="f2-i-a3"></span></span><span>Велоспорт</span><span class="f2-tick"><span class="f2-i-check"></span></span></button></div></div><div class="{{ diffCls }}"><div class="f2-fchips" role="group" aria-label="Важкість"><button type="button" class="{{ d0Cls }}" aria-pressed="{{ d0 }}" onClick="{{ pd0 }}">Всі</button><button type="button" class="{{ d1Cls }}" aria-pressed="{{ d1 }}" aria-label="Легкий маршрут" onClick="{{ pd1 }}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="color: #7c9a0e"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12 L12 3 A9 9 0 0 1 19.79 16.5 Z" fill="currentColor"/></svg></button><button type="button" class="{{ d2Cls }}" aria-pressed="{{ d2 }}" aria-label="Середній маршрут" onClick="{{ pd2 }}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="color: #e0801f"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12 L12 3 A9 9 0 1 1 4.21 16.5 Z" fill="currentColor"/></svg></button><button type="button" class="{{ d3Cls }}" aria-pressed="{{ d3 }}" aria-label="Важкий маршрут" onClick="{{ pd3 }}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="color: #d9483f"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="9" fill="currentColor"/></svg></button></div><div style="margin-top: 10px"><button type="button" class="{{ dr1Cls }}" aria-pressed="{{ d1 }}" onClick="{{ pd1 }}" style="min-height: 62px"><span class="fl-dot" style="background: #f3f5f6"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="color: #7c9a0e"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12 L12 3 A9 9 0 0 1 19.79 16.5 Z" fill="currentColor"/></svg></span><span>Легкий маршрут<span class="f2-sub">Чудово підходить для початківців</span></span><span class="f2-tick"><span class="f2-i-check"></span></span></button><button type="button" class="{{ dr2Cls }}" aria-pressed="{{ d2 }}" onClick="{{ pd2 }}" style="min-height: 62px"><span class="fl-dot" style="background: #f3f5f6"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="color: #e0801f"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12 L12 3 A9 9 0 1 1 4.21 16.5 Z" fill="currentColor"/></svg></span><span>Середній маршрут<span class="f2-sub">Підходить для досвідчених людей</span></span><span class="f2-tick"><span class="f2-i-check"></span></span></button><button type="button" class="{{ dr3Cls }}" aria-pressed="{{ d3 }}" onClick="{{ pd3 }}" style="min-height: 62px"><span class="fl-dot" style="background: #f3f5f6"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="color: #d9483f"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="9" fill="currentColor"/></svg></span><span>Важкий маршрут<span class="f2-sub">Підходить для професійних спортсменів</span></span><span class="f2-tick"><span class="f2-i-check"></span></span></button></div></div></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  reducedMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  // Apple-style spring (damping ratio + response); interruptible, keeps velocity on re-target.
+  springOf(value, onUpdate, precision) {
+    const self = this;
+    const s = { x: value, v: 0, target: value, k: 0, c: 0, raf: 0, last: 0, p: precision || 0.5 };
+    const step = (now) => {
+      const dt = Math.min(0.064, Math.max(0.001, (now - s.last) / 1000));
+      s.last = now;
+      const n = Math.ceil(dt / 0.004), h = dt / n;
+      for (let i = 0; i < n; i++) { const a = -s.k * (s.x - s.target) - s.c * s.v; s.v += a * h; s.x += s.v * h; }
+      if (Math.abs(s.v) < s.p * 4 && Math.abs(s.x - s.target) < s.p) { s.x = s.target; s.v = 0; s.raf = 0; onUpdate(s.x, true); return; }
+      onUpdate(s.x, false);
+      s.raf = requestAnimationFrame(step);
+    };
+    s.to = (target, opts) => {
+      const o = opts || {};
+      const response = o.response || 0.35, damping = o.damping == null ? 1 : o.damping;
+      if (o.velocity != null) s.v = o.velocity;
+      s.target = target;
+      const w = 2 * Math.PI / response;
+      s.k = w * w; s.c = 2 * damping * w;
+      if (self.reducedMotion()) { s.set(target); return; }
+      if (!s.raf) { s.last = performance.now(); s.raf = requestAnimationFrame(step); }
+    };
+    s.stop = () => { if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0; };
+    s.set = (x) => { s.stop(); s.x = x; s.v = 0; s.target = x; onUpdate(x, true); };
+    (this._springs = this._springs || []).push(s);
+    return s;
+  }
+  velTracker() {
+    const h = [];
+    return {
+      add(y, t) { h.push([y, t]); while (h.length > 2 && t - h[0][1] > 100) h.shift(); },
+      vel(now) {
+        if (h.length < 2) return 0;
+        if (now != null && now - h[h.length - 1][1] > 80) return 0;
+        const a = h[0], b = h[h.length - 1], dt = (b[1] - a[1]) / 1000;
+        return dt > 0.004 ? (b[0] - a[0]) / dt : 0;
+      },
+      reset() { h.length = 0; }
+    };
+  }
+  project(v, d) { d = d || 0.998; return (v / 1000) * d / (1 - d); }
+  rubber(over, dim) { const c = 0.55; return (over * dim * c) / (dim + c * Math.abs(over)); }
+  initSheet() {
+    if (this._sheetReady) return;
+    this._sheetReady = true;
+    this.H = 476;
+    this.vt = this.velTracker();
+    this.sy = this.springOf(0, (y) => this.applySheet(y), 0.5);
+    this.onDown = this.onDown.bind(this);
+    this.onMove = this.onMove.bind(this);
+    this.onUp = this.onUp.bind(this);
+    this.sheetRef = (el) => { this.sheetEl = el; if (el) this.applySheet(this.sy.x); };
+    this.dimRef = (el) => { this.dimEl = el; if (el) this.applySheet(this.sy.x); };
+    this.backRef = (el) => { this.backEl = el; };
+    this.dragRef = (el) => {
+      if (el === this.dragEl) return;
+      if (this.dragEl) this.unbind(this.dragEl);
+      this.dragEl = el;
+      if (el) this.bind(el);
+    };
+  }
+  bind(el) {
+    el.addEventListener('pointerdown', this.onDown);
+    el.addEventListener('pointermove', this.onMove);
+    el.addEventListener('pointerup', this.onUp);
+    el.addEventListener('pointercancel', this.onUp);
+  }
+  unbind(el) {
+    el.removeEventListener('pointerdown', this.onDown);
+    el.removeEventListener('pointermove', this.onMove);
+    el.removeEventListener('pointerup', this.onUp);
+    el.removeEventListener('pointercancel', this.onUp);
+  }
+  componentDidMount() {
+    if (this.reducedMotion()) return;
+    this.sy.set(this.H);
+    this.sy.to(0, { damping: 0.86, response: 0.42 });
+  }
+  componentWillUnmount() {
+    (this._springs || []).forEach((s) => s.stop());
+    if (this.dragEl) this.unbind(this.dragEl);
+  }
+  applySheet(y) {
+    if (this.sheetEl) this.sheetEl.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+    if (this.dimEl) this.dimEl.style.opacity = String(Math.max(0, Math.min(1, 1 - y / this.H)));
+  }
+  onDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    this.drag = { id: e.pointerId, y0: e.clientY, s0: this.sy.x, active: false };
+    this.sy.stop();
+    this.vt.reset();
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onMove(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.active) {
+      if (Math.abs(e.clientY - d.y0) < 8) return; // a tap stays a tap
+      d.active = true; d.y0 = e.clientY; d.s0 = this.sy.x;
+      try { this.dragEl.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const y = d.s0 + e.clientY - d.y0;
+    this.sy.set(y < 0 ? -this.rubber(-y, 844) : y); // rubber-band above the resting point
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onUp(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    this.drag = null;
+    if (!d.active) { if (this.sy.x !== 0) this.sy.to(0, { damping: 1, response: 0.35 }); return; }
+    const v = this.vt.vel(e.timeStamp);
+    if (this.sy.x + this.project(v) > this.H * 0.45 || v > 900) this.dismiss(v);
+    else this.sy.to(0, { damping: 0.9, response: 0.35, velocity: v });
+  }
+  dismiss(v) {
+    this.sy.to(this.H + 24, { damping: 1, response: 0.28, velocity: v || 0 });
+    setTimeout(() => { if (this.backEl) this.backEl.click(); }, this.reducedMotion() ? 0 : 240);
+  }
+  renderVals() {
+    this.initSheet();
+    const v = { sheetRef: this.sheetRef, dimRef: this.dimRef, backRef: this.backRef, dragRef: this.dragRef };
+    const tab = this.st('tab', 'act');
+    const a = this.st('a', 0), d = this.st('d', 0);
+    v.lensCls = 'fl-seg-lens ' + (tab === 'act' ? 'fl-lens-0' : 'fl-lens-1');
+    v.isAct = tab === 'act'; v.isDiff = tab === 'diff';
+    v.pickAct = () => this.setState({ tab: 'act' });
+    v.pickDiff = () => this.setState({ tab: 'diff' });
+    v.actCls = tab === 'act' ? '' : 'fl-hide';
+    v.diffCls = tab === 'diff' ? '' : 'fl-hide';
+    for (let i = 0; i < 5; i++) {
+      v['a' + i] = a === i;
+      v['a' + i + 'Cls'] = 'f2-fchip' + (a === i ? ' f2-fchip-on' : '');
+      v['ar' + i + 'Cls'] = 'f2-opt' + (a === i ? ' f2-opt-on' : '');
+      v['pa' + i] = () => this.setState({ a: i });
+    }
+    for (let i = 0; i < 4; i++) {
+      v['d' + i] = d === i;
+      v['d' + i + 'Cls'] = 'f2-fchip' + (d === i ? ' f2-fchip-on' : '');
+      v['dr' + i + 'Cls'] = 'f2-opt' + (d === i ? ' f2-opt-on' : '');
+      v['pd' + i] = () => this.setState({ d: i });
+    }
+    return v;
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

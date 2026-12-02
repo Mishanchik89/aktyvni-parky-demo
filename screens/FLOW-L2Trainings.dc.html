@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Усі тренування (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:#0b627c}a:hover{color:#084b5f}
+.fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
+.fl-bar{background:rgba(237,241,242,0.8);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 0.5px 0 rgba(15,28,34,0.12)}
+.fl-ib{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#0f1c22;text-decoration:none}
+.fl-ib:hover{color:#0f1c22;background:rgba(15,28,34,0.05)}
+.fl-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fl-scroll::-webkit-scrollbar{display:none}
+.fl-card{background:#ffffff;border-radius:22px}
+.fl-empty{margin:0;text-align:center;font-size:15px;line-height:20px;color:#53636b}
+.fl-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:999px;background:rgba(15,28,34,0.07)}
+.fl-seg-lens{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.12),0 0 0 0.5px rgba(15,28,34,0.05);transition:transform 420ms cubic-bezier(0.32,1.25,0.5,1)}
+.fl-seg-btn{position:relative;z-index:1;height:36px;border:0;padding:0 6px;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.004em;color:#53636b;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:color 200ms ease}
+.fl-seg-btn[aria-pressed=true]{color:#0f1c22}
+.fl-lens-0{transform:translateX(0)}
+.fl-lens-1{transform:translateX(100%)}
+.fl-lens-2{transform:translateX(200%)}
+.fl-lens-3{transform:translateX(300%)}
+@media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}.fl-seg-lens,.fl-sw,.fl-sw::after,.fl-fade,.fl-fade-off{transition:none}}
+@media (prefers-reduced-transparency: reduce){.fl-glass,.fl-bar{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
+@keyframes f2-in{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:none}}
+@keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes f2-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
+</style>
+</helmet>
+<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #edf1f2; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div class="fl-scroll" style="padding: 118px 16px 40px">
+    <div class="fl-seg" role="group" aria-label="Період"><span class="{{ lensCls }}" style="width: calc((100% - 8px) / 4)"></span><button type="button" class="fl-seg-btn" aria-pressed="{{ p0 }}" onClick="{{ pick0 }}" style="height: 36px; font-size: 14px">Тиждень</button><button type="button" class="fl-seg-btn" aria-pressed="{{ p1 }}" onClick="{{ pick1 }}" style="height: 36px; font-size: 14px">Місяць</button><button type="button" class="fl-seg-btn" aria-pressed="{{ p2 }}" onClick="{{ pick2 }}" style="height: 36px; font-size: 14px">Рік</button><button type="button" class="fl-seg-btn" aria-pressed="{{ p3 }}" onClick="{{ pick3 }}" style="height: 36px; font-size: 14px">Весь час</button></div>
+    <div class="fl-card" style="margin-top: 16px; padding: 22px 16px"><p class="fl-empty">Ви ще не проявили жодну активність</p></div>
+  </div>
+  <header class="fl-bar" style="position: absolute; left: 0; right: 0; top: 0; height: 106px; box-sizing: border-box; padding: 54px 8px 0; display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; z-index: 10"><a href="FLOW-L1Profile.dc.html" aria-label="Назад" class="fl-ib"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><div style="text-align: center; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.008em">Активності</div><div style="display: flex; justify-content: flex-end"></div></header>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  renderVals() {
+    const v = {};
+    const p = this.st('p', 3);
+    v.lensCls = 'fl-seg-lens fl-lens-' + p;
+    for (let i = 0; i < 4; i++) { v['p' + i] = p === i; v['pick' + i] = () => this.setState({ p: i }); }
+    return v;
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

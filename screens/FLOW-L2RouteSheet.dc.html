@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Шторка маршруту (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:#0b627c}a:hover{color:#084b5f}
+.fl-press{transition:transform 140ms ease-out}
+.fl-press:active{transform:scale(0.96);transition:transform 60ms ease-out}
+.fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
+.fl-glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.9),inset 0 0 0 0.5px rgba(15,28,34,0.08),0 10px 30px rgba(15,28,34,0.14)}
+.fl-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:999px;background:rgba(15,28,34,0.07)}
+.fl-seg-lens{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.12),0 0 0 0.5px rgba(15,28,34,0.05);transition:transform 420ms cubic-bezier(0.32,1.25,0.5,1)}
+.fl-seg-btn{position:relative;z-index:1;height:36px;border:0;padding:0 6px;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.004em;color:#53636b;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:color 200ms ease}
+.fl-seg-btn[aria-pressed=true]{color:#0f1c22}
+.fl-lens-0{transform:translateX(0)}
+.fl-lens-1{transform:translateX(100%)}
+.fl-lens-2{transform:translateX(200%)}
+.fl-lens-3{transform:translateX(300%)}
+.fl-num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}.fl-seg-lens,.fl-sw,.fl-sw::after,.fl-fade,.fl-fade-off{transition:none}}
+@media (prefers-reduced-transparency: reduce){.fl-glass,.fl-bar{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
+.fl-i-nav{display:inline-block;flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M237.33,106.21,61.41,41l-.16-.05A16,16,0,0,0,40.9,61.25a1,1,0,0,0,.05.16l65.26,175.92A15.77,15.77,0,0,0,121.28,248h.3a15.77,15.77,0,0,0,15-11.29l.06-.2,21.84-78,78-21.84.2-.06a16,16,0,0,0,.62-30.38ZM149.84,144.3a8,8,0,0,0-5.54,5.54L121.3,232l-.06-.17L56,56l175.82,65.22.16.06Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M237.33,106.21,61.41,41l-.16-.05A16,16,0,0,0,40.9,61.25a1,1,0,0,0,.05.16l65.26,175.92A15.77,15.77,0,0,0,121.28,248h.3a15.77,15.77,0,0,0,15-11.29l.06-.2,21.84-78,78-21.84.2-.06a16,16,0,0,0,.62-30.38ZM149.84,144.3a8,8,0,0,0-5.54,5.54L121.3,232l-.06-.17L56,56l175.82,65.22.16.06Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.fl-i-info{display:inline-block;flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.fl-seg-lake .fl-seg-lens{background:#0b627c;box-shadow:0 3px 8px rgba(11,98,124,0.3)}
+.fl-seg-lake .fl-seg-btn{color:#53636b}
+.fl-seg-lake .fl-seg-btn[aria-pressed=true]{color:#ffffff}
+.fl-layer{transition:opacity 220ms ease}
+.fl-rpin{position:absolute;width:34px;height:34px;border-radius:999px;background:#0b627c;color:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #ffffff,0 4px 10px rgba(15,28,34,0.22)}
+.fl-pill{height:34px;padding:0 12px;border-radius:17px;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;text-decoration:none}
+.fl-pill-lake,.fl-pill-lake:hover{background:#0b627c;color:#ffffff}
+.fl-pill-tint,.fl-pill-tint:hover{background:#e1eef2;color:#0b627c}
+.f2-dim{position:absolute;inset:0;z-index:30;display:block;background:rgba(8,24,30,0.42)}
+.f2-sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;box-sizing:border-box;background:#ffffff;border-radius:28px 28px 0 0;box-shadow:0 -0.5px 0 rgba(15,28,34,0.08),0 -12px 40px rgba(15,28,34,0.18);will-change:transform}
+.f2-drag{touch-action:none;cursor:grab}
+.f2-grab{display:block;height:26px;position:relative}
+.f2-grab::after{content:"";position:absolute;left:50%;top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:#c4ccd0}
+@keyframes f2-in{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:none}}
+@keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes f2-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
+</style>
+</helmet>
+<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #e6e9e4; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div aria-hidden="true" inert style="position: absolute; inset: 0">
+<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #e6e9e4; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <svg viewBox="0 0 390 844" width="390" height="844" aria-hidden="true" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0"><rect x="-400" y="-400" width="1190" height="1644" fill="#e6e9e4"/>
+<g fill="#dadfd9"><rect x="292" y="70" width="74" height="54" rx="6"/><rect x="186" y="58" width="44" height="58" rx="6"/><rect x="246" y="40" width="34" height="40" rx="6"/><rect x="18" y="476" width="62" height="42" rx="6"/><rect x="24" y="536" width="54" height="50" rx="6"/><rect x="96" y="548" width="44" height="42" rx="6"/><rect x="226" y="610" width="60" height="44" rx="6"/><rect x="40" y="640" width="70" height="60" rx="6"/><rect x="300" y="680" width="70" height="56" rx="6"/><rect x="30" y="20" width="60" height="46" rx="6"/><rect x="320" y="760" width="58" height="50" rx="6"/><rect x="190" y="740" width="70" height="52" rx="6"/></g>
+<path d="M96 214 C150 176 290 178 336 236 C372 282 360 388 310 430 C256 474 142 470 104 420 C70 376 60 252 96 214Z" fill="#d3e5d2"/>
+<path d="M20 108 C60 88 140 94 160 128 C176 158 150 194 110 202 C70 210 26 194 18 158 C14 138 14 120 20 108Z" fill="#d3e5d2"/>
+<path d="M262 470 C300 454 372 462 384 504 C394 544 362 584 318 588 C276 592 246 568 244 532 C242 504 248 480 262 470Z" fill="#d3e5d2"/>
+<path d="M-20 700 C60 660 120 610 160 560 C196 512 210 470 250 452 C300 430 360 400 410 340" stroke="#b9d6e1" stroke-width="22" fill="none" stroke-linecap="round"/>
+<path d="M160 248 C196 222 262 228 280 262 C298 298 272 338 226 346 C182 354 146 330 142 298 C140 276 146 260 160 248Z" fill="#b9d6e1"/>
+<g stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M-10 462 C60 462 110 470 150 500 C200 540 250 620 400 640"/><path d="M236 -10 C236 70 240 140 252 186"/><path d="M150 854 C156 770 170 700 200 650"/><path d="M-10 250 L70 256"/><path d="M-10 760 C80 750 200 790 400 770"/></g>
+<g stroke="#f7f9f5" stroke-width="3" fill="none" stroke-linecap="round"><path d="M150 360 C130 330 128 270 156 240 C190 208 266 212 294 252 C318 290 300 346 254 366 C218 380 180 380 150 360Z"/><path d="M104 420 C130 400 140 380 150 360"/><path d="M294 252 C316 232 330 230 336 236"/></g></svg>
+  <div class="fl-layer"><svg viewBox="0 0 390 844" width="390" height="844" aria-hidden="true" style="position: absolute; inset: 0"><g stroke="#0b627c" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"><path d="M196 214 C180 260 160 300 150 364 C140 420 118 500 112 582"/><path d="M196 214 C236 240 270 300 290 360 C300 400 300 430 298 468"/><path d="M112 582 C150 600 210 600 298 468"/></g></svg><a href="FLOW-L2RouteSheet.dc.html" aria-label="Активний маршрут" class="fl-rpin" style="left: 178px; top: 196px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg></a><a href="FLOW-L2RouteSheet.dc.html" aria-label="Активний маршрут" class="fl-rpin" style="left: 96px; top: 566px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg></a><a href="FLOW-L2RouteSheet.dc.html" aria-label="Активний маршрут" class="fl-rpin" style="left: 282px; top: 452px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg></a></div>
+  <span role="img" aria-label="Ви тут" style="position: absolute; left: 176px; top: 476px; width: 40px; height: 40px; border-radius: 999px; background: rgba(11,98,124,0.18); display: flex; align-items: center; justify-content: center"><span style="width: 16px; height: 16px; border-radius: 999px; background: #0b627c; box-shadow: 0 0 0 3px #ffffff, 0 2px 6px rgba(15,28,34,0.3)"></span></span>
+  <div style="position: absolute; left: 16px; right: 16px; top: 56px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; align-items: center; z-index: 12"><a href="FLOW-L2Bookmarks.dc.html" aria-label="Обрані маршрути" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0b627c"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"/></svg></a><div class="fl-glass" style="border-radius: 22px"><div class="fl-seg fl-seg-lake" role="group" aria-label="Вигляд"><span class="fl-seg-lens fl-lens-0" style="width: calc((100% - 8px) / 2)"></span><button type="button" class="fl-seg-btn" aria-pressed="true" style="height: 36px; font-size: 15px">Мапа</button><button type="button" class="fl-seg-btn" aria-pressed="false" style="height: 36px; font-size: 15px">Список</button></div></div><a href="FLOW-L2Search.dc.html" aria-label="Пошук адреси" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0b627c"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></a></div>
+</div>
+  </div>
+  <a href="FLOW-L1Map.dc.html" aria-label="Закрити" class="f2-dim" ref="{{ dimRef }}"></a>
+  <section class="f2-sheet" ref="{{ sheetRef }}" role="dialog" aria-label="Шторка маршруту" style="height: 392px"><div class="f2-drag" ref="{{ dragRef }}"><a href="FLOW-L1Map.dc.html" aria-label="Закрити" class="f2-grab" ref="{{ backRef }}"></a><div style="padding: 2px 20px 0; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; align-items: center"><img src="img/ap-group.jpg" alt="" width="64" height="64" style="display: block; width: 64px; height: 64px; border-radius: 16px; object-fit: cover"><div style="min-width: 0"><div style="font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.008em">Ботанічний сад ім. Гришка</div><div class="fl-num" style="font-size: 15px; line-height: 20px; color: #53636b">1,885&nbsp;км</div></div></div></div><div style="padding: 16px 20px 0; display: flex; gap: 8px"><a href="#" class="fl-pill fl-pill-lake fl-press"><span class="fl-i-nav"></span>Маршрут</a><a href="#" class="fl-pill fl-pill-tint fl-press"><span class="fl-i-info"></span>Інформація</a></div><div style="padding: 16px 20px 0"><img src="img/ap-listen.jpg" alt="" width="350" height="176" style="display: block; width: 100%; height: 176px; border-radius: 22px; object-fit: cover; object-position: 50% 40%"></div><div aria-hidden="true" style="display: flex; justify-content: center; gap: 6px; padding-top: 12px"><span style="width: 6px; height: 6px; border-radius: 3px; background: #0b627c"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #c4ccd0"></span></div></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  reducedMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  // Apple-style spring (damping ratio + response); interruptible, keeps velocity on re-target.
+  springOf(value, onUpdate, precision) {
+    const self = this;
+    const s = { x: value, v: 0, target: value, k: 0, c: 0, raf: 0, last: 0, p: precision || 0.5 };
+    const step = (now) => {
+      const dt = Math.min(0.064, Math.max(0.001, (now - s.last) / 1000));
+      s.last = now;
+      const n = Math.ceil(dt / 0.004), h = dt / n;
+      for (let i = 0; i < n; i++) { const a = -s.k * (s.x - s.target) - s.c * s.v; s.v += a * h; s.x += s.v * h; }
+      if (Math.abs(s.v) < s.p * 4 && Math.abs(s.x - s.target) < s.p) { s.x = s.target; s.v = 0; s.raf = 0; onUpdate(s.x, true); return; }
+      onUpdate(s.x, false);
+      s.raf = requestAnimationFrame(step);
+    };
+    s.to = (target, opts) => {
+      const o = opts || {};
+      const response = o.response || 0.35, damping = o.damping == null ? 1 : o.damping;
+      if (o.velocity != null) s.v = o.velocity;
+      s.target = target;
+      const w = 2 * Math.PI / response;
+      s.k = w * w; s.c = 2 * damping * w;
+      if (self.reducedMotion()) { s.set(target); return; }
+      if (!s.raf) { s.last = performance.now(); s.raf = requestAnimationFrame(step); }
+    };
+    s.stop = () => { if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0; };
+    s.set = (x) => { s.stop(); s.x = x; s.v = 0; s.target = x; onUpdate(x, true); };
+    (this._springs = this._springs || []).push(s);
+    return s;
+  }
+  velTracker() {
+    const h = [];
+    return {
+      add(y, t) { h.push([y, t]); while (h.length > 2 && t - h[0][1] > 100) h.shift(); },
+      vel(now) {
+        if (h.length < 2) return 0;
+        if (now != null && now - h[h.length - 1][1] > 80) return 0;
+        const a = h[0], b = h[h.length - 1], dt = (b[1] - a[1]) / 1000;
+        return dt > 0.004 ? (b[0] - a[0]) / dt : 0;
+      },
+      reset() { h.length = 0; }
+    };
+  }
+  project(v, d) { d = d || 0.998; return (v / 1000) * d / (1 - d); }
+  rubber(over, dim) { const c = 0.55; return (over * dim * c) / (dim + c * Math.abs(over)); }
+  initSheet() {
+    if (this._sheetReady) return;
+    this._sheetReady = true;
+    this.H = 392;
+    this.vt = this.velTracker();
+    this.sy = this.springOf(0, (y) => this.applySheet(y), 0.5);
+    this.onDown = this.onDown.bind(this);
+    this.onMove = this.onMove.bind(this);
+    this.onUp = this.onUp.bind(this);
+    this.sheetRef = (el) => { this.sheetEl = el; if (el) this.applySheet(this.sy.x); };
+    this.dimRef = (el) => { this.dimEl = el; if (el) this.applySheet(this.sy.x); };
+    this.backRef = (el) => { this.backEl = el; };
+    this.dragRef = (el) => {
+      if (el === this.dragEl) return;
+      if (this.dragEl) this.unbind(this.dragEl);
+      this.dragEl = el;
+      if (el) this.bind(el);
+    };
+  }
+  bind(el) {
+    el.addEventListener('pointerdown', this.onDown);
+    el.addEventListener('pointermove', this.onMove);
+    el.addEventListener('pointerup', this.onUp);
+    el.addEventListener('pointercancel', this.onUp);
+  }
+  unbind(el) {
+    el.removeEventListener('pointerdown', this.onDown);
+    el.removeEventListener('pointermove', this.onMove);
+    el.removeEventListener('pointerup', this.onUp);
+    el.removeEventListener('pointercancel', this.onUp);
+  }
+  componentDidMount() {
+    if (this.reducedMotion()) return;
+    this.sy.set(this.H);
+    this.sy.to(0, { damping: 0.86, response: 0.42 });
+  }
+  componentWillUnmount() {
+    (this._springs || []).forEach((s) => s.stop());
+    if (this.dragEl) this.unbind(this.dragEl);
+  }
+  applySheet(y) {
+    if (this.sheetEl) this.sheetEl.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+    if (this.dimEl) this.dimEl.style.opacity = String(Math.max(0, Math.min(1, 1 - y / this.H)));
+  }
+  onDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    this.drag = { id: e.pointerId, y0: e.clientY, s0: this.sy.x, active: false };
+    this.sy.stop();
+    this.vt.reset();
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onMove(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.active) {
+      if (Math.abs(e.clientY - d.y0) < 8) return; // a tap stays a tap
+      d.active = true; d.y0 = e.clientY; d.s0 = this.sy.x;
+      try { this.dragEl.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const y = d.s0 + e.clientY - d.y0;
+    this.sy.set(y < 0 ? -this.rubber(-y, 844) : y); // rubber-band above the resting point
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onUp(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    this.drag = null;
+    if (!d.active) { if (this.sy.x !== 0) this.sy.to(0, { damping: 1, response: 0.35 }); return; }
+    const v = this.vt.vel(e.timeStamp);
+    if (this.sy.x + this.project(v) > this.H * 0.45 || v > 900) this.dismiss(v);
+    else this.sy.to(0, { damping: 0.9, response: 0.35, velocity: v });
+  }
+  dismiss(v) {
+    this.sy.to(this.H + 24, { damping: 1, response: 0.28, velocity: v || 0 });
+    setTimeout(() => { if (this.backEl) this.backEl.click(); }, this.reducedMotion() ? 0 : 240);
+  }
+  renderVals() {
+    this.initSheet();
+    const v = { sheetRef: this.sheetRef, dimRef: this.dimRef, backRef: this.backRef, dragRef: this.dragRef };
+    return v;
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

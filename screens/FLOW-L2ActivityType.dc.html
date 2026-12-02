@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Вибір активності (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:#0b627c}a:hover{color:#084b5f}
+.fl-press{transition:transform 140ms ease-out}
+.fl-press:active{transform:scale(0.96);transition:transform 60ms ease-out}
+.fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
+.fl-glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.9),inset 0 0 0 0.5px rgba(15,28,34,0.08),0 10px 30px rgba(15,28,34,0.14)}
+.fl-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fl-scroll::-webkit-scrollbar{display:none}
+.fl-card{background:#ffffff;border-radius:22px}
+.fl-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto 14px;column-gap:12px;align-items:center;min-height:54px;padding:0 16px;color:#0f1c22;text-decoration:none;position:relative;font-size:17px;line-height:22px;letter-spacing:-0.008em}
+.fl-row+.fl-row::before{content:"";position:absolute;left:62px;right:0;top:0;border-top:0.5px solid rgba(15,28,34,0.14)}
+a.fl-row:hover{background:rgba(15,28,34,0.03);color:#0f1c22}
+.fl-dot{width:34px;height:34px;border-radius:17px;background:#e1eef2;color:#0b627c;display:flex;align-items:center;justify-content:center}
+.fl-chev{color:#a3b0b6;display:flex}
+.fl-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:999px;background:rgba(15,28,34,0.07)}
+.fl-seg-lens{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.12),0 0 0 0.5px rgba(15,28,34,0.05);transition:transform 420ms cubic-bezier(0.32,1.25,0.5,1)}
+.fl-seg-btn{position:relative;z-index:1;height:36px;border:0;padding:0 6px;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.004em;color:#53636b;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:color 200ms ease}
+.fl-seg-btn[aria-pressed=true]{color:#0f1c22}
+.fl-lens-0{transform:translateX(0)}
+.fl-lens-1{transform:translateX(100%)}
+.fl-lens-2{transform:translateX(200%)}
+.fl-lens-3{transform:translateX(300%)}
+.fl-fade{transition:opacity 200ms ease,visibility 0s linear 0s}
+.fl-num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}.fl-seg-lens,.fl-sw,.fl-sw::after,.fl-fade,.fl-fade-off{transition:none}}
+@media (prefers-reduced-transparency: reduce){.fl-glass,.fl-bar{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
+.f2-dim{position:absolute;inset:0;z-index:30;display:block;background:rgba(8,24,30,0.42)}
+.f2-sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;box-sizing:border-box;background:#ffffff;border-radius:28px 28px 0 0;box-shadow:0 -0.5px 0 rgba(15,28,34,0.08),0 -12px 40px rgba(15,28,34,0.18);will-change:transform}
+.f2-drag{touch-action:none;cursor:grab}
+.f2-grab{display:block;height:26px;position:relative}
+.f2-grab::after{content:"";position:absolute;left:50%;top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:#c4ccd0}
+.f2-stitle{margin:0;padding:0 20px 12px;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-0.018em}
+.f2-opt{display:grid;grid-template-columns:34px minmax(0,1fr) 24px;column-gap:12px;align-items:center;width:100%;min-height:54px;padding:0 16px;border:0;background:transparent;font:inherit;font-size:17px;line-height:22px;color:#0f1c22;text-align:left;cursor:pointer;position:relative;letter-spacing:-0.008em;transition:background-color 160ms ease;box-sizing:border-box}
+.f2-opt+.f2-opt::before{content:"";position:absolute;left:62px;right:0;top:0;border-top:0.5px solid rgba(15,28,34,0.14)}
+.f2-opt-on{background:#e1eef2}
+.f2-tick{width:24px;height:24px;border-radius:12px;box-shadow:inset 0 0 0 2px #c4ccd0;color:#ffffff;display:flex;align-items:center;justify-content:center}
+.f2-tick>*{opacity:0}
+.f2-opt-on .f2-tick{background:#0b627c;box-shadow:none}
+.f2-opt-on .f2-tick>*{opacity:1}
+@keyframes f2-in{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:none}}
+@keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes f2-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
+.f2-i-check{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");display:inline-block;flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+</style>
+</helmet>
+<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #edf1f2; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div aria-hidden="true" inert style="position: absolute; inset: 0">
+<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #edf1f2; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div class="fl-fade" style="position: absolute; left: 0; right: 0; top: 342px; bottom: 0"><span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 14px; z-index: 1; pointer-events: none; background: linear-gradient(#edf1f2, rgba(237,241,242,0))"></span><div class="fl-scroll" style="padding: 4px 16px 184px"><div class="fl-card" style="overflow: hidden"><a href="FLOW-L2ActivityType.dc.html" class="fl-row"><span class="fl-dot"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm64,112a8,8,0,0,1-8,8c-35.31,0-52.95-17.81-67.12-32.12-2.74-2.77-5.36-5.4-8-7.84l-13.43,30.88,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92,1.2-34.7,8.58a163.88,163.88,0,0,0-30.57,21.77,8,8,0,0,1-10.95-11.66c2.5-2.35,61.69-57.23,98.72-25.08,3.83,3.32,7.48,7,11,10.57C166.19,122.7,179.36,136,208,136A8,8,0,0,1,216,144Z"/></svg></span><span>Ходьба</span><span></span><span class="fl-chev"><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span></a><a href="FLOW-L2HeartZones.dc.html" class="fl-row"><span class="fl-dot"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></svg></span><span>Зони пульсу</span><span></span><span class="fl-chev"><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span></a><a href="FLOW-L2HeartMonitor.dc.html" class="fl-row"><span class="fl-dot"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M208,128a79.94,79.94,0,0,0-32.7-64.47l-6.24-34.38A16,16,0,0,0,153.32,16H102.68A16,16,0,0,0,86.94,29.15L80.7,63.53a79.9,79.9,0,0,0,0,128.94l6.24,34.38A16,16,0,0,0,102.68,240h50.64a16,16,0,0,0,15.74-13.15l6.24-34.38A79.94,79.94,0,0,0,208,128ZM102.68,32h50.64l3.91,21.55a79.75,79.75,0,0,0-58.46,0ZM64,128a64,64,0,1,1,64,64A64.07,64.07,0,0,1,64,128Zm89.32,96H102.68l-3.91-21.55a79.75,79.75,0,0,0,58.46,0ZM120,128V88a8,8,0,0,1,16,0v32h32a8,8,0,0,1,0,16H128A8,8,0,0,1,120,128Z"/></svg></span><span>Пульсометр</span><span></span><span class="fl-chev"><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span></a></div></div></div>
+  <div style="position: absolute; left: 0; right: 0; top: 0; height: 342px; padding: 54px 16px 0; box-sizing: border-box; background: #edf1f2; z-index: 6"><div style="height: 44px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center"><span></span><div style="text-align: center; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.008em">Ходьба</div><a href="FLOW-L2ActivityType.dc.html" aria-label="Вибір активності" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0b627c"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm64,112a8,8,0,0,1-8,8c-35.31,0-52.95-17.81-67.12-32.12-2.74-2.77-5.36-5.4-8-7.84l-13.43,30.88,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92,1.2-34.7,8.58a163.88,163.88,0,0,0-30.57,21.77,8,8,0,0,1-10.95-11.66c2.5-2.35,61.69-57.23,98.72-25.08,3.83,3.32,7.48,7,11,10.57C166.19,122.7,179.36,136,208,136A8,8,0,0,1,216,144Z"/></svg></a></div><div style="text-align: center"><div class="fl-num" style="font-size: 64px; line-height: 68px; font-weight: 700; letter-spacing: -0.035em">00:00</div><div style="font-size: 15px; line-height: 20px; color: #53636b">Активна тривалість</div></div><div style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0"><span class="fl-num" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.03em">0,0</span><span style="font-size: 13px; line-height: 18px; color: #53636b; text-align: center">Дистанція<br>км</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0"><span class="fl-num" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.03em">0</span><span style="font-size: 13px; line-height: 18px; color: #53636b; text-align: center">Активні калорії<br>ккал</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0"><span class="fl-num" style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.03em">00:00</span><span style="font-size: 13px; line-height: 18px; color: #53636b; text-align: center">Темп<br>хв/км</span></div></div><div style="margin-top: 14px"><div class="fl-seg" role="group" aria-label="Вигляд тренування"><span class="fl-seg-lens fl-lens-2" style="width: calc((100% - 8px) / 3)"></span><button type="button" class="fl-seg-btn" aria-pressed="false" style="height: 36px; font-size: 14px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/></svg>Мапа</button><button type="button" class="fl-seg-btn" aria-pressed="false" style="height: 36px; font-size: 14px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>Показники</button><button type="button" class="fl-seg-btn" aria-pressed="true" style="height: 36px; font-size: 14px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></svg>Налаштування</button></div></div></div>
+</div>
+  </div>
+  <a href="FLOW-L1Workout.dc.html" aria-label="Закрити" class="f2-dim" ref="{{ dimRef }}"></a>
+  <section class="f2-sheet" ref="{{ sheetRef }}" role="dialog" aria-label="Вибір активності" style="height: 382px"><div class="f2-drag" ref="{{ dragRef }}"><a href="FLOW-L1Workout.dc.html" aria-label="Закрити" class="f2-grab" ref="{{ backRef }}"></a><h2 class="f2-stitle">Оберіть активність</h2></div><div role="radiogroup" aria-label="Оберіть активність"><button type="button" class="{{ o0Cls }}" aria-pressed="{{ o0 }}" onClick="{{ picko0 }}"><span class="fl-dot"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm64,112a8,8,0,0,1-8,8c-35.31,0-52.95-17.81-67.12-32.12-2.74-2.77-5.36-5.4-8-7.84l-13.43,30.88,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92,1.2-34.7,8.58a163.88,163.88,0,0,0-30.57,21.77,8,8,0,0,1-10.95-11.66c2.5-2.35,61.69-57.23,98.72-25.08,3.83,3.32,7.48,7,11,10.57C166.19,122.7,179.36,136,208,136A8,8,0,0,1,216,144Z"/></svg></span><span>Ходьба</span><span class="f2-tick"><span class="f2-i-check"></span></span></button><button type="button" class="{{ o1Cls }}" aria-pressed="{{ o1 }}" onClick="{{ picko1 }}"><span class="fl-dot"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm48,112v88a8,8,0,0,1-16,0V151.66c-25.75-2.25-34.35-15.52-42-27.36-2.85-4.39-5.56-8.57-9.13-12.19l-13.4,30.81,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.14-10.52L122.19,96.5a8,8,0,0,1,11-3.92,40.92,40.92,0,0,1,8,5.47c6.37,5.52,10.51,11.91,14.16,17.55,7.68,11.84,13.22,20.4,36.6,20.4A8,8,0,0,1,200,144ZM72,152a8,8,0,0,0,7.35-4.85l24-56a8,8,0,0,0-4.2-10.5l-28-12a8,8,0,0,0-10.5,4.2l-24,56a8,8,0,0,0,4.2,10.5l28,12A8,8,0,0,0,72,152ZM54.51,127.8,72.2,86.5l13.3,5.7L67.8,133.49Z"/></svg></span><span>Скандинавська ходьба</span><span class="f2-tick"><span class="f2-i-check"></span></span></button><button type="button" class="{{ o2Cls }}" aria-pressed="{{ o2 }}" onClick="{{ picko2 }}"><span class="fl-dot"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M152,88a32,32,0,1,0-32-32A32,32,0,0,0,152,88Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,40Zm67.31,100.68c-.61.28-7.49,3.28-19.67,3.28-13.85,0-34.55-3.88-60.69-20a169.31,169.31,0,0,1-15.41,32.34,104.29,104.29,0,0,1,31.31,15.81C173.92,186.65,184,207.35,184,232a8,8,0,0,1-16,0c0-41.7-34.69-56.71-54.14-61.85-.55.7-1.12,1.41-1.69,2.1-19.64,23.8-44.25,36.18-71.63,36.18A92.29,92.29,0,0,1,31.2,208,8,8,0,0,1,32.8,192c25.92,2.58,48.47-7.49,67-30,12.49-15.14,21-33.61,25.25-47C86.13,92.35,61.27,111.63,61,111.84A8,8,0,1,1,51,99.36c1.5-1.2,37.22-29,89.51,6.57,45.47,30.91,71.93,20.31,72.18,20.19a8,8,0,1,1,6.63,14.56Z"/></svg></span><span>Біг</span><span class="f2-tick"><span class="f2-i-check"></span></span></button><button type="button" class="{{ o3Cls }}" aria-pressed="{{ o3 }}" onClick="{{ picko3 }}"><span class="fl-dot"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M208,112a47.81,47.81,0,0,0-16.93,3.09L165.93,72H192a8,8,0,0,1,8,8,8,8,0,0,0,16,0,24,24,0,0,0-24-24H152a8,8,0,0,0-6.91,12l11.65,20H99.26L82.91,60A8,8,0,0,0,76,56H48a8,8,0,0,0,0,16H71.41L85.12,95.51,69.41,117.06a48.13,48.13,0,1,0,12.92,9.44l11.59-15.9L125.09,164A8,8,0,1,0,138.91,156l-30.32-52h57.48l11.19,19.17A48,48,0,1,0,208,112ZM80,160a32,32,0,1,1-20.21-29.74l-18.25,25a8,8,0,1,0,12.92,9.42l18.25-25A31.88,31.88,0,0,1,80,160Zm128,32a32,32,0,0,1-22.51-54.72L201.09,164A8,8,0,1,0,214.91,156L199.3,129.21A32,32,0,1,1,208,192Z"/></svg></span><span>Велоспорт</span><span class="f2-tick"><span class="f2-i-check"></span></span></button><button type="button" class="{{ o4Cls }}" aria-pressed="{{ o4 }}" onClick="{{ picko4 }}"><span class="fl-dot"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.82c0,.06,0,.12,0,.18s0,.12,0,.18V192Zm32-24H208V88h16Z"/></svg></span><span>Зал/майданчик</span><span class="f2-tick"><span class="f2-i-check"></span></span></button></div></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  reducedMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  // Apple-style spring (damping ratio + response); interruptible, keeps velocity on re-target.
+  springOf(value, onUpdate, precision) {
+    const self = this;
+    const s = { x: value, v: 0, target: value, k: 0, c: 0, raf: 0, last: 0, p: precision || 0.5 };
+    const step = (now) => {
+      const dt = Math.min(0.064, Math.max(0.001, (now - s.last) / 1000));
+      s.last = now;
+      const n = Math.ceil(dt / 0.004), h = dt / n;
+      for (let i = 0; i < n; i++) { const a = -s.k * (s.x - s.target) - s.c * s.v; s.v += a * h; s.x += s.v * h; }
+      if (Math.abs(s.v) < s.p * 4 && Math.abs(s.x - s.target) < s.p) { s.x = s.target; s.v = 0; s.raf = 0; onUpdate(s.x, true); return; }
+      onUpdate(s.x, false);
+      s.raf = requestAnimationFrame(step);
+    };
+    s.to = (target, opts) => {
+      const o = opts || {};
+      const response = o.response || 0.35, damping = o.damping == null ? 1 : o.damping;
+      if (o.velocity != null) s.v = o.velocity;
+      s.target = target;
+      const w = 2 * Math.PI / response;
+      s.k = w * w; s.c = 2 * damping * w;
+      if (self.reducedMotion()) { s.set(target); return; }
+      if (!s.raf) { s.last = performance.now(); s.raf = requestAnimationFrame(step); }
+    };
+    s.stop = () => { if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0; };
+    s.set = (x) => { s.stop(); s.x = x; s.v = 0; s.target = x; onUpdate(x, true); };
+    (this._springs = this._springs || []).push(s);
+    return s;
+  }
+  velTracker() {
+    const h = [];
+    return {
+      add(y, t) { h.push([y, t]); while (h.length > 2 && t - h[0][1] > 100) h.shift(); },
+      vel(now) {
+        if (h.length < 2) return 0;
+        if (now != null && now - h[h.length - 1][1] > 80) return 0;
+        const a = h[0], b = h[h.length - 1], dt = (b[1] - a[1]) / 1000;
+        return dt > 0.004 ? (b[0] - a[0]) / dt : 0;
+      },
+      reset() { h.length = 0; }
+    };
+  }
+  project(v, d) { d = d || 0.998; return (v / 1000) * d / (1 - d); }
+  rubber(over, dim) { const c = 0.55; return (over * dim * c) / (dim + c * Math.abs(over)); }
+  initSheet() {
+    if (this._sheetReady) return;
+    this._sheetReady = true;
+    this.H = 382;
+    this.vt = this.velTracker();
+    this.sy = this.springOf(0, (y) => this.applySheet(y), 0.5);
+    this.onDown = this.onDown.bind(this);
+    this.onMove = this.onMove.bind(this);
+    this.onUp = this.onUp.bind(this);
+    this.sheetRef = (el) => { this.sheetEl = el; if (el) this.applySheet(this.sy.x); };
+    this.dimRef = (el) => { this.dimEl = el; if (el) this.applySheet(this.sy.x); };
+    this.backRef = (el) => { this.backEl = el; };
+    this.dragRef = (el) => {
+      if (el === this.dragEl) return;
+      if (this.dragEl) this.unbind(this.dragEl);
+      this.dragEl = el;
+      if (el) this.bind(el);
+    };
+  }
+  bind(el) {
+    el.addEventListener('pointerdown', this.onDown);
+    el.addEventListener('pointermove', this.onMove);
+    el.addEventListener('pointerup', this.onUp);
+    el.addEventListener('pointercancel', this.onUp);
+  }
+  unbind(el) {
+    el.removeEventListener('pointerdown', this.onDown);
+    el.removeEventListener('pointermove', this.onMove);
+    el.removeEventListener('pointerup', this.onUp);
+    el.removeEventListener('pointercancel', this.onUp);
+  }
+  componentDidMount() {
+    if (this.reducedMotion()) return;
+    this.sy.set(this.H);
+    this.sy.to(0, { damping: 0.86, response: 0.42 });
+  }
+  componentWillUnmount() {
+    (this._springs || []).forEach((s) => s.stop());
+    if (this.dragEl) this.unbind(this.dragEl);
+  }
+  applySheet(y) {
+    if (this.sheetEl) this.sheetEl.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+    if (this.dimEl) this.dimEl.style.opacity = String(Math.max(0, Math.min(1, 1 - y / this.H)));
+  }
+  onDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    this.drag = { id: e.pointerId, y0: e.clientY, s0: this.sy.x, active: false };
+    this.sy.stop();
+    this.vt.reset();
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onMove(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.active) {
+      if (Math.abs(e.clientY - d.y0) < 8) return; // a tap stays a tap
+      d.active = true; d.y0 = e.clientY; d.s0 = this.sy.x;
+      try { this.dragEl.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const y = d.s0 + e.clientY - d.y0;
+    this.sy.set(y < 0 ? -this.rubber(-y, 844) : y); // rubber-band above the resting point
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onUp(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    this.drag = null;
+    if (!d.active) { if (this.sy.x !== 0) this.sy.to(0, { damping: 1, response: 0.35 }); return; }
+    const v = this.vt.vel(e.timeStamp);
+    if (this.sy.x + this.project(v) > this.H * 0.45 || v > 900) this.dismiss(v);
+    else this.sy.to(0, { damping: 0.9, response: 0.35, velocity: v });
+  }
+  dismiss(v) {
+    this.sy.to(this.H + 24, { damping: 1, response: 0.28, velocity: v || 0 });
+    setTimeout(() => { if (this.backEl) this.backEl.click(); }, this.reducedMotion() ? 0 : 240);
+  }
+  renderVals() {
+    this.initSheet();
+    const v = { sheetRef: this.sheetRef, dimRef: this.dimRef, backRef: this.backRef, dragRef: this.dragRef };
+    const o = this.st('o', 0);
+    for (let i = 0; i < 5; i++) {
+      v['o' + i] = o === i;
+      v['o' + i + 'Cls'] = 'f2-opt' + (o === i ? ' f2-opt-on' : '');
+      v['picko' + i] = () => this.setState({ o: i });
+    }
+    return v;
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

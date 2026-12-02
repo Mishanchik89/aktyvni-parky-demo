@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Опис типу клубу (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:#0b627c}a:hover{color:#084b5f}
+.fl-press{transition:transform 140ms ease-out}
+.fl-press:active{transform:scale(0.96);transition:transform 60ms ease-out}
+.fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
+.fl-bar{background:rgba(237,241,242,0.8);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 0.5px 0 rgba(15,28,34,0.12)}
+.fl-ib{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#0f1c22;text-decoration:none}
+.fl-ib:hover{color:#0f1c22;background:rgba(15,28,34,0.05)}
+.fl-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fl-scroll::-webkit-scrollbar{display:none}
+.fl-card{background:#ffffff;border-radius:22px}
+.fl-cta{height:50px;border-radius:25px;background:#0b627c;color:#ffffff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:600;text-decoration:none;letter-spacing:-0.008em}
+.fl-cta:hover{color:#ffffff;background:#084b5f}
+.fl-lens-0{transform:translateX(0)}
+.fl-lens-1{transform:translateX(100%)}
+.fl-lens-2{transform:translateX(200%)}
+.fl-lens-3{transform:translateX(300%)}
+.fl-hide{display:none !important}
+@media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}.fl-seg-lens,.fl-sw,.fl-sw::after,.fl-fade,.fl-fade-off{transition:none}}
+@media (prefers-reduced-transparency: reduce){.fl-glass,.fl-bar{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
+@keyframes f2-in{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:none}}
+@keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes f2-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
+.f2-chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}
+.f2-chips::-webkit-scrollbar{display:none}
+.f2-chip{flex:none;height:36px;padding:0 14px;border:0;border-radius:18px;background:#ffffff;color:#0f1c22;font:inherit;font-size:15px;font-weight:600;letter-spacing:-0.004em;cursor:pointer;white-space:nowrap;transition:background-color 180ms ease,color 180ms ease}
+.f2-chip-on{background:#0b627c;color:#ffffff}
+.f2-prose p{margin:0;font-size:17px;line-height:25px;letter-spacing:-0.008em}
+.f2-prose p+p{margin-top:12px}
+.f2-prose h3{margin:0 0 10px;font-size:15px;line-height:20px;font-weight:700;letter-spacing:0.01em;color:#0b627c}
+.f2-prose ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.f2-prose li{position:relative;padding-left:18px;font-size:17px;line-height:24px;letter-spacing:-0.008em}
+.f2-prose li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:4px;background:#0b627c}
+.f2-prose ul+h3{margin-top:20px}
+</style>
+</helmet>
+<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #edf1f2; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div class="fl-scroll" style="padding: 118px 16px 108px">
+    <div class="f2-chips" role="group" aria-label="Тип клубу"><button type="button" class="{{ c0Cls }}" aria-pressed="{{ c0 }}" onClick="{{ pick0 }}">WorkOut клуби</button><button type="button" class="{{ c1Cls }}" aria-pressed="{{ c1 }}" onClick="{{ pick1 }}">Адаптивні клуби</button><button type="button" class="{{ c2Cls }}" aria-pressed="{{ c2 }}" onClick="{{ pick2 }}">Бігові клуби</button><button type="button" class="{{ c3Cls }}" aria-pressed="{{ c3 }}" onClick="{{ pick3 }}">Клуби акТИвні</button><button type="button" class="{{ c4Cls }}" aria-pressed="{{ c4 }}" onClick="{{ pick4 }}">Клуби скандинавської ходьби</button></div>
+    <div class="{{ t0Cls }}"><div class="fl-card f2-prose" style="margin-top: 14px; padding: 18px 18px 20px"><p>«Активні парки – воркаут клуби» створені для популяризації фізичної активності та розвитку сили, витривалості й загального тонусу організму. Тренування відбуваються двічі на тиждень на спеціально облаштованих майданчиках та є абсолютно безкоштовними. Під керівництвом досвідчених тренерів учасники опановують базові та просунуті елементи воркауту, покращують фізичну форму, розвивають координацію та силу, а також отримують підтримку й мотивацію в колі однодумців.</p></div></div><div class="{{ t1Cls }}"><div class="fl-card f2-prose" style="margin-top: 14px; padding: 18px 18px 20px"><p>Адаптивні клуби “Нестримні” створені для відновлення через фізичну активність ветеранів, їхніх сімей та осіб з інвалідністю, що постраждали внаслідок війни. Тренування після травми, особливо після ампутації потребують особливого підходу.</p><p>Якісні звичайні тренування розподіляють навантаження рівномірно на весь опорно-руховий апарат.</p><p>Адаптивні тренування враховують специфіку травми, зберігаючи потрібний стимул.</p><p>У клубах є все необхідне: сучасне обладнання та досвідчені інструктори, які проводять заняття з адаптивного фітнесу, плавання, йоги, функціонального тренінгу, єдиноборств, регбі, тенісу, футболу, баскетболу на кріслах колісних, волейболу сидячи, легкої та важкої атлетики, гімнастики, пауерліфтингу, веслування, стрільби з лука, піклболу, гольфу, скандинавської ходьби, кіберспорту, пейнтболу тощо.</p><p>Наразі в Україні діє 120 таких місць.</p></div></div><div class="{{ t2Cls }}"><div class="fl-card f2-prose" style="margin-top: 14px; padding: 18px 18px 20px"><p>«Активні парки – бігові клуби» — ініціатива, спрямована на популяризацію здорового способу життя серед людей різного віку та рівня фізичної підготовки. У межах клубів двічі на тиждень проводяться безкоштовні тренування з бігу в зручних міських парках. Під керівництвом досвідчених тренерів учасники мають змогу покращити фізичну форму, знайти однодумців і отримати мотивацію до регулярних занять спортом. Бігові клуби відкриті для всіх охочих і сприяють формуванню активної, свідомої та згуртованої спільноти.</p></div></div><div class="{{ t3Cls }}"><div class="fl-card f2-prose" style="margin-top: 14px; padding: 18px 18px 20px"><h3>НАША МІСІЯ:</h3><ul><li>Реалізовуємо політику Мінмолодьспорту в розвитку масової рухової активності.</li><li>Створюємо можливості для формування емоційно щасливих дітей, які займаються різними видами фізичної активності та спорту в мультиспортивних клубах по всій території України.</li><li>Піклуємось про збалансований та різносторонній розвиток фізичних якостей дітей.</li><li>Виявляємо талановиту молодь.</li></ul><h3>КЛУБИ “акТИвні” це:</h3><ul><li>Регулярні тренування з різних видів спорту</li><li>Сучасні методики роботи з дітьми</li><li>Цікавий інвентар</li><li>Безконтактні види спорту</li><li>Навчаємо дітей працювати в команді</li><li>Всебічний емоційний та фізичний розвиток дитини</li></ul></div></div><div class="{{ t4Cls }}"><div class="fl-card f2-prose" style="margin-top: 14px; padding: 18px 18px 20px"><p>«Активні парки – клуби скандинавської ходьби» створені для підтримки активного способу життя та зміцнення здоров’я людей будь-якого віку, зокрема літніх осіб. Тренування проходять двічі на тиждень у міських парках і є абсолютно безкоштовними. Під наглядом сертифікованих інструкторів учасники опановують техніку скандинавської ходьби, підвищують витривалість, зміцнюють серцево-судинну систему та заряджаються позитивними емоціями в дружній атмосфері.</p></div></div>
+  </div>
+  <header class="fl-bar" style="position: absolute; left: 0; right: 0; top: 0; height: 106px; box-sizing: border-box; padding: 54px 8px 0; display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; z-index: 10"><a href="FLOW-L1Home.dc.html" aria-label="Назад" class="fl-ib"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><div style="text-align: center; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.008em">Опис проєкту</div><div style="display: flex; justify-content: flex-end"></div></header>
+  <a href="#" class="fl-cta fl-press" style="position: absolute; left: 16px; right: 16px; bottom: 28px; height: 56px; border-radius: 28px; z-index: 12; box-shadow: 0 10px 24px rgba(11,98,124,0.28)">Перейти до клубів</a>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  renderVals() {
+    const v = {};
+    const t = this.st('t', 0);
+    for (let i = 0; i < 5; i++) {
+      v['c' + i] = t === i;
+      v['c' + i + 'Cls'] = 'f2-chip' + (t === i ? ' f2-chip-on' : '');
+      v['t' + i + 'Cls'] = t === i ? '' : 'fl-hide';
+      v['pick' + i] = () => this.setState({ t: i });
+    }
+    return v;
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
