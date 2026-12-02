@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Відлік (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:#0b627c}a:hover{color:#084b5f}
+.fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
+.fl-lens-0{transform:translateX(0)}
+.fl-lens-1{transform:translateX(100%)}
+.fl-lens-2{transform:translateX(200%)}
+.fl-lens-3{transform:translateX(300%)}
+.fl-num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}.fl-seg-lens,.fl-sw,.fl-sw::after,.fl-fade,.fl-fade-off{transition:none}}
+@media (prefers-reduced-transparency: reduce){.fl-glass,.fl-bar{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
+@keyframes f2-in{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:none}}
+@keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes f2-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
+@keyframes f2-pa{0%{opacity:0;transform:scale(0.6)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes f2-pb{0%{opacity:0;transform:scale(0.6)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+.f2-pa{animation:f2-pa 520ms cubic-bezier(0.3,1.2,0.5,1) both}
+.f2-pb{animation:f2-pb 520ms cubic-bezier(0.3,1.2,0.5,1) both}
+.f2-digit{font-size:200px;line-height:200px;font-weight:800;letter-spacing:-0.04em}
+.f2-go{font-size:76px;line-height:84px;font-weight:800;letter-spacing:-0.035em}
+@media (prefers-reduced-motion: reduce){.f2-pa,.f2-pb{animation:none}}
+</style>
+</helmet>
+<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0b627c; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px; color: #ffffff">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(120% 75% at 50% 45%, #137f9c 0%, #0b627c 55%, #084b5f 100%)"></div>
+  <a href="FLOW-L1Workout.dc.html" aria-label="Повернутися до тренування" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ffffff; text-decoration: none"><span role="timer" aria-live="assertive" class="{{ frameCls }} fl-num">{{ frame }}</span></a>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  componentDidMount() {
+    this.run(0);
+  }
+  componentWillUnmount() {
+    clearTimeout(this.t);
+  }
+  run(k) {
+    this.setState({ k: k, n: this.st('n', 0) + 1 });
+    this.t = setTimeout(() => this.run(k === 3 ? 0 : k + 1), k === 3 ? 1600 : 1000);
+  }
+  renderVals() {
+    const k = this.st('k', 0), n = this.st('n', 0);
+    return {
+      frame: ["3", "2", "1", "Почали!"][k],
+      frameCls: (k === 3 ? 'f2-go' : 'f2-digit') + (n % 2 ? ' f2-pa' : ' f2-pb'),
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Е. Редагування профілю (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2d6a4f}a:hover{color:#002114}
+.m-i{display:block;fill:currentColor;flex:none}.m-i18{width:18px;height:18px}.m-i20{width:20px;height:20px}.m-i22{width:22px;height:22px}.m-i24{width:24px;height:24px}
+.m-hide{display:none!important}
+.m-scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.m-scroll::-webkit-scrollbar{display:none}
+.m-ib{width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#404943;text-decoration:none;flex:none}
+.m-ib:hover{background:rgba(23,29,26,0.08)}
+.m-bar{height:104px;box-sizing:border-box;padding:40px 4px 0;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;background:#f6fbf5}
+.m-bar h1{margin:0;text-align:center;font-size:22px;line-height:28px;font-weight:400}
+.m-h2{margin:0;font-size:22px;line-height:28px;font-weight:400}
+.m-tbtn{height:40px;padding:0 12px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;color:#2d6a4f;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap}
+.m-tbtn:hover{background:rgba(45,106,79,0.08)}
+.m-fbtn{height:40px;border-radius:20px;background:#2d6a4f;color:#ffffff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;text-decoration:none}
+.m-fbtn:hover{color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,0.3),0 1px 3px 1px rgba(0,0,0,0.15)}
+.m-icon40{width:40px;height:40px;border-radius:20px;background:#cfe9d9;color:#0a1f15;display:flex;align-items:center;justify-content:center;flex:none}
+.m-row{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;column-gap:16px;align-items:center;min-height:56px;padding:0 16px;color:#171d1a;text-decoration:none}
+.m-row:hover{background:rgba(23,29,26,0.08)}
+.m-row>span:first-child,.m-row>span:last-child{color:#404943;display:flex}
+.m-nav{position:absolute;left:0;right:0;bottom:0;height:88px;box-sizing:border-box;padding-bottom:8px;background:#eaefe9;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:5}
+.m-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#404943;text-decoration:none;font-size:12px;line-height:16px;font-weight:500}
+.m-nav a>span{width:56px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.m-nav a[aria-current]{color:#171d1a;font-weight:700}
+.m-nav a[aria-current]>span{background:#cfe9d9;color:#0a1f15}
+.m-sw{width:52px;height:32px;border-radius:16px;border:0;padding:0;background:#dfe4de;box-shadow:inset 0 0 0 2px #707973;position:relative;cursor:pointer;flex:none}
+.m-sw::after{content:"";position:absolute;left:8px;top:8px;width:16px;height:16px;border-radius:50%;background:#707973;transition:all 200ms cubic-bezier(0.2,0,0,1)}
+.m-sw-on{background:#2d6a4f;box-shadow:none}
+.m-sw-on::after{left:24px;top:4px;width:24px;height:24px;background:#ffffff}
+.m-swrow{display:grid;grid-template-columns:minmax(0,1fr) 52px;column-gap:16px;align-items:center;min-height:56px;padding:0 24px 0 16px}
+@media (prefers-reduced-motion: reduce){.m-sw::after{transition:none}}
+.f-field{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border-radius:4px;box-shadow:inset 0 0 0 1px #707973;color:#404943}
+.f-field input,.f-field textarea{flex:1;min-width:0;border:0;outline:none;background:transparent;font-family:inherit;font-size:16px;line-height:24px;color:#171d1a;padding:0;resize:none}
+.f-field input[readonly]{color:#404943}
+.f-label{position:absolute;left:12px;top:-8px;padding:0 4px;background:#f6fbf5;color:#404943;font-size:12px;line-height:16px}
+.f-field:focus-within{box-shadow:inset 0 0 0 2px #2d6a4f}
+.f-field:focus-within .f-label{color:#2d6a4f}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #f6fbf5; color: #171d1a; font-family: 'Roboto', system-ui, sans-serif; font-size: 16px; line-height: 24px">
+  <header class="m-bar" style="position: absolute; left: 0; right: 0; top: 0; z-index: 3"><a href="AND-L2Details.dc.html" aria-label="Назад" class="m-ib" style="color: #171d1a"><svg class="m-i m-i24" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.3l58.3,58.3a8,8,0,0,1-11.3,11.3l-72-72a8,8,0,0,1,0-11.3l72-72a8,8,0,0,1,11.3,11.3L59.3,120H216A8,8,0,0,1,224,128Z"/></svg></a><h1>Редагування профілю</h1><a href="AND-L2Details.dc.html" aria-label="Зберегти" class="m-ib" style="color: #2d6a4f"><svg class="m-i m-i24" viewBox="0 0 256 256" aria-hidden="true"><path d="M173.6,98.3a8,8,0,0,1,0,11.3l-56,56a8,8,0,0,1-11.3,0l-24-24a8,8,0,0,1,11.3-11.3L112,148.6l50.3-50.3A8,8,0,0,1,173.6,98.3ZM232,128A104,104,0,1,1,128,24,104.1,104.1,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg></a></header>
+  <div class="m-scroll" style="position: absolute; left: 0; right: 0; top: 104px; bottom: 0px; box-sizing: border-box; padding-bottom: 24px"><div style="position: relative; height: 160px; margin: 8px 16px 0; border-radius: 28px; background: #cfe9d9"><img src="img/ap-avatar.jpg" alt="Миша Онищук" width="96" height="96" style="position: absolute; left: 20px; top: 32px; display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #f6fbf5"><a href="#" aria-label="Змінити фото профілю" class="m-ib" style="position: absolute; left: 80px; top: 92px; width: 40px; height: 40px; border-radius: 12px; background: #2d6a4f; color: #ffffff"><svg class="m-i m-i20" viewBox="0 0 256 256" aria-hidden="true"><path d="M168,136a8,8,0,0,1-8,8H136v24a8,8,0,0,1-16,0V144H96a8,8,0,0,1,0-16h24V104a8,8,0,0,1,16,0v24h24A8,8,0,0,1,168,136Zm64-56V192a24,24,0,0,1-24,24H48a24,24,0,0,1-24-24V80A24,24,0,0,1,48,56H75.7L87,39.1A16,16,0,0,1,100.2,32h55.4A16,16,0,0,1,169,39.1L180.2,56H208A24,24,0,0,1,232,80Zm-16,0a8,8,0,0,0-8-8H176a8,8,0,0,1-6.6-3.5L155.7,48H100.2L86.6,68.4A8,8,0,0,1,80,72H48a8,8,0,0,0-8,8V192a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8Z"/></svg></a><p style="position: absolute; left: 136px; right: 64px; top: 50%; margin: 0; transform: translateY(-50%); color: #0a1f15; font-size: 14px; line-height: 20px">Завантажте обкладинку та фото профілю</p><a href="#" aria-label="Змінити обкладинку" class="m-ib" style="position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 12px; background: #f6fbf5; color: #2d6a4f"><svg class="m-i m-i20" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,56H180.2L166.6,35.5A8,8,0,0,0,160,32H96a8,8,0,0,0-6.6,3.5L75.7,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.6-3.5L100.2,48h55.4l13.6,20.4A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.0,44.0,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></svg></a></div><h2 class="m-h2" style="padding: 24px 16px 16px">Про мене:</h2><label class="f-field" style="margin: 0 16px 20px"><input aria-label="Миша" value="Миша"></label><label class="f-field" style="margin: 0 16px 20px"><input aria-label="Онищук" value="Онищук"></label><label class="f-field" style="margin: 0 16px 20px"><span class="f-label">Дата народження</span><input aria-label="Дата народження" value="7 вересня 1989"><span style="display: flex"><svg class="m-i m-i24" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg></span></label><label class="f-field" style="margin: 0 16px 4px; min-height: 112px; align-items: flex-start; padding-top: 16px"><textarea aria-label="Про мене" placeholder="Про мене" rows="3"></textarea></label><div style="display: flex; justify-content: space-between; gap: 16px; margin: 0 16px 20px; padding: 0 16px; color: #404943; font-size: 12px; line-height: 16px"><span>Напишіть коротко про себе, свою діяльність або інтереси, яку побачать інші.</span><span style="flex: none; font-variant-numeric: tabular-nums">0/255</span></div><label class="f-field" style="margin: 0 16px 20px"><span class="f-label">Місто</span><input aria-label="Місто" value="Рівне"></label><div class="m-swrow" style="padding: 0 16px; margin-bottom: 8px"><span id="and2-sw0">Відкрити інформацію про профіль для інших?</span><button type="button" role="switch" aria-checked="{{ sw0 }}" aria-labelledby="and2-sw0" class="{{ sw0Cls }}" onClick="{{ sw0Toggle }}"></button></div><div style="padding: 4px 16px 0"><button type="button" class="m-fbtn" style="width: 100%; border: 0; background: transparent; color: #2d6a4f; box-shadow: inset 0 0 0 1px #707973; font-family: inherit; cursor: pointer"><svg class="m-i m-i18" viewBox="0 0 256 256" aria-hidden="true"><path d="M117.2,157.9a60,60,0,1,0-66.5,0A95.8,95.8,0,0,0,3.5,195.6a8,8,0,1,0,13.4,8.7,80,80,0,0,1,134.1,0,8,8,0,0,0,13.4-8.7A95.8,95.8,0,0,0,117.2,157.9ZM40,108a44,44,0,1,1,44,44A44.0,44.0,0,0,1,40,108Zm210.1,98.7a8,8,0,0,1-11.0-2.3A79.8,79.8,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.3-84.8,8,8,0,1,1-5.9-14.8,60,60,0,0,1,55.5,105.6,95.8,95.8,0,0,1,47.2,37.7A8,8,0,0,1,250.1,206.7Z"/></svg>Стати фахівцем</button></div><h2 class="m-h2" style="padding: 24px 16px 16px">Інформація:</h2><label class="f-field" style="margin: 0 16px 20px"><span class="f-label">Стать</span><input aria-label="Стать" value="Чоловік"><span style="display: flex"><svg class="m-i m-i24" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.6,101.6l-80,80a8,8,0,0,1-11.3,0l-80-80A8,8,0,0,1,53.6,90.3L128,164.6l74.3-74.3a8,8,0,0,1,11.3,11.3Z"/></svg></span></label><label class="f-field" style="margin: 0 16px 20px"><span class="f-label">Вага</span><input aria-label="Вага" value="91,2 кг"></label><label class="f-field" style="margin: 0 16px 20px"><span class="f-label">Зріст</span><input aria-label="Зріст" value="176 см"></label><div class="m-swrow" style="padding: 0 16px; margin-bottom: 8px"><span id="and2-sw1">Статус Ветерана</span><button type="button" role="switch" aria-checked="{{ sw1 }}" aria-labelledby="and2-sw1" class="{{ sw1Cls }}" onClick="{{ sw1Toggle }}"></button></div><div class="m-swrow" style="padding: 0 16px; margin-bottom: 8px"><span id="and2-sw2">Статус ВПО</span><button type="button" role="switch" aria-checked="{{ sw2 }}" aria-labelledby="and2-sw2" class="{{ sw2Cls }}" onClick="{{ sw2Toggle }}"></button></div><div class="m-swrow" style="padding: 0 16px; margin-bottom: 8px"><span id="and2-sw3">Особа з інвалідністю</span><button type="button" role="switch" aria-checked="{{ sw3 }}" aria-labelledby="and2-sw3" class="{{ sw3Cls }}" onClick="{{ sw3Toggle }}"></button></div><h2 class="m-h2" style="padding: 24px 16px 16px">Контакти:</h2><label class="f-field" style="margin: 0 16px 20px"><span class="f-label">Телефон</span><input aria-label="Телефон" value="+380939005165" readonly></label><label class="f-field" style="margin: 0 16px 20px"><span class="f-label">Пошта</span><input aria-label="Пошта" value="misha.onyschuk@gmail.com" readonly></label><div style="padding: 12px 16px 0"><a href="AND-L2Details.dc.html" class="m-fbtn" style="height: 56px; border-radius: 28px; font-size: 16px">Зберегти зміни</a></div></div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { return this.state && this.state[k] !== undefined ? this.state[k] : d; }
+  renderVals() {
+    const v = {};
+    [false, false, false, false].forEach((d, i) => {
+      const on = this.st('sw' + i, d);
+      v['sw' + i] = on;
+      v['sw' + i + 'Cls'] = on ? 'm-sw m-sw-on' : 'm-sw';
+      v['sw' + i + 'Toggle'] = () => this.setState({ ['sw' + i]: !on });
+    });
+    return v;
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

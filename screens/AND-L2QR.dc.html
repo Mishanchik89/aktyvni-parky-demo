@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Е. QR-сканер (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2d6a4f}a:hover{color:#002114}
+.m-i{display:block;fill:currentColor;flex:none}.m-i18{width:18px;height:18px}.m-i20{width:20px;height:20px}.m-i22{width:22px;height:22px}.m-i24{width:24px;height:24px}
+.m-hide{display:none!important}
+.m-scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.m-scroll::-webkit-scrollbar{display:none}
+.m-ib{width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#404943;text-decoration:none;flex:none}
+.m-ib:hover{background:rgba(23,29,26,0.08)}
+.m-bar{height:104px;box-sizing:border-box;padding:40px 4px 0;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;background:#f6fbf5}
+.m-bar h1{margin:0;text-align:center;font-size:22px;line-height:28px;font-weight:400}
+.m-h2{margin:0;font-size:22px;line-height:28px;font-weight:400}
+.m-tbtn{height:40px;padding:0 12px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;color:#2d6a4f;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;white-space:nowrap}
+.m-tbtn:hover{background:rgba(45,106,79,0.08)}
+.m-fbtn{height:40px;border-radius:20px;background:#2d6a4f;color:#ffffff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;text-decoration:none}
+.m-fbtn:hover{color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,0.3),0 1px 3px 1px rgba(0,0,0,0.15)}
+.m-icon40{width:40px;height:40px;border-radius:20px;background:#cfe9d9;color:#0a1f15;display:flex;align-items:center;justify-content:center;flex:none}
+.m-row{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;column-gap:16px;align-items:center;min-height:56px;padding:0 16px;color:#171d1a;text-decoration:none}
+.m-row:hover{background:rgba(23,29,26,0.08)}
+.m-row>span:first-child,.m-row>span:last-child{color:#404943;display:flex}
+.m-nav{position:absolute;left:0;right:0;bottom:0;height:88px;box-sizing:border-box;padding-bottom:8px;background:#eaefe9;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:5}
+.m-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#404943;text-decoration:none;font-size:12px;line-height:16px;font-weight:500}
+.m-nav a>span{width:56px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.m-nav a[aria-current]{color:#171d1a;font-weight:700}
+.m-nav a[aria-current]>span{background:#cfe9d9;color:#0a1f15}
+.q-ib{width:48px;height:48px;border-radius:24px;border:0;background:rgba(0,0,0,0.35);color:#ffffff;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.q-c{position:absolute;width:44px;height:44px;border:4px solid #ffffff}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #f6fbf5; color: #171d1a; font-family: 'Roboto', system-ui, sans-serif; font-size: 16px; line-height: 24px">
+  <header class="m-bar" style="position: absolute; left: 0; right: 0; top: 0; z-index: 3"><a href="AND-L1Home.dc.html" aria-label="Назад" class="m-ib" style="color: #171d1a"><svg class="m-i m-i24" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.3l58.3,58.3a8,8,0,0,1-11.3,11.3l-72-72a8,8,0,0,1,0-11.3l72-72a8,8,0,0,1,11.3,11.3L59.3,120H216A8,8,0,0,1,224,128Z"/></svg></a><h1>Відскануйте QR код</h1><span></span></header>
+  <span aria-hidden="true" style="position: absolute; left: 179px; top: 42px; width: 32px; height: 4px; border-radius: 2px; background: #707973; z-index: 4"></span>
+  <div role="img" aria-label="Камера" style="position: absolute; left: 0; right: 0; top: 104px; bottom: 0; background: radial-gradient(120% 70% at 50% 45%, #3d4a43 0%, #1b211e 55%, #0e1210 100%)"><a href="#" aria-label="Область сканування" class="q-ib" style="position: absolute; left: 16px; top: 16px"><svg class="m-i m-i24" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,80v32a8,8,0,0,1-16,0V88H160a8,8,0,0,1,0-16h32A8,8,0,0,1,200,80ZM96,168H72V144a8,8,0,0,0-16,0v32a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16ZM232,56V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z"/></svg></a><button type="button" aria-label="Спалах" aria-pressed="{{ flashOn }}" class="q-ib" style="position: absolute; right: 16px; top: 16px" onClick="{{ toggleFlash }}"><span class="{{ offCls }}" style="display: flex"><svg class="m-i m-i24" viewBox="0 0 256 256" aria-hidden="true"><path d="M53.9,34.6A8,8,0,1,0,42.0,45.3L81.3,88.5l-39.1,42a8,8,0,0,0,3,13l57.6,21.6L88.1,238.4a8,8,0,0,0,13.6,7l61.8-66.2,38.3,42.2a8,8,0,1,0,11.8-10.7ZM109.3,214l10.4-52.3a8,8,0,0,0-5-9.0L62,132.7l30.1-32.2,60.7,66.8ZM108.6,71a8,8,0,0,1-.39-11.3l45.8-49.1a8,8,0,0,1,13.6,7L153.1,90.9l57.6,21.6a8,8,0,0,1,3,12.9l-22.3,23.8a8,8,0,0,1-11.7-10.9L194,123.2l-52.8-19.8a8,8,0,0,1-5-9.0l10.4-52.3L120,70.6A8,8,0,0,1,108.6,71Z"/></svg></span><span class="{{ onCls }}" style="display: flex"><svg class="m-i m-i24" viewBox="0 0 256 256" aria-hidden="true"><path d="M215.7,118.1a8,8,0,0,0-5-5.6L153.1,90.9l14.6-73.3a8,8,0,0,0-13.6-7l-112,120a8,8,0,0,0,3,13l57.6,21.6L88.1,238.4a8,8,0,0,0,13.6,7l112-120A8,8,0,0,0,215.7,118.1ZM109.3,214l10.4-52.3a8,8,0,0,0-5-9.0L62,132.7l84.6-90.6L136.1,94.4a8,8,0,0,0,5,9.0l52.8,19.8Z"/></svg></span></button><div style="position: absolute; left: 75px; top: 250px; width: 240px; height: 240px"><span class="q-c" style="left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 16px 0 0 0"></span><span class="q-c" style="right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 16px 0 0"></span><span class="q-c" style="left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 16px"></span><span class="q-c" style="right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 16px 0"></span></div></div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { return this.state && this.state[k] !== undefined ? this.state[k] : d; }
+  renderVals() {
+    const v = {};
+    const on = this.st('flash', false);
+    v.flashOn = on;
+    v.offCls = on ? 'm-hide' : '';
+    v.onCls = on ? '' : 'm-hide';
+    v.toggleFlash = () => this.setState({ flash: !on });
+    return v;
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

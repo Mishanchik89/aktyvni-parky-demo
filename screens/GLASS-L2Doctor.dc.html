@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Ж. Поради лікаря (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--tink)}
+.g-root{--paper:#eef2ef;--card:#ffffff;--ink:#000000;--ink2:#444f60;--line:rgba(0,0,0,0.12);--tint:rgba(30,189,193,0.15);--tink:#00767a;--tg:#0e9ca0;--gl:rgba(255,255,255,0.5);--glx:rgba(255,255,255,0.8);--rim:rgba(255,255,255,0.95);--rim2:rgba(255,255,255,0.28);--sheen:rgba(255,255,255,0.45);--gsh:0 8px 24px rgba(0,0,0,0.12),0 1px 2px rgba(0,0,0,0.08);--fill:rgba(0,0,0,0.06);-webkit-font-smoothing:antialiased}
+.g-root :focus-visible{outline:2px solid var(--tg);outline-offset:2px}
+.g{position:relative;isolation:isolate;background:var(--gl);-webkit-backdrop-filter:blur(7px) saturate(190%);backdrop-filter:blur(7px) saturate(190%);box-shadow:var(--gsh)}
+.g::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.2px;background:linear-gradient(155deg,var(--rim),var(--rim2) 28%,rgba(255,255,255,0) 50%,var(--rim2) 76%,var(--rim));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.g::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(90% 60% at 50% 0%,var(--sheen),rgba(255,255,255,0) 72%);pointer-events:none}
+.g-press{transition:transform 180ms cubic-bezier(0.3,0.7,0.4,1)}
+.g-press:active{transform:scale(0.96);transition-duration:80ms}
+.g-chrome{display:contents}
+.g-top{position:absolute;left:16px;right:16px;top:56px;height:44px;display:flex;align-items:center;gap:10px;z-index:25}
+.g-circ{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;border:0;padding:0;font:inherit;cursor:pointer;flex:none}
+.g-pill{height:44px;border-radius:22px;display:inline-flex;align-items:center;gap:7px;padding:0 16px;color:var(--ink);text-decoration:none;font-size:15px;line-height:20px;font-weight:600;border:0;font-family:inherit;cursor:pointer;white-space:nowrap}
+.g-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.g-scroll::-webkit-scrollbar{display:none}
+.g-edge-t{position:absolute;left:0;right:0;top:0;height:116px;z-index:20;pointer-events:none;opacity:0;transition:opacity 220ms ease;background:linear-gradient(var(--paper) 35%,rgba(0,0,0,0));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.g-sc .g-edge-t{opacity:1}
+.g-h1{margin:0;font-size:34px;line-height:41px;font-weight:700;letter-spacing:-0.022em}
+.g-card{background:var(--card);border-radius:26px;overflow:hidden}
+.g-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:56px;padding:0 16px;color:var(--ink);text-decoration:none;position:relative;font-size:17px;line-height:22px;letter-spacing:-0.01em}
+.g-row+.g-row::before{content:"";position:absolute;left:64px;right:0;top:0;border-top:0.5px solid var(--line)}
+.g-ico{width:36px;height:36px;border-radius:18px;background:var(--tint);color:var(--tink);display:flex;align-items:center;justify-content:center;flex:none}
+.g-chev{color:var(--ink2);display:flex;opacity:0.7}
+.g-at1{transform:translateX(100%)}
+.g-at2{transform:translateX(200%)}
+.g-at3{transform:translateX(300%)}
+@media (prefers-reduced-motion: reduce){.g-root *,.g-root *::before,.g-root *::after{transition-duration:0ms!important;animation:none!important}}
+@media (prefers-reduced-transparency: reduce){.g,.gx{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.g-lime,.g-root a.g-lime{background:#c5e505}}
+@media (prefers-contrast: more){.g,.gx{background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}}
+.g-hide{display:none!important}
+.g-title{position:absolute;left:72px;right:72px;top:56px;height:44px;display:flex;align-items:center;justify-content:center;z-index:25;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.01em;pointer-events:none}
+.g-root .g-edge-t{height:124px;background:linear-gradient(var(--paper) 62%,rgba(0,0,0,0));-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.g-ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-player{position:relative;height:202px;border-radius:26px;overflow:hidden;background:#0e1f1a;color:#ffffff;flex:none}
+.g-pctl{position:absolute;left:0;right:0;top:58px;display:flex;justify-content:center;align-items:center;gap:22px}
+.g-pctl .g-circ{color:#ffffff;background:rgba(255,255,255,0.22)}
+.g-pbar{position:absolute;left:14px;right:14px;bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto 20px;align-items:center;column-gap:10px;font-size:13px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.g-ptrack{position:relative;height:4px;border-radius:2px;background:rgba(255,255,255,0.35)}
+.g-ptrack span{position:absolute;left:0;top:0;bottom:0;width:2%;border-radius:2px;background:#1ebdc1}
+.g-ptrack i{position:absolute;left:2%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:6px;background:#1ebdc1;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
+</style>
+</helmet>
+<div class="g-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div class="g-scroll" ref="{{ scrollRef }}"><div style="padding: 112px 16px 40px; display: flex; flex-direction: column; gap: 14px"><section class="g-player" aria-label="Поради від лікаря Вадима Арістова"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(160deg, #1ebdc1, #0e7f83); display: flex; align-items: center; gap: 10px; padding: 0 0 132px 18px; box-sizing: border-box"><svg viewBox="0 4 48 48" width="36" height="36" aria-hidden="true" style="display: block; "><path d="M0 4H10.9091C16.934 4 21.8182 8.88417 21.8182 14.9091C21.8182 20.934 16.934 25.8182 10.9091 25.8182H0V4Z" fill="#c5e505"/><path d="M0 30.1816H10.9091C16.934 30.1816 21.8182 35.0658 21.8182 41.0907C21.8182 47.1157 16.934 51.9998 10.9091 51.9998H0V30.1816Z" fill="#c5e505"/><path d="M26.1816 4H47.9998V14.9091C47.9998 20.934 43.1157 25.8182 37.0907 25.8182C31.0658 25.8182 26.1816 20.934 26.1816 14.9091V4Z" fill="#ffffff"/><path d="M26.1816 30.1816H47.9998V41.0907C47.9998 47.1157 43.1157 51.9998 37.0907 51.9998C31.0658 51.9998 26.1816 47.1157 26.1816 41.0907V30.1816Z" fill="#c5e505"/></svg><span style="font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: -0.01em">Здорова Україна</span></span><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0) 40%, rgba(0,0,0,0.5))"></span><div class="g-pctl"><button type="button" class="g g-circ g-press" aria-label="Назад на 10 секунд"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M232,71.84V184.16a15.92,15.92,0,0,1-24.48,13.34L128,146.86v37.3a15.92,15.92,0,0,1-24.48,13.34L15.33,141.34a15.8,15.8,0,0,1,0-26.68L103.52,58.5A15.91,15.91,0,0,1,128,71.84v37.3L207.52,58.5A15.91,15.91,0,0,1,232,71.84Z"/></svg></button><button type="button" class="g g-circ g-press" style="width: 60px; height: 60px; border-radius: 30px" aria-label="{{ playLabel }}" onClick="{{ playFlip }}"><span class="{{ pauseCls }}" style="display: flex"><svg viewBox="0 0 256 256" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span><span class="{{ playCls }}" style="display: flex"><svg viewBox="0 0 256 256" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span></button><button type="button" class="g g-circ g-press" aria-label="Вперед на 10 секунд"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M256,128a15.76,15.76,0,0,1-7.33,13.34L160.48,197.5A15.91,15.91,0,0,1,136,184.16v-37.3L56.48,197.5A15.91,15.91,0,0,1,32,184.16V71.84A15.91,15.91,0,0,1,56.48,58.5L136,109.14V71.84A15.91,15.91,0,0,1,160.48,58.5l88.19,56.16A15.76,15.76,0,0,1,256,128Z"/></svg></button></div><div class="g-pbar"><span>00:01</span><span class="g-ptrack" aria-hidden="true"><span></span><i></i></span><span>03:10</span><span style="display: flex; opacity: 0.85"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M216,48V88a8,8,0,0,1-16,0V56H168a8,8,0,0,1,0-16h40A8,8,0,0,1,216,48ZM88,200H56V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H88a8,8,0,0,0,0-16Zm120-40a8,8,0,0,0-8,8v32H168a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,208,160ZM88,40H48a8,8,0,0,0-8,8V88a8,8,0,0,0,16,0V56H88a8,8,0,0,0,0-16Z"/></svg></span></div></section><h1 class="g-h1" style="font-size: 28px; line-height: 34px">Поради від лікаря Вадима Арістова</h1><a href="GLASS-L1Video.dc.html" class="g-card g-row g-press" style="min-height: 56px"><span class="g-ico"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm48-88a8,8,0,0,1-8,8H107.31l18.35,18.34a8,8,0,0,1-11.32,11.32l-32-32a8,8,0,0,1,0-11.32l32-32a8,8,0,0,1,11.32,11.32L107.31,120H168A8,8,0,0,1,176,128Z"/></svg></span><span>Рухові активності</span><span class="g-chev"><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span></a></div></div>
+  <div class="{{ chromeCls }}"><div class="g-edge-t" aria-hidden="true"></div><div class="g-title"><span class="g-ttl">Відеоролик</span></div><div class="g-top"><a href="GLASS-L1Video.dc.html" aria-label="Назад" class="g g-circ g-press"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><span style="flex: 1"></span><a href="#" class="g g-pill g-press" aria-label="Якість відео" style="padding: 0 14px">SD</a></div></div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  init() {
+    if (this._ready) return;
+    this._ready = true;
+    this.lastY = 0;
+    this.onScroll = () => {
+      const el = this.scrollEl;
+      if (!el) return;
+      const y = el.scrollTop, dy = y - this.lastY;
+      const sc = y > 8;
+      if (sc !== this.st('sc', false)) this.setState({ sc: sc });
+      if (Math.abs(dy) < 8) return;
+      this.lastY = y;
+      const min = dy > 0 && y > 60;
+      if (min !== this.st('min', false)) this.setState({ min: min });
+    };
+    this.scrollRef = (el) => {
+      if (el === this.scrollEl) return;
+      if (this.scrollEl) this.scrollEl.removeEventListener('scroll', this.onScroll);
+      this.scrollEl = el;
+      this.lastY = el ? el.scrollTop : 0;
+      if (el) el.addEventListener('scroll', this.onScroll, { passive: true });
+    };
+  }
+  componentDidMount() {
+  }
+  componentWillUnmount() {
+    if (this.scrollEl) this.scrollEl.removeEventListener('scroll', this.onScroll);
+  }
+  renderVals() {
+    this.init();
+    const playing = this.st('play', true);
+    return {
+      scrollRef: this.scrollRef,
+      chromeCls: 'g-chrome' + (this.st('min', false) ? ' g-min' : '') + (this.st('sc', false) ? ' g-sc' : ''),
+      playLabel: playing ? 'Пауза' : 'Відтворити', playFlip: () => this.setState({ play: !playing }),
+      pauseCls: playing ? '' : 'g-hide', playCls: playing ? 'g-hide' : '',
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

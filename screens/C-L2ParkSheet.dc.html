@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>В. Шторка парку (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#171717}a:hover{color:#000000}
+.c-btn{height:44px;border:0;border-radius:8px;background:#171717;color:#ffffff;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer}
+.c-btn:hover{color:#ffffff;background:#000000}
+.c-btn2{height:44px;border:0;border-radius:8px;background:#f0f0f0;color:#171717;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer}
+.c-float{width:44px;height:44px;border:0;padding:0;border-radius:12px;background:#ffffff;color:#171717;box-shadow:0 2px 8px rgba(0,0,0,0.12),0 0 0 1px rgba(0,0,0,0.04);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.c-seg{display:grid;gap:2px;padding:2px;border-radius:10px;background:#ececec}
+.c-seg button{height:34px;border:0;border-radius:8px;padding:0;background:transparent;color:#171717;font-family:inherit;font-size:16px;white-space:nowrap;cursor:pointer}
+.c-seg button.c-on{background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,0.12),0 0 0 0.5px rgba(0,0,0,0.06);font-weight:600}
+.c-num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){.c-sw,.c-sw::after{transition:none}}
+.c-clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes c-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.c-spin{animation:none}}
+.c-pin{position:absolute;width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#171717;color:#ffffff;box-shadow:0 0 0 2px #ffffff,0 2px 6px rgba(0,0,0,0.25)}
+.c-pin:hover{color:#ffffff}.c-pin-r:hover{color:#171717}
+.c-park .c-btn,.c-park .c-btn2{height:32px;padding:0 10px;gap:6px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #fafafa; color: #171717; font-family: 'Geist', system-ui, sans-serif; font-size: 16px; line-height: 22px">
+<div aria-hidden="true" inert style="position: absolute; inset: 0; pointer-events: none"><svg viewBox="0 0 390 844" width="390" height="844" aria-hidden="true" style="position: absolute; inset: 0">
+    <rect width="390" height="844" fill="#f1f1ef"/>
+    <rect x="182" y="160" width="34" height="24" rx="2" fill="#e4e4e1"/><rect x="226" y="146" width="44" height="30" rx="2" fill="#e4e4e1"/><rect x="16" y="458" width="44" height="30" rx="2" fill="#e4e4e1"/><rect x="250" y="20" width="40" height="28" rx="2" fill="#e4e4e1"/><rect x="120" y="40" width="54" height="34" rx="2" fill="#e4e4e1"/>
+    <path d="M24 148 C70 132 130 128 160 140 L172 226 C120 240 70 246 30 240 Z" fill="#d3e8cc"/>
+    <path d="M40 300 C110 262 250 266 282 330 S270 470 190 480 S30 450 40 300 Z" fill="#d3e8cc"/>
+    <path d="M210 560 C260 548 330 556 340 600 L330 680 C280 690 230 684 214 660 Z" fill="#d3e8cc"/>
+    <path d="M420 120 C330 200 330 300 300 390 S250 560 330 700 S300 860 280 900" fill="none" stroke="#bfd8ee" stroke-width="30"/>
+    <ellipse cx="160" cy="372" rx="56" ry="32" fill="#bfd8ee"/>
+    <path d="M-10 270 L400 250" stroke="#ffffff" stroke-width="10"/>
+    <path d="M200 -10 L214 900" stroke="#ffffff" stroke-width="10"/>
+    <path d="M-10 520 L400 500" stroke="#ffffff" stroke-width="7"/>
+    <path d="M90 -10 L70 900" stroke="#ffffff" stroke-width="6"/>
+  </svg><div class=""><a href="C-L2ParkSheet.dc.html" aria-label="Майданчик з флорболу" class="c-pin" style="left: 96px; top: 150px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></svg></a><a href="C-L2ParkSheet.dc.html" aria-label="ДП «Спортивний комплекс…" class="c-pin" style="left: 250px; top: 138px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></svg></a><a href="C-L2ParkSheet.dc.html" aria-label="Маріїнський парк" class="c-pin" style="left: 52px; top: 318px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></svg></a><a href="C-L2ParkSheet.dc.html" aria-label="Куренівський парк" class="c-pin" style="left: 196px; top: 236px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></svg></a><a href="C-L2ParkSheet.dc.html" aria-label="Спортивно-оздоровчий клуб" class="c-pin" style="left: 300px; top: 300px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></svg></a></div><div style="position: absolute; left: 16px; right: 16px; top: 52px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; align-items: center; z-index: 2"><a href="C-L2Bookmarks.dc.html" class="c-float" aria-label="Обрані маршрути"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"/></svg></a><div role="group" aria-label="Вигляд" class="c-seg" style="grid-template-columns: repeat(2, minmax(0, 1fr)); box-shadow: 0 2px 8px rgba(0,0,0,0.12)"><button type="button" aria-pressed="true" class="c-on">Мапа</button><button type="button" aria-pressed="false" class="">Список</button></div><a href="C-L2Search.dc.html" class="c-float" aria-label="Пошук адреси"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></a></div></div><a href="C-L1Map.dc.html" aria-label="Закрити" style="position: absolute; inset: 0; z-index: 5; background: rgba(0,0,0,0.4)"></a><section role="dialog" aria-label="Шторка парку" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; box-sizing: border-box; background: #ffffff; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(0,0,0,0.08); padding: 6px 16px 34px; display: flex; flex-direction: column; gap: 12px"><a href="C-L1Map.dc.html" aria-label="Закрити" style="display: flex; justify-content: center; align-items: center; height: 24px; margin: -6px 0 -4px; flex: none"><span style="width: 36px; height: 5px; border-radius: 999px; background: #d4d4d4"></span></a><div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; align-items: center"><img src="img/ap-trainer.jpg" alt="" width="64" height="64" style="display: block; width: 64px; height: 64px; border-radius: 8px; object-fit: cover"><div style="display: flex; flex-direction: column; min-width: 0"><span class="c-clamp2" style="font-weight: 600">ДП «СПОРТИВНИЙ КОМПЛЕКС „АТЛЕТ”»</span><span class="c-num" style="color: #666666">Місто Київ</span></div></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><a href="#" class="c-btn"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M237.33,106.21,61.41,41l-.16-.05A16,16,0,0,0,40.9,61.25a1,1,0,0,0,.05.16l65.26,175.92A15.77,15.77,0,0,0,121.28,248h.3a15.77,15.77,0,0,0,15-11.29l.06-.2,21.84-78,78-21.84.2-.06a16,16,0,0,0,.62-30.38ZM149.84,144.3a8,8,0,0,0-5.54,5.54L121.3,232l-.06-.17L56,56l175.82,65.22.16.06Z"/></svg>Маршрут</a><a href="#" class="c-btn2"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg>Інформація</a></div><img src="img/ap-trainer.jpg" alt="" width="358" height="200" style="display: block; width: 100%; height: 200px; border-radius: 12px; object-fit: cover"><div role="img" aria-label="Фото 1 з 1" style="display: flex; justify-content: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 3px; background: #171717"></span></div></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  renderVals() {
+    return {};
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Ж. Усі тренування (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--tink)}
+.g-root{--paper:#eef2ef;--card:#ffffff;--ink:#000000;--ink2:#444f60;--line:rgba(0,0,0,0.12);--tint:rgba(30,189,193,0.15);--tink:#00767a;--tg:#0e9ca0;--gl:rgba(255,255,255,0.5);--glx:rgba(255,255,255,0.8);--rim:rgba(255,255,255,0.95);--rim2:rgba(255,255,255,0.28);--sheen:rgba(255,255,255,0.45);--gsh:0 8px 24px rgba(0,0,0,0.12),0 1px 2px rgba(0,0,0,0.08);--fill:rgba(0,0,0,0.06);-webkit-font-smoothing:antialiased}
+.g-root :focus-visible{outline:2px solid var(--tg);outline-offset:2px}
+.g{position:relative;isolation:isolate;background:var(--gl);-webkit-backdrop-filter:blur(7px) saturate(190%);backdrop-filter:blur(7px) saturate(190%);box-shadow:var(--gsh)}
+.g::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.2px;background:linear-gradient(155deg,var(--rim),var(--rim2) 28%,rgba(255,255,255,0) 50%,var(--rim2) 76%,var(--rim));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.g::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(90% 60% at 50% 0%,var(--sheen),rgba(255,255,255,0) 72%);pointer-events:none}
+.g-press{transition:transform 180ms cubic-bezier(0.3,0.7,0.4,1)}
+.g-press:active{transform:scale(0.96);transition-duration:80ms}
+.g-chrome{display:contents}
+.g-top{position:absolute;left:16px;right:16px;top:56px;height:44px;display:flex;align-items:center;gap:10px;z-index:25}
+.g-circ{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;border:0;padding:0;font:inherit;cursor:pointer;flex:none}
+.g-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.g-scroll::-webkit-scrollbar{display:none}
+.g-edge-t{position:absolute;left:0;right:0;top:0;height:116px;z-index:20;pointer-events:none;opacity:0;transition:opacity 220ms ease;background:linear-gradient(var(--paper) 35%,rgba(0,0,0,0));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.g-sc .g-edge-t{opacity:1}
+.g-sub{font-size:15px;line-height:20px;color:var(--ink2)}
+.g-card{background:var(--card);border-radius:26px;overflow:hidden}
+.g-seg{height:44px;border-radius:22px;padding:3px;box-sizing:border-box;display:grid}
+.g-seg-lens{position:absolute;top:3px;bottom:3px;left:3px;z-index:0;border-radius:19px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.12),0 0 0 0.5px rgba(0,0,0,0.04);transition:transform 420ms cubic-bezier(0.3,1.25,0.5,1)}
+.g-at1{transform:translateX(100%)}
+.g-at2{transform:translateX(200%)}
+.g-at3{transform:translateX(300%)}
+.g-seg-b{position:relative;z-index:1;border:0;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border-radius:19px;padding:0 4px;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.g-root *,.g-root *::before,.g-root *::after{transition-duration:0ms!important;animation:none!important}}
+@media (prefers-reduced-transparency: reduce){.g,.gx{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.g-lime,.g-root a.g-lime{background:#c5e505}}
+@media (prefers-contrast: more){.g,.gx{background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}}
+.g-title{position:absolute;left:72px;right:72px;top:56px;height:44px;display:flex;align-items:center;justify-content:center;z-index:25;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.01em;pointer-events:none}
+.g-root .g-edge-t{height:124px;background:linear-gradient(var(--paper) 62%,rgba(0,0,0,0));-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.g-ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</helmet>
+<div class="g-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div class="g-scroll" ref="{{ scrollRef }}"><div style="padding: 112px 16px 40px; display: flex; flex-direction: column; gap: 14px"><div role="radiogroup" aria-label="Період" class="g g-seg" style="grid-template-columns: repeat(4, minmax(0, 1fr)); "><span class="{{ pLens }}" aria-hidden="true" style="width: calc((100% - 6px) / 4)"></span><button type="button" role="radio" aria-checked="{{ p0On }}" class="g-seg-b" onClick="{{ p0Pick }}">Тиждень</button><button type="button" role="radio" aria-checked="{{ p1On }}" class="g-seg-b" onClick="{{ p1Pick }}">Місяць</button><button type="button" role="radio" aria-checked="{{ p2On }}" class="g-seg-b" onClick="{{ p2Pick }}">Рік</button><button type="button" role="radio" aria-checked="{{ p3On }}" class="g-seg-b" onClick="{{ p3Pick }}">Весь час</button></div><div class="g-card" style="padding: 22px 16px; text-align: center"><span class="g-sub">Ви ще не проявили жодну активність</span></div></div></div>
+  <div class="{{ chromeCls }}"><div class="g-edge-t" aria-hidden="true"></div><div class="g-title"><span class="g-ttl">Активності</span></div><div class="g-top"><a href="GLASS-L1Profile.dc.html" aria-label="Назад" class="g g-circ g-press"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><span style="flex: 1"></span></div></div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  init() {
+    if (this._ready) return;
+    this._ready = true;
+    this.lastY = 0;
+    this.onScroll = () => {
+      const el = this.scrollEl;
+      if (!el) return;
+      const y = el.scrollTop, dy = y - this.lastY;
+      const sc = y > 8;
+      if (sc !== this.st('sc', false)) this.setState({ sc: sc });
+      if (Math.abs(dy) < 8) return;
+      this.lastY = y;
+      const min = dy > 0 && y > 60;
+      if (min !== this.st('min', false)) this.setState({ min: min });
+    };
+    this.scrollRef = (el) => {
+      if (el === this.scrollEl) return;
+      if (this.scrollEl) this.scrollEl.removeEventListener('scroll', this.onScroll);
+      this.scrollEl = el;
+      this.lastY = el ? el.scrollTop : 0;
+      if (el) el.addEventListener('scroll', this.onScroll, { passive: true });
+    };
+  }
+  componentDidMount() {
+  }
+  componentWillUnmount() {
+    if (this.scrollEl) this.scrollEl.removeEventListener('scroll', this.onScroll);
+  }
+  renderVals() {
+    this.init();
+    const per = this.st('p', 3);
+    return {
+      scrollRef: this.scrollRef,
+      chromeCls: 'g-chrome' + (this.st('min', false) ? ' g-min' : '') + (this.st('sc', false) ? ' g-sc' : ''),
+      pLens: 'g-seg-lens' + (per ? ' g-at' + per : ''),
+      p0On: per === 0, p0Pick: () => this.setState({ p: 0 }),
+      p1On: per === 1, p1Pick: () => this.setState({ p: 1 }),
+      p2On: per === 2, p2Pick: () => this.setState({ p: 2 }),
+      p3On: per === 3, p3Pick: () => this.setState({ p: 3 }),
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
