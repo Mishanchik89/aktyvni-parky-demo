@@ -124,7 +124,7 @@
   }).join('');
   const dim = el('div', 'ap-dim');
   const pop = el('nav', 'ap-pop ap-glass', { id: 'ap-pop', 'aria-label': 'Меню' });
-  pop.innerHTML = BURGER.map(([scr, title, d]) => `<a href="${file(scr)}"${current((PART_OF[here] || here) === scr)}>${svg(d, 24)}${title}</a>`).join('');
+  pop.innerHTML = BURGER.map(([scr, title, d]) => `<a href="${file(scr)}${scr === 'L2Clubs' ? '?all' : ''}"${current((PART_OF[here] || here) === scr)}>${svg(d, 24)}${title}</a>`).join('');
   const rec = el('a', 'ap-rec ap-glass', { href: file('L1Workout'), 'aria-label': 'Записати тренування' });
   rec.innerHTML = svg(RECORD, 30);
   if (tab === 'record') rec.setAttribute('aria-current', 'page');

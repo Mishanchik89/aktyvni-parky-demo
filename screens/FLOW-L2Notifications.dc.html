@@ -4,56 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
 <meta name="robots" content="noindex">
-<title>Є. Сповіщення (рівень 2)</title>
-<style>html,body{margin:0;overflow:hidden}</style>
+<title>Є. Течія: сповіщення</title>
+<link rel="stylesheet" href="kit.css">
 </head>
 <body>
 <div id="dc-root"></div>
 <template id="dc-tpl">
 <helmet>
 <style>
-body{margin:0}
-a{color:#0b627c}a:hover{color:#084b5f}
-.fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
-.fl-bar{background:rgba(237,241,242,0.8);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 0.5px 0 rgba(15,28,34,0.12)}
-.fl-ib{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#0f1c22;text-decoration:none}
-.fl-ib:hover{color:#0f1c22;background:rgba(15,28,34,0.05)}
-.fl-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.fl-scroll::-webkit-scrollbar{display:none}
-.fl-lens-0{transform:translateX(0)}
-.fl-lens-1{transform:translateX(100%)}
-.fl-lens-2{transform:translateX(200%)}
-.fl-lens-3{transform:translateX(300%)}
-@media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}.fl-seg-lens,.fl-sw,.fl-sw::after,.fl-fade,.fl-fade-off{transition:none}}
-@media (prefers-reduced-transparency: reduce){.fl-glass,.fl-bar{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
-.f2-h3{margin:0 4px 10px;font-size:20px;line-height:25px;font-weight:700;letter-spacing:-0.015em}
-@keyframes f2-in{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:none}}
-@keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes f2-fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
-.f2-note{background:#ffffff;border-radius:22px;padding:14px 16px 12px}
-.f2-note+.f2-note{margin-top:10px}
-.f2-note p{margin:0;font-size:15px;line-height:21px;letter-spacing:-0.004em}
-.f2-note a{color:#0b627c;font-weight:600;text-decoration:none}
-.f2-note span{display:block;margin-top:6px;font-size:13px;line-height:18px;color:#53636b;font-variant-numeric:tabular-nums}
+.nt-chips{grid-column:1/4;align-self:start;display:flex;gap:8px;margin:0 -8px;padding:4px 16px 8px;overflow-x:auto;scrollbar-width:none}
+.nt-chips::-webkit-scrollbar{display:none}
+.k-page .nt-chip{flex:none;height:36px;padding:0 14px;border-radius:18px;background:#ffffff;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.004em;position:relative;transition:background-color 180ms ease,color 180ms ease}
+.nt-chip::after{content:"";position:absolute;inset:-4px 0}
+.k-page .nt-chip[aria-pressed=true]{background:#0b627c;color:#ffffff}
+.k-page .nt-all{min-height:44px;font-size:15px;line-height:20px;font-weight:600;color:#0b627c}
+.k-page .nt-all:disabled{color:#53636b;font-weight:400;cursor:default}
+.nt-group{padding-bottom:20px}
+.k-page .nt-day{margin:0 4px 10px;font-size:20px;line-height:25px;font-weight:700;letter-spacing:-0.015em}
+.nt-row{position:relative;overflow:hidden;transition:height 240ms cubic-bezier(0.2,0.8,0.2,1)}
+.nt-row+.nt-row::before{content:"";position:absolute;z-index:1;left:62px;right:0;top:0;border-top:0.5px solid rgba(15,28,34,0.14)}
+.nt-under{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:24px;background:#c4312a;color:#ffffff;visibility:hidden}
+.nt-row.swipe .nt-under{visibility:visible}
+.k-page .nt-face{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) 10px;column-gap:12px;width:100%;box-sizing:border-box;padding:14px 16px;background:#ffffff;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform 280ms cubic-bezier(0.2,0.8,0.2,1)}
+.nt-face:focus-visible{outline-offset:-3px!important;border-radius:22px}
+.nt-text{display:block;min-width:0}
+.nt-ttl{display:block;overflow-wrap:anywhere}
+.nt-ttl.new{font-weight:600}
+.nt-txt{margin-top:2px;font-size:15px;line-height:20px;letter-spacing:0;color:#53636b;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.nt-txt.all{display:block}
+.nt-time{display:block;margin-top:4px;font-size:13px;line-height:18px;letter-spacing:0.006em;color:#53636b;font-variant-numeric:tabular-nums}
+.nt-dot{display:block;width:10px;height:10px;margin-top:6px;border-radius:5px;background:#0b627c}
+@media (prefers-reduced-motion: reduce){.nt-row,.k-page .nt-face{transition:none}}
 </style>
 </helmet>
-<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #edf1f2; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
-  <div class="fl-scroll" style="padding: 118px 16px 112px">
-    <h2 class="f2-h3">Загальні сповіщення:</h2>
-    <div class="f2-note"><p>Щойно завершився захід <a href="#">Мультиспортивні дитячі табори акТИвні Рівненська обл.</a>, на який ви зареєструвались. Будь ласка, оцініть якість проведення заходу, та ефективність заняття для вас особисто.</p><span>160 д. тому</span></div><div class="f2-note"><p>Щойно завершився захід <a href="#">Мультиспортивні дитячі табори акТИвні Рівненська обл.</a>, на який ви зареєструвались. Будь ласка, оцініть якість проведення заходу, та ефективність заняття для вас особисто.</p><span>169 д. тому</span></div><div class="f2-note"><p>Щойно завершився захід <a href="#">Мультиспортивні дитячі табори акТИвні Рівненська обл.</a>, на який ви зареєструвались. Будь ласка, оцініть якість проведення заходу, та ефективність заняття для вас особисто.</p><span>171 д. тому</span></div><div class="f2-note"><p>Щойно завершився захід <a href="#">Мультиспортивні дитячі табори акТИвні Рівненська обл.</a>, на який ви зареєструвались. Будь ласка, оцініть якість проведення заходу, та ефективність заняття для вас особисто.</p><span>181 д. тому</span></div><div class="f2-note"><p>Щойно завершився захід <a href="#">Ліга акТИвні Рівненька область</a>, на який ви зареєструвались. Будь ласка, оцініть якість проведення заходу, та ефективність заняття для вас особисто.</p><span>228 д. тому</span></div><div class="f2-note"><p>Щойно розпочався захід <a href="#">Ліга акТИвні Рівненька область</a>, на який ви зареєструвались.</p><span>230 д. тому</span></div><div class="f2-note"><p>Щойно завершився захід <a href="#">Ліга акТИвні Рівненська область</a>, на який ви зареєструвались. Будь ласка, оцініть якість проведення заходу, та ефективність заняття для вас особисто.</p><span>243 д. тому</span></div><div class="f2-note"><p>Щойно завершився захід <a href="#">Ліга акТИвні Рівненська область</a>, на який ви зареєструвались. Будь ласка, оцініть якість проведення заходу, та ефективність заняття для вас особисто.</p><span>256 д. тому</span></div>
+<div class="fl-root k-page">
+<div class="fl-scroll" style="padding: 170px 16px 112px">
+    <div style="display: flex; justify-content: flex-end; min-height: 44px; margin: -9px 4px -35px; position: relative; z-index: 1"><button type="button" class="nt-all" disabled="{{ allRead }}" onClick="{{ readAll }}">Прочитати всі</button></div>
+    <sc-if value="{{ none }}"><div style="margin: 96px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; color: #53636b"><span class="k-dot" style="width: 72px; height: 72px; border-radius: 36px"><svg class="k-i" viewBox="0 0 256 256" width="32" height="32" aria-hidden="true"><use href="#k-bell"/></svg></span><p style="line-height: 25px">{{ noneText }}</p></div></sc-if>
+    <sc-for list="{{ groups }}" as="g"><section class="nt-group"><h2 class="nt-day">{{ g.day }}</h2><div class="k-card"><sc-for list="{{ g.items }}" as="n"><div class="nt-row" data-id="{{ n.id }}"><span class="nt-under" aria-hidden="true"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-trash"/></svg></span><button type="button" class="nt-face" onClick="{{ n.open }}" aria-keyshortcuts="Delete"><span class="{{ n.dot }}" aria-hidden="true"><sc-if value="{{ n.icon }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="{{ n.icon }}"/></svg></sc-if><sc-if value="{{ n.logo }}"><span class="k-mark"><img src="img/ap-logo.svg" alt="" width="60" height="21"></span></sc-if></span><span class="nt-text"><span class="k-vh">{{ n.kind }}.</span><span class="{{ n.ttl }}">{{ n.title }}</span><sc-if value="{{ n.text }}"><span class="{{ n.txt }}">{{ n.text }}</span></sc-if><sc-if value="{{ n.time }}"><span class="nt-time">{{ n.time }}</span></sc-if></span><span><sc-if value="{{ n.fresh }}"><i class="nt-dot" role="img" aria-label="Непрочитане"></i></sc-if></span></button></div></sc-for></div></section></sc-for>
   </div>
-  <header class="fl-bar" style="position: absolute; left: 0; right: 0; top: 0; height: 106px; box-sizing: border-box; padding: 54px 8px 0; display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; z-index: 10"><a href="FLOW-L1Home.dc.html" aria-label="Назад" class="fl-ib"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><div style="text-align: center; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.008em">Сповіщення</div><div style="display: flex; justify-content: flex-end"></div></header>
+  <header class="fl-bar" style="height: 162px; grid-template-rows: 52px 56px"><a href="FLOW-L1Home.dc.html" aria-label="Назад" class="fl-ib"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-caret-left"/></svg></a><h1>Сповіщення</h1><div style="display: flex; justify-content: flex-end"><a href="FLOW-L2NotifySettings.dc.html" aria-label="Налаштування сповіщень" class="fl-ib"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-gear-six"/></svg></a></div><div class="nt-chips" role="group" aria-label="Фільтр"><sc-for list="{{ chips }}" as="c"><button type="button" class="nt-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.name }}</button></sc-for></div></header>
 </div>
 </template>
 <script type="text/x-dc" id="dc-logic">
 class Component extends DCLogic {
+  componentDidMount() {
+    // Swipe left deletes a row: 1:1 with the finger, a vertical move stays a scroll
+    let d = null, moved = false;
+    document.addEventListener('pointerdown', (e) => {
+      moved = false;
+      const face = e.target.closest('.nt-face');
+      if (!face || e.button) return;
+      d = { id: e.pointerId, face, x0: e.clientX, y0: e.clientY, x: 0, on: false, h: [[e.clientX, e.timeStamp]] };
+    });
+    document.addEventListener('pointermove', (e) => {
+      if (!d || e.pointerId !== d.id) return;
+      const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+      if (!d.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { d = null; return; }
+        if (Math.abs(dx) < 10) return;
+        d.on = moved = true;
+        d.x0 = e.clientX;
+        d.face.setPointerCapture(e.pointerId);
+        d.face.style.transition = 'none';
+        d.face.parentNode.classList.add('swipe');
+        return;
+      }
+      d.h.push([e.clientX, e.timeStamp]);
+      while (d.h.length > 2 && e.timeStamp - d.h[0][1] > 100) d.h.shift();
+      d.x = dx < 0 ? dx : dx * 60 / (60 + 2 * dx); // resists to the right: nothing there
+      d.face.style.transform = `translate3d(${d.x.toFixed(1)}px,0,0)`;
+    });
+    const drop = (e) => {
+      if (!d || e.pointerId !== d.id) return;
+      const g = d;
+      d = null;
+      if (!g.on) return;
+      const a = g.h[0], b = g.h[g.h.length - 1];
+      const speed = e.timeStamp - b[1] < 80 && b[1] > a[1] ? (b[0] - a[0]) / (b[1] - a[1]) * 1000 : 0;
+      g.face.style.transition = '';
+      if (e.type === 'pointerup' && g.x + speed * 0.2 < -150) this.drop(g.face.parentNode);
+      else { g.face.style.transform = ''; g.face.parentNode.classList.remove('swipe'); }
+    };
+    document.addEventListener('pointerup', drop);
+    document.addEventListener('pointercancel', drop);
+    document.addEventListener('click', (e) => { if (moved && e.detail) { e.preventDefault(); e.stopPropagation(); } }, true);
+    document.addEventListener('keydown', (e) => {
+      const face = e.target.closest && e.target.closest('.nt-face');
+      if (face && (e.key === 'Delete' || e.key === 'Backspace')) this.drop(face.parentNode);
+    });
+  }
+  // Slides out the way it was swiped, then the rows below close up
+  drop(row) {
+    if (row.__gone) return;
+    row.__gone = true;
+    const face = row.querySelector('.nt-face'), id = +row.dataset.id;
+    const done = () => {
+      row.__gone = false;
+      row.classList.remove('swipe');
+      face.style.transition = 'none';
+      face.style.transform = '';
+      row.style.height = '';
+      row.style.transition = 'none';
+      const was = (this.state || {}).gone || [];
+      this.setState({ gone: was.concat(id) });
+      kit.toast('Сповіщення видалено', { action: 'Повернути', ms: 5000, run: () => this.setState({ gone: ((this.state || {}).gone || []).filter((x) => x !== id) }) });
+      requestAnimationFrame(() => { row.style.transition = ''; face.style.transition = ''; });
+    };
+    if (kit.calm()) { done(); return; }
+    row.classList.add('swipe');
+    row.style.height = row.offsetHeight + 'px';
+    row.getBoundingClientRect();
+    face.style.transform = 'translate3d(-100%,0,0)';
+    setTimeout(() => { row.style.height = '0px'; }, 140);
+    setTimeout(done, 400);
+  }
+  notes() {
+    const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
+    const IN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+    const say = (d) => `${d.getDate()} ${IN[d.getMonth()]}`;
+    const list = [
+      { day: 'Сьогодні', type: 'good', title: 'Вас прийнято в клуб', text: `Ласкаво просимо до клубу «Липа»! Найближче тренування: ${say(day(1))} о 08:00.`, time: '5 хв тому', go: 'Club', fresh: true },
+      { day: 'Сьогодні', type: 'bell', title: 'Завтра: Скандинавська ходьба', text: `${say(day(1))} о 08:00, Гідропарк, головний вхід.`, time: 'о 08:00', go: 'Event', fresh: true },
+      { day: 'Вчора', type: 'warn', title: 'Зміни в заході «Бокс»', text: 'Тепер: 19:00. Було: 17:00.', time: 'о 18:05', go: 'L2Events', fresh: true },
+      { day: 'Вчора', type: 'stop', title: 'Пароль змінено', text: `Пароль вашого облікового запису змінено ${say(day(-1))} о 14:20. Якщо це були не ви, відновіть пароль і напишіть у підтримку`, time: 'о 14:20' },
+      { day: 'Вчора', type: 'logo', title: 'Реєстрація на забіг відкрита', time: 'о 12:00' },
+      { day: 'Вчора', type: 'info', title: 'Новини: Чим небезпечний Оземпік?', time: 'о 10:30', go: 'L2Blog' },
+    ];
+    // Real ones from the live app, seen on 1 December 2026 («160 д. тому» and so on), in the new wording
+    const camp = 'Мультиспортивні дитячі табори акТИвні Рівненська обл.';
+    const old = [[160, camp], [169, camp], [171, camp], [181, camp], [228, 'Ліга акТИвні Рівненька область'], [230, 'Ліга акТИвні Рівненька область', 1], [243, 'Ліга акТИвні Рівненська область'], [256, 'Ліга акТИвні Рівненська область']];
+    for (const [ago, name, began] of old) {
+      const d = new Date(2026, 11, 1 - ago);
+      list.push(began
+        ? { day: say(d), type: 'bell', title: `Почалося: ${name}`, text: 'Захід уже триває. Відкрийте, щоб відмітитися' }
+        : { day: say(d), type: 'info', title: 'Як пройшов захід?', text: `Оцініть «${name}» — це допоможе тренеру` });
+    }
+    return list;
+  }
   renderVals() {
-    return {};
+    const s = this.state || {}, gone = s.gone || [], more = s.more || [];
+    const read = s.read || kit.load('ap-read') || [];
+    const KIND = { info: ['Інформаційне', 'k-dot', '#k-info'], bell: ['Нагадування', 'k-dot', '#k-bell'], good: ['Успіх', 'k-dot success', '#k-check-circle'], warn: ['Попередження', 'k-dot warn', '#k-warning'], stop: ['Важливе', 'k-dot stop', '#k-warning-circle'], logo: ['Від Агенції', 'k-dot logo', ''] };
+    const all = (this._notes || (this._notes = this.notes())).map((n, id) => Object.assign({ id, unread: !!n.fresh && !read.includes(id) }, n)).filter((n) => !gone.includes(n.id));
+    const FILTERS = ['Усі', 'Непрочитані', 'Нагадування', 'Успіх', 'Попередження', 'Важливе', 'Від Агенції', 'Інформаційне'];
+    const by = s.by || 'Усі';
+    const keep = (ids) => { const r = read.concat(ids.filter((i) => !read.includes(i))); kit.save('ap-read', r); return r; };
+    const shown = all.filter((n) => by === 'Усі' || (by === 'Непрочитані' ? n.unread : KIND[n.type][0] === by));
+    const groups = [];
+    for (const n of shown) {
+      const [kind, dot, icon] = KIND[n.type];
+      if (!groups.length || groups[groups.length - 1].day !== n.day) groups.push({ day: n.day, items: [] });
+      groups[groups.length - 1].items.push({
+        id: n.id, title: n.title, text: n.text, time: n.time, kind, dot, icon, logo: !icon, fresh: n.unread,
+        ttl: n.unread ? 'nt-ttl new' : 'nt-ttl', txt: more.includes(n.id) ? 'nt-txt all' : 'nt-txt',
+        open: () => { this.setState({ read: keep([n.id]), more: more.concat(n.id) }); if (n.go) kit.go(n.go); },
+      });
+    }
+    const unread = all.filter((n) => n.unread);
+    return {
+      groups, none: !shown.length,
+      noneText: all.length ? 'Таких сповіщень немає' : 'Поки що сповіщень немає. Тут з’являтимуться нагадування про заходи, відповіді на заявки й новини ваших клубів',
+      allRead: !unread.length, readAll: () => this.setState({ read: keep(unread.map((n) => n.id)) }),
+      chips: FILTERS.map((name) => ({ name, on: name === by, pick: (e) => { this.setState({ by: name }); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: kit.calm() ? 'auto' : 'smooth' }); } })),
+    };
   }
 }
 </script>
+<script src="kit.js"></script>
 <script src="dc-lite.js"></script>
 <script src="menu.js"></script>
 </body>

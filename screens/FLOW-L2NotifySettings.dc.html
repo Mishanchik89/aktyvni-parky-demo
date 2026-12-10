@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: налаштування сповіщень</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="fl-root k-page">
+<div class="fl-scroll" inert="{{ open }}" style="padding: 122px 16px 40px">
+<h2 class="k-h3" style="margin: 0 4px 10px">Про що повідомляти</h2>
+    <div class="k-card"><div class="k-row"><span id="s-events">Мої заходи</span><button type="button" class="k-sw" role="switch" aria-checked="{{ sw.events }}" aria-labelledby="s-events" onClick="{{ flip.events }}"></button></div><div class="k-row" style="padding-bottom: 0"><span id="s-clubs">Мої клуби</span><button type="button" class="k-sw" role="switch" aria-checked="{{ sw.clubs }}" aria-labelledby="s-clubs" onClick="{{ flip.clubs }}"></button><a href="#" class="k-link act" style="grid-column: 1 / 3; margin-top: -6px">Налаштувати для окремих клубів</a></div><div class="k-row"><span id="s-asks">Заявки</span><button type="button" class="k-sw" role="switch" aria-checked="{{ sw.asks }}" aria-labelledby="s-asks" onClick="{{ flip.asks }}"></button></div><div class="k-row"><span id="s-newEvents">Нові загальні заходи в моєму регіоні</span><button type="button" class="k-sw" role="switch" aria-checked="{{ sw.newEvents }}" aria-labelledby="s-newEvents" onClick="{{ flip.newEvents }}"></button></div><div class="k-row"><span id="s-places">Нові локації в моєму регіоні</span><button type="button" class="k-sw" role="switch" aria-checked="{{ sw.places }}" aria-labelledby="s-places" onClick="{{ flip.places }}"></button></div><div class="k-row"><span id="s-videos">Нові відео</span><button type="button" class="k-sw" role="switch" aria-checked="{{ sw.videos }}" aria-labelledby="s-videos" onClick="{{ flip.videos }}"></button></div><div class="k-row"><span id="s-tro">Відео для ТРО</span><button type="button" class="k-sw" role="switch" aria-checked="{{ sw.tro }}" aria-labelledby="s-tro" onClick="{{ flip.tro }}"></button></div><div class="k-row"><span id="s-news">Новини проєкту</span><button type="button" class="k-sw" role="switch" aria-checked="{{ sw.news }}" aria-labelledby="s-news" onClick="{{ flip.news }}"></button></div><div class="k-row"><span id="s-agency">Розсилки Агенції</span><button type="button" class="k-sw" role="switch" aria-checked="{{ sw.agency }}" aria-labelledby="s-agency" onClick="{{ flip.agency }}"></button></div><div class="k-row"><span id="s-near">Що поруч</span><button type="button" class="k-sw" role="switch" aria-checked="{{ sw.near }}" aria-labelledby="s-near" onClick="{{ flip.near }}"></button></div></div>
+    <a href="FLOW-L2EditProfile.dc.html" class="k-card k-row" style="margin-top: 12px"><span>Регіон: Рівненська область</span><span class="k-chev"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-caret-right"/></svg></span></a>
+    <h2 class="k-h3" style="margin: 28px 4px 10px">Як повідомляти</h2>
+    <div class="k-card"><sc-for list="{{ types }}" as="t"><button type="button" class="k-row ico" aria-haspopup="dialog" onClick="{{ t.open }}"><span class="{{ t.dot }}" aria-hidden="true"><sc-if value="{{ t.icon }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="{{ t.icon }}"/></svg></sc-if><sc-if value="{{ t.logo }}"><span class="k-mark"><img src="img/ap-logo.svg" alt="" width="60" height="21"></span></sc-if></span><span>{{ t.name }}<small>{{ t.sum }}</small></span><span class="k-chev"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="{{ t.end }}"/></svg></span></button></sc-for></div>
+  </div>
+  <header class="fl-bar" inert="{{ open }}"><a href="FLOW-L2Notifications.dc.html" aria-label="Назад" class="fl-ib"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-caret-left"/></svg></a><h1>Налаштування сповіщень</h1><div style="display: flex; justify-content: flex-end"></div></header>
+  <div class="{{ dim }}" onClick="{{ close }}"></div>
+  <section class="{{ sheetCls }}" ref="{{ sheetRef }}" role="dialog" aria-modal="true" aria-labelledby="sh-t" inert="{{ shut }}"><button type="button" class="k-handle" aria-label="Закрити" onClick="{{ close }}"></button><div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px"><span class="{{ cur.dot }}" aria-hidden="true"><sc-if value="{{ cur.icon }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="{{ cur.icon }}"/></svg></sc-if><sc-if value="{{ cur.logo }}"><span class="k-mark"><img src="img/ap-logo.svg" alt="" width="60" height="21"></span></sc-if></span><h2 id="sh-t" style="font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.018em">{{ cur.name }}</h2></div><sc-for list="{{ cur.rows }}" as="r"><div class="k-row"><span id="{{ r.id }}">{{ r.name }}<sc-if value="{{ r.note }}"><small>{{ r.note }}</small></sc-if></span><sc-if value="{{ r.can }}"><button type="button" class="k-sw" role="switch" aria-checked="{{ r.on }}" aria-labelledby="{{ r.id }}" disabled="{{ r.lock }}" onClick="{{ r.flip }}"></button></sc-if></div></sc-for><sc-if value="{{ cur.hint }}"><p class="k-sub" style="margin-top: 8px!important">{{ cur.hint }}</p></sc-if></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  componentDidMount() { kit.dialogs(this, () => this.setState({ type: '' })); }
+  componentDidUpdate() { kit.focusOpen(); }
+  renderVals() {
+    const s = this.state || {};
+    if (!this.sheetRef) this.sheetRef = (el) => kit.sheet(el, () => this.setState({ type: '' }));
+    // The defaults of the client's table; what the viewer changes stays in this tab
+    const on = Object.assign({
+      events: true, clubs: true, asks: true, newEvents: true, places: true, videos: true, tro: true, news: true, agency: true, near: false,
+      'bell.app': true, 'bell.push': true, 'good.app': true, 'good.push': true, 'good.mail': true, 'warn.app': true, 'warn.push': true, 'warn.mail': true,
+      'info.app': true, 'info.mine': true, 'info.common': false, 'logo.app': true, 'logo.push': true,
+    }, s.on || kit.load('ap-notify'));
+    const set = (k) => () => { const next = Object.assign({}, on, { [k]: !on[k] }); kit.save('ap-notify', next); this.setState({ on: next }); };
+    const TYPES = [
+      ['bell', 'Нагадування', 'k-dot', '#k-bell', [['app', 'У застосунку'], ['push', 'Пуш'], ['', 'Лист', 'Не надсилається листом']]],
+      ['good', 'Успіх', 'k-dot success', '#k-check-circle', [['app', 'У застосунку'], ['push', 'Пуш'], ['mail', 'Лист']]],
+      ['warn', 'Попередження', 'k-dot warn', '#k-warning', [['app', 'У застосунку'], ['push', 'Пуш'], ['mail', 'Лист']]],
+      ['info', 'Інформаційне', 'k-dot', '#k-info', [['app', 'У застосунку'], ['mine', 'Пуш: «мої» теми', 'Мої заходи, Мої клуби, Заявки'], ['common', 'Пуш: загальні теми', 'Нові загальні заходи, локації, відео, Новини проєкту']]],
+      ['logo', 'Від Агенції', 'k-dot logo', '', [['app', 'У застосунку'], ['push', 'Пуш'], ['', 'Лист', 'За вибором розсилки']]],
+      ['stop', 'Важливе', 'k-dot stop', '#k-warning-circle', [['app', 'У застосунку'], ['push', 'Пуш'], ['mail', 'Лист']]],
+    ];
+    const types = TYPES.map(([id, name, dot, icon, rows]) => {
+      const lock = id === 'stop';
+      const yes = (k) => lock || on[id + '.' + k];
+      const ways = [];
+      if (yes('app')) ways.push('У застосунку');
+      if (yes('push') || yes('mine') || yes('common')) ways.push('Пуш');
+      if (yes('mail')) ways.push('Лист');
+      return {
+        id, name, dot, icon, logo: !icon, sum: ways.join(', ') || 'Вимкнено', end: lock ? '#k-lock-simple' : '#k-caret-right',
+        hint: lock ? 'Важливі сповіщення — про скасування, безпеку облікового запису — вимкнути не можна' : '',
+        rows: rows.map(([k, label, note], i) => ({ id: 'r-' + i, name: label, note, can: !!k, on: !!yes(k), lock, flip: set(id + '.' + k) })),
+        open: () => this.setState({ type: id, last: id }),
+      };
+    });
+    const sw = {}, flip = {};
+    for (const k in on) if (!k.includes('.')) { sw[k] = on[k]; flip[k] = set(k); }
+    return {
+      sw, flip, types, cur: types.find((t) => t.id === (s.last || 'bell')), open: !!s.type, shut: !s.type,
+      dim: s.type ? 'k-dim on' : 'k-dim', sheetCls: s.type ? 'k-sheet on' : 'k-sheet', sheetRef: this.sheetRef,
+      close: () => this.setState({ type: '' }),
+    };
+  }
+}
+</script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

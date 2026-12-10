@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: вхід</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="fl-root k-page">
+<div class="fl-scroll" inert="{{ gate.on }}" style="padding: 106px 20px 40px">
+<h1 class="k-h1">Вхід</h1>
+    <div style="margin-top: 4px"><div class="k-lab"><span class="k-cap" id="l-id">Пошта, телефон або нікнейм</span><button type="button" class="{{ id.cls }}" aria-labelledby="l-id v-id" aria-disabled="{{ id.off }}" onClick="{{ id.tap }}"><span class="k-v" id="v-id">{{ id.text }}</span></button><sc-if value="{{ id.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ id.err }}</p></sc-if></div>
+      <div class="k-lab"><span class="k-cap" id="l-pass">Пароль</span><div style="position: relative"><button type="button" class="{{ pass.cls }}" aria-labelledby="l-pass" aria-disabled="{{ pass.off }}" onClick="{{ pass.tap }}"><span class="k-v">{{ pass.text }}</span></button><button type="button" class="k-eye" aria-label="{{ pass.eyeLabel }}" aria-pressed="{{ pass.eyeOn }}" onClick="{{ pass.eye }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="{{ pass.eyeIcon }}"/></svg></button></div><sc-if value="{{ pass.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ pass.err }}</p></sc-if></div>
+      <sc-if value="{{ wrong }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>Неправильні дані для входу</p></sc-if>
+      <a href="{{ forgot }}" class="k-link act" style="margin: 2px 4px 0">Забули пароль?</a>
+      <button type="button" class="k-btn main fl-press" style="margin-top: 4px" disabled="{{ wait }}" onClick="{{ enter }}"><sc-if value="{{ busy }}"><span class="k-spin" role="img" aria-label="Перевірка"></span></sc-if><sc-if value="{{ idle }}">Увійти</sc-if></button></div>
+    <a href="FLOW-L2Reg1.dc.html" class="k-link mid" style="margin-top: 4px"><span>Ще не маєте облікового запису? <b>Зареєструватися</b></span></a>
+    <div class="k-or" style="margin: 8px 0 16px">або</div>
+    <div style="display: grid; gap: 10px"><button type="button" class="k-btn white fl-press" onClick="{{ diia }}">Увійти через Дію</button><button type="button" class="k-btn white fl-press" onClick="{{ google }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-google-logo"/></svg>Увійти через Google</button><button type="button" class="k-btn white fl-press" onClick="{{ apple }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-apple-logo"/></svg>Увійти через Apple</button></div>
+    <a href="#" class="k-link mid" style="margin-top: auto; padding-top: 16px"><span>Потрібна допомога? <b>Напишіть у підтримку</b></span></a>
+  </div>
+  <header class="fl-bar clear" inert="{{ gate.on }}"><a href="FLOW-L2Welcome.dc.html" aria-label="Назад" class="fl-ib"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-caret-left"/></svg></a><span></span><div style="display: flex; justify-content: flex-end"></div></header>
+  <div class="{{ gate.dim }}" onClick="{{ gate.close }}"></div>
+  <section class="{{ gate.offCls }}" role="alertdialog" aria-modal="true" aria-labelledby="g-off" inert="{{ gate.offShut }}"><h2 class="k-h3" id="g-off">Ваш обліковий запис деактивовано. Відновити його?</h2><button type="button" class="k-btn main fl-press" style="margin-top: 20px" onClick="{{ gate.restore }}">Відновити</button><button type="button" class="k-btn fl-press" style="margin-top: 4px" onClick="{{ gate.close }}">Скасувати</button></section>
+  <section class="{{ gate.delCls }}" role="alertdialog" aria-modal="true" aria-labelledby="g-del" inert="{{ gate.delShut }}"><h2 class="k-h3" id="g-del">Ваш обліковий запис буде видалено {{ gate.date }}. Скасувати видалення?</h2><button type="button" class="k-btn main fl-press" style="margin-top: 20px" onClick="{{ gate.keep }}">Скасувати видалення</button><button type="button" class="k-btn fl-press" style="margin-top: 4px" onClick="{{ gate.out }}">Вийти</button></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  componentDidMount() { kit.dialogs(this, () => this.setState({ gate: false })); }
+  componentDidUpdate() { kit.focusOpen(); }
+  renderVals() {
+    const s = this.state || {};
+    const id = kit.field(this, 'id', { good: kit.MAIL.good });
+    const pass = kit.field(this, 'pass', { good: 'Zrazok2026', bad: 'zrazok', err: '', secret: true });
+    if (!s.wrong) pass.cls = pass.cls.replace(' bad', '');
+    const gate = kit.gate(this);
+    const via = (name) => () => gate.enter(() => { location.href = 'FLOW-L2Finish.dc.html?via=' + name; });
+    return {
+      id, pass, gate, busy: !!s.busy, idle: !s.busy, wrong: !!s.wrong && pass.bad,
+      wait: !id.ok || !(pass.ok || pass.bad) || !!s.busy,
+      forgot: 'FLOW-L2Reset.dc.html' + (id.ok ? '?id=1' : ''),
+      enter: () => {
+        this.setState({ busy: true, wrong: false, focus: null });
+        setTimeout(() => {
+          this.setState({ busy: false, wrong: pass.bad });
+          if (!pass.bad) gate.enter(kit.home);
+        }, 700);
+      },
+      diia: via('diia'), google: via('google'), apple: via('apple'),
+    };
+  }
+}
+</script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

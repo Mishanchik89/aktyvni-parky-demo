@@ -115,7 +115,7 @@
       if (v.ref) attach.push([v.ref, el]);
     }
     el.__v = v;
-    patchKids(el, v.kids);
+    if (!('data-own' in v.attrs)) patchKids(el, v.kids); // data-own: code fills it itself
   }
 
   function patchKids(parent, kids) {

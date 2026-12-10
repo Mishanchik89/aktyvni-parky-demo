@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: реєстрація, крок 1</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="fl-root k-page">
+<div class="fl-scroll" style="padding: 106px 20px 40px">
+<h1 class="k-h1">Реєстрація</h1><p class="k-sub" style="margin-top: 6px">Крок 1 з 3</p><div class="k-steps" role="img" aria-label="Крок 1 з 3"><i class="on"></i><i></i><i></i></div>
+    <div style="margin-top: 12px"><div class="k-lab"><span class="k-cap" id="l-t-f">Номер телефону</span><button type="button" class="{{ t.f.cls }}" aria-labelledby="l-t-f v-t-f" aria-disabled="{{ t.f.off }}" onClick="{{ t.f.tap }}"><span class="k-v" id="v-t-f">{{ t.f.text }}</span></button><sc-if value="{{ t.f.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ t.f.err }}</p></sc-if></div>
+      <div class="k-check"><button type="button" class="k-tickb" role="checkbox" aria-checked="{{ agree }}" aria-labelledby="l-agree" onClick="{{ flip }}"><span class="k-tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span></button><span id="l-agree" onClick="{{ flip }}">Погоджуюся з <a href="#">умовами використання</a> та <a href="#">політикою конфіденційності</a></span></div>
+      <sc-if value="{{ t.ask }}"><button type="button" class="k-btn main fl-press" style="margin-top: 16px" disabled="{{ t.askOff }}" onClick="{{ t.send }}"><sc-if value="{{ t.busy }}"><span class="k-spin" role="img" aria-label="Надсилання"></span></sc-if><sc-if value="{{ t.idle }}">Отримати код</sc-if></button></sc-if>
+      <sc-if value="{{ t.cells }}"><div class="k-lab"><span class="k-cap" id="l-t-c">Код підтвердження</span><button type="button" class="k-code" aria-labelledby="l-t-c" onClick="{{ t.code.tap }}"><sc-for list="{{ t.code.cells }}" as="d"><span class="{{ d.cls }}">{{ d.d }}</span></sc-for></button><sc-if value="{{ t.code.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ t.code.err }}</p></sc-if></div>
+      <sc-if value="{{ t.open }}"><div style="margin: 4px 4px 0"><sc-if value="{{ t.left.wait }}"><div class="k-link" style="min-height: 36px; font-variant-numeric: tabular-nums">Надіслати код повторно через {{ t.left.text }}</div></sc-if><sc-if value="{{ t.left.done }}"><button type="button" class="k-link act" onClick="{{ t.again }}">Надіслати код повторно</button></sc-if><button type="button" class="k-link act" onClick="{{ t.change }}">Змінити номер</button></div></sc-if></sc-if>
+      <sc-if value="{{ t.sent }}"><button type="button" class="k-btn main fl-press" style="margin-top: 16px" disabled="{{ wait }}" onClick="{{ next }}">Далі</button></sc-if></div>
+    <a href="FLOW-L2Login.dc.html" class="k-link mid" style="margin-top: 8px"><span>Вже маєте обліковий запис? <b>Увійти</b></span></a>
+    <a href="#" class="k-link mid" style="margin-top: auto; padding-top: 16px"><span>Потрібна допомога? <b>Напишіть у підтримку</b></span></a>
+  </div>
+  <header class="fl-bar clear"><a href="FLOW-L2Welcome.dc.html" aria-label="Назад" class="fl-ib"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-caret-left"/></svg></a><span></span><div style="display: flex; justify-content: flex-end"></div></header>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  renderVals() {
+    const agree = !!(this.state && this.state.agree);
+    const t = kit.contact(this, 't', Object.assign({ allow: agree, keep: true }, kit.PHONE));
+    return { t, agree, wait: !t.ok, next: () => kit.go('L2Reg2'),
+      flip: (e) => { if (!e.target.closest('a') && t.ask && !t.busy) this.setState({ agree: !agree }); } };
+  }
+}
+</script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
