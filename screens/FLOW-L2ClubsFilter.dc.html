@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: фільтр клубів</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:#0b627c}a:hover{color:#084b5f}
+.fl-press{transition:transform 140ms ease-out}
+.fl-press:active{transform:scale(0.96);transition:transform 60ms ease-out}
+.fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
+.fl-glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.9),inset 0 0 0 0.5px rgba(15,28,34,0.08),0 10px 30px rgba(15,28,34,0.14)}
+.fl-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fl-scroll::-webkit-scrollbar{display:none}
+.fl-card{background:#ffffff;border-radius:22px}
+.fl-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto 14px;column-gap:12px;align-items:center;min-height:54px;padding:0 16px;color:#0f1c22;text-decoration:none;position:relative;font-size:17px;line-height:22px;letter-spacing:-0.008em}
+.fl-row+.fl-row::before{content:"";position:absolute;left:62px;right:0;top:0;border-top:0.5px solid rgba(15,28,34,0.14)}
+a.fl-row:hover{background:rgba(15,28,34,0.03);color:#0f1c22}
+.fl-dot{width:34px;height:34px;border-radius:17px;background:#e1eef2;color:#0b627c;display:flex;align-items:center;justify-content:center}
+.fl-chev{color:#a3b0b6;display:flex}
+.fl-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:999px;background:rgba(15,28,34,0.07)}
+.fl-seg-lens{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.12),0 0 0 0.5px rgba(15,28,34,0.05);transition:transform 420ms cubic-bezier(0.2,0.8,0.2,1)}
+.fl-seg-btn{position:relative;z-index:1;height:36px;border:0;padding:0 6px;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.004em;color:#53636b;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:color 200ms ease}
+.fl-seg-btn::after{content:"";position:absolute;inset:-4px 0}
+.fl-seg-btn[aria-pressed=true]{color:#0f1c22}
+.fl-lens-0{transform:translateX(0)}
+.fl-lens-1{transform:translateX(100%)}
+.fl-lens-2{transform:translateX(200%)}
+.fl-lens-3{transform:translateX(300%)}
+.fl-fade{transition:opacity 200ms ease,visibility 0s linear 0s}
+.fl-num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}.fl-seg-lens,.fl-sw,.fl-sw::after,.fl-fade,.fl-fade-off{transition:none}}
+@media (prefers-reduced-transparency: reduce){.fl-glass,.fl-bar{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
+.f2-dim{position:absolute;inset:0;z-index:30;display:block;background:rgba(8,24,30,0.42)}
+.f2-sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;box-sizing:border-box;background:#ffffff;border-radius:28px 28px 0 0;box-shadow:0 -0.5px 0 rgba(15,28,34,0.08),0 -12px 40px rgba(15,28,34,0.18);will-change:transform}
+.f2-drag{touch-action:none;cursor:grab}
+.f2-grab{display:block;height:26px;position:relative}
+.f2-grab::after{content:"";position:absolute;left:50%;top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:#c4ccd0}
+.f2-stitle{margin:0;padding:0 20px 12px;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-0.018em}
+.f2-opt{display:grid;grid-template-columns:34px minmax(0,1fr) 24px;column-gap:12px;align-items:center;width:100%;min-height:54px;padding:0 16px;border:0;background:transparent;font:inherit;font-size:17px;line-height:22px;color:#0f1c22;text-align:left;cursor:pointer;position:relative;letter-spacing:-0.008em;transition:background-color 160ms ease;box-sizing:border-box}
+.f2-opt+.f2-opt::before{content:"";position:absolute;left:62px;right:0;top:0;border-top:0.5px solid rgba(15,28,34,0.14)}
+.f2-opt-on{background:#e1eef2}
+.f2-tick{width:24px;height:24px;border-radius:12px;box-shadow:inset 0 0 0 2px #7d8b92;color:#ffffff;display:flex;align-items:center;justify-content:center}
+.f2-tick>*{opacity:0}
+.f2-opt-on .f2-tick{background:#0b627c;box-shadow:none}
+.f2-opt-on .f2-tick>*{opacity:1}
+@keyframes f2-in{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:none}}
+@keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes f2-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
+.f2-i-check{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");display:inline-block;flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.fl-bar{background:rgba(237,241,242,0.8);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 0.5px 0 rgba(15,28,34,0.12)}
+.fl-ib{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#0f1c22;text-decoration:none}
+.fl-ib:hover{color:#0f1c22;background:rgba(15,28,34,0.05)}
+.fl-cta{height:50px;border-radius:25px;background:#0b627c;color:#ffffff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:600;text-decoration:none;letter-spacing:-0.008em}
+.fl-cta:hover{color:#ffffff;background:#084b5f}
+.fl-seg-lake .fl-seg-lens{background:#0b627c;box-shadow:0 3px 8px rgba(11,98,124,0.3)}
+.fl-seg-lake .fl-seg-btn{color:#53636b}
+.fl-seg-lake .fl-seg-btn[aria-pressed=true]{color:#ffffff}
+.f2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.f2-field{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border-radius:16px;background:#ffffff;color:#53636b;box-sizing:border-box}
+.f2-field input{flex:1;min-width:0;height:40px;border:0;background:transparent;color:#0f1c22;font-family:inherit;font-size:17px;letter-spacing:-0.008em;outline-offset:4px}
+.f2-field input::placeholder{color:#53636b;opacity:1}
+.cf-body{position:absolute;left:0;right:0;top:66px;bottom:146px;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 20px;box-sizing:border-box;scrollbar-width:none}
+.cf-body::-webkit-scrollbar{display:none}
+.cf-h{margin:24px 0 10px;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em}
+.cf-f{display:block}
+.cf-l{display:block;margin:0 0 6px;font-size:15px;line-height:20px;color:#53636b}
+.cf-s{position:relative;display:block;color:#53636b}
+.cf-s svg{position:absolute;right:14px;top:16px;pointer-events:none}
+.cf-s select{-webkit-appearance:none;appearance:none;width:100%;height:50px;padding:0 42px 0 14px;border:0;border-radius:16px;background:#edf1f2;color:#0f1c22;font:inherit;letter-spacing:-0.008em;text-overflow:ellipsis;cursor:pointer}
+.cf-opt{display:grid;grid-template-columns:minmax(0,1fr) 24px;column-gap:12px;align-items:center;width:100%;min-height:50px;padding:0 20px;border:0;background:transparent;font:inherit;color:#0f1c22;text-align:left;cursor:pointer;position:relative;letter-spacing:-0.008em;box-sizing:border-box;transition:background-color 160ms ease}
+.cf-opt+.cf-opt::before{content:"";position:absolute;left:20px;right:0;top:0;border-top:0.5px solid rgba(15,28,34,0.14)}
+.cf-opt .f2-tick{border-radius:8px}
+.cf-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cf-chip{position:relative;height:44px;padding:0 16px;border:0;border-radius:22px;background:#edf1f2;color:#0f1c22;font:inherit;font-size:15px;line-height:20px;font-weight:500;letter-spacing:-0.004em;cursor:pointer;transition:background-color 160ms ease,color 160ms ease}
+.cf-chip-on{background:#0b627c;color:#ffffff}
+.cf-foot{position:absolute;left:0;right:0;bottom:0;height:146px;box-sizing:border-box;padding:12px 20px 28px;background:#ffffff;box-shadow:0 -0.5px 0 rgba(15,28,34,0.14);display:flex;flex-direction:column;gap:6px}
+.cf-reset{height:44px;border:0;background:transparent;font:inherit;font-weight:600;letter-spacing:-0.008em;color:#0b627c;cursor:pointer}
+</style>
+</helmet>
+<div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #edf1f2; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div aria-hidden="true" inert style="position: absolute; inset: 0">
+<sc-if value="{{ onMap }}"><div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #e6e9e4; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div role="group" aria-label="Клуби на мапі України" style="position: absolute; inset: 0"></div>
+  <div style="position: absolute; left: 16px; right: 16px; top: 58px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; align-items: center; z-index: 12"><a href="FLOW-Clubs.dc.html" data-back="L1Home L1Profile" aria-label="Назад" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0f1c22"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><div class="fl-glass" style="border-radius: 22px"><div class="fl-seg fl-seg-lake" role="group" aria-label="Вигляд"><span class="fl-seg-lens fl-lens-0" style="width: calc((100% - 8px) / 2)"></span><button type="button" class="fl-seg-btn" aria-pressed="true" style="height: 36px; font-size: 15px">Мапа</button><button type="button" class="fl-seg-btn" aria-pressed="false" data-go="FLOW-L2Clubs.dc.html" style="height: 36px; font-size: 15px">Каталог</button></div></div><a href="FLOW-L2ClubsFilter.dc.html" aria-label="Фільтр за параметрами" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0b627c"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg></a></div>
+  <div style="position: absolute; left: 16px; right: 16px; top: 118px; z-index: 12"><label class="f2-field" style="box-shadow: 0 10px 30px rgba(15,28,34,0.14)"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span class="f2-sr">Пошук за клубами</span><input type="search" placeholder="Пошук за клубами"></label></div>
+</div>
+</sc-if><sc-if value="{{ onList }}"><div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #edf1f2; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div class="fl-scroll" style="padding: 118px 16px 184px">
+    <label class="f2-field"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span class="f2-sr">Пошук за клубами</span><input type="search" placeholder="Пошук за клубами"></label>
+    <div style="margin-top: 12px"><div class="fl-seg" role="group" aria-label="Клуби"><span class="fl-seg-lens fl-lens-0" style="width: calc((100% - 8px) / 2)"></span><button type="button" class="fl-seg-btn" aria-pressed="true" style="height: 36px; font-size: 15px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm76.52,147.42H170.9l-9.26-12.76,12.63-36.78,15-4.89,26.24,20.13A87.38,87.38,0,0,1,204.52,171.42Zm-164-34.3L66.71,117l15,4.89,12.63,36.78L85.1,171.42H51.48A87.38,87.38,0,0,1,40.47,137.12Zm10-50.64,5.51,18.6L40.71,116.77A87.33,87.33,0,0,1,50.43,86.48ZM109,152,97.54,118.65,128,97.71l30.46,20.94L147,152Zm91.07-46.92,5.51-18.6a87.33,87.33,0,0,1,9.72,30.29Zm-6.2-35.38-9.51,32.08-15.07,4.89L136,83.79V68.21l29.09-20A88.58,88.58,0,0,1,193.86,69.7ZM146.07,41.87,128,54.29,109.93,41.87a88.24,88.24,0,0,1,36.14,0ZM90.91,48.21l29.09,20V83.79L86.72,106.67l-15.07-4.89L62.14,69.7A88.58,88.58,0,0,1,90.91,48.21ZM63.15,187.42H83.52l7.17,20.27A88.4,88.4,0,0,1,63.15,187.42ZM110,214.13,98.12,180.71,107.35,168h41.3l9.23,12.71-11.83,33.42a88,88,0,0,1-36.1,0Zm55.36-6.44,7.17-20.27h20.37A88.4,88.4,0,0,1,165.31,207.69Z"/></svg>Всі клуби</button><button type="button" class="fl-seg-btn" aria-pressed="false" style="height: 36px; font-size: 15px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M230.9,73.6A15.85,15.85,0,0,0,212,77.39l-33.67,36.29-35.8-80.29a1,1,0,0,1,0-.1,16,16,0,0,0-29.06,0,1,1,0,0,1,0,.1l-35.8,80.29L44,77.39A16,16,0,0,0,16.25,90.81c0,.11,0,.21.07.32L39,195a16,16,0,0,0,15.72,13H201.29A16,16,0,0,0,217,195L239.68,91.13c0-.11,0-.21.07-.32A15.85,15.85,0,0,0,230.9,73.6ZM201.35,191.68l-.06.32H54.71l-.06-.32L32,88l.14.16,42,45.24a8,8,0,0,0,13.18-2.18L128,40l40.69,91.25a8,8,0,0,0,13.18,2.18l42-45.24L224,88Z"/></svg>Мої клуби</button></div></div>
+    </div>
+  <header class="fl-bar" style="position: absolute; left: 0; right: 0; top: 0; height: 106px; box-sizing: border-box; padding: 54px 8px 0; display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; z-index: 10"><a href="FLOW-Clubs.dc.html" data-back="L1Home L2ClubType L1Profile" aria-label="Назад" class="fl-ib"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><div style="padding: 0 10px"><div class="fl-seg fl-seg-lake" role="group" aria-label="Вигляд"><span class="fl-seg-lens fl-lens-1" style="width: calc((100% - 8px) / 2)"></span><button type="button" class="fl-seg-btn" aria-pressed="false" data-go="FLOW-L2ClubsMap.dc.html" style="height: 36px; font-size: 15px">Мапа</button><button type="button" class="fl-seg-btn" aria-pressed="true" style="height: 36px; font-size: 15px">Каталог</button></div></div><div style="display: flex; justify-content: flex-end"></div></header>
+</div>
+</sc-if>
+  </div>
+  <a href="{{ from }}" aria-label="Закрити" class="f2-dim" ref="{{ dimRef }}"></a>
+  <section class="f2-sheet" ref="{{ sheetRef }}" role="dialog" aria-label="Фільтр пошуку клубів" style="height: 764px"><div class="f2-drag" ref="{{ dragRef }}"><a href="{{ from }}" aria-label="Закрити" class="f2-grab" ref="{{ backRef }}"></a><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 20px 12px"><h2 class="f2-stitle" style="padding: 0">Фільтр пошуку клубів</h2><span class="fl-num" style="font-size: 15px; line-height: 20px; font-weight: 600; color: #0b627c; white-space: nowrap">Обрано: {{ count }}</span></div></div>
+  <div class="cf-body"><label class="cf-f"><span class="cf-l">Сортування за параметрами</span><span class="cf-s"><select ref="{{ sortRef }}" onChange="{{ sortSet }}"><option value="">За замовчуванням</option><option value="За датою створення (спочатку нові)">За датою створення (спочатку нові)</option><option value="За датою створення (спочатку старі)">За датою створення (спочатку старі)</option><option value="За датою публікації (спочатку нові)">За датою публікації (спочатку нові)</option><option value="За датою публікації (спочатку старі)">За датою публікації (спочатку старі)</option><option value="За назвою (А - Я)">За назвою (А - Я)</option><option value="За назвою (Я - А)">За назвою (Я - А)</option><option value="За відстанню">За відстанню</option><option value="За кількістю учасників (зростання)">За кількістю учасників (зростання)</option><option value="За кількістю учасників (спадання)">За кількістю учасників (спадання)</option></select><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></label>
+    <h3 class="cf-h" id="cf-t">Тип клубу</h3><div role="group" aria-labelledby="cf-t" style="margin: 0 -20px"><sc-for list="{{ types }}" as="o"><button type="button" role="checkbox" class="{{ o.cls }}" aria-checked="{{ o.on }}" onClick="{{ o.flip }}"><span>{{ o.name }}</span><span class="f2-tick"><span class="f2-i-check"></span></span></button></sc-for></div>
+    <h3 class="cf-h" id="cf-a">Активності</h3><div role="group" aria-labelledby="cf-a" class="cf-chips"><sc-for list="{{ acts }}" as="o"><button type="button" role="checkbox" class="{{ o.cls }}" aria-checked="{{ o.on }}" onClick="{{ o.flip }}">{{ o.name }}</button></sc-for></div>
+    <h3 class="cf-h">Регіон пошуку</h3><div style="display: flex; flex-direction: column; gap: 12px"><label class="cf-f"><span class="cf-l">Область</span><span class="cf-s"><select ref="{{ oblastRef }}" onChange="{{ oblastSet }}"><option value="">Всі</option><option value="Автономна Республіка Крим">Автономна Республіка Крим</option><option value="Вінницька область">Вінницька область</option><option value="Волинська область">Волинська область</option><option value="Дніпропетровська область">Дніпропетровська область</option><option value="Донецька область">Донецька область</option><option value="Житомирська область">Житомирська область</option><option value="Закарпатська область">Закарпатська область</option><option value="Запорізька область">Запорізька область</option><option value="Івано-Франківська область">Івано-Франківська область</option><option value="м. Київ">м. Київ</option><option value="Київська область">Київська область</option><option value="Кіровоградська область">Кіровоградська область</option><option value="Луганська область">Луганська область</option><option value="Львівська область">Львівська область</option><option value="Миколаївська область">Миколаївська область</option><option value="Одеська область">Одеська область</option><option value="Полтавська область">Полтавська область</option><option value="Рівненська область">Рівненська область</option><option value="м. Севастополь">м. Севастополь</option><option value="Сумська область">Сумська область</option><option value="Тернопільська область">Тернопільська область</option><option value="Харківська область">Харківська область</option><option value="Херсонська область">Херсонська область</option><option value="Хмельницька область">Хмельницька область</option><option value="Черкаська область">Черкаська область</option><option value="Чернівецька область">Чернівецька область</option><option value="Чернігівська область">Чернігівська область</option></select><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></label><label class="cf-f"><span class="cf-l">Район</span><span class="cf-s"><select ref="{{ raionRef }}" onChange="{{ raionSet }}"><option value="">Всі</option></select><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></label><label class="cf-f"><span class="cf-l">Громада</span><span class="cf-s"><select ref="{{ hromadaRef }}" onChange="{{ hromadaSet }}"><option value="">Всі</option></select><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></label></div>
+  </div>
+  <div class="cf-foot"><a href="{{ from }}" class="fl-cta fl-press" onClick="{{ apply }}">Застосувати фільтр</a><button type="button" class="cf-reset fl-press" onClick="{{ reset }}">Скинути фільтр</button></div></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+const TYPES = ["WorkOut клуби", "Адаптивні клуби", "Бігові клуби", "Клуби акТИвні", "Клуби скандинавської ходьби"];
+const ACTS = ["WorkOut", "Бадмінтон", "Баскетбол", "Біг", "Бокс", "Боротьба", "Велоспорт", "Веслування", "Грепплінг", "Дартс", "Джиу-джитсу", "Дзюдо", "Доджбол", "Йога", "Кікбоксинг", "Кросфіт", "Настільний теніс", "Настільні ігри", "Панкратіон", "Панна футбол", "Пауерліфтинг", "Петанк", "Плавання", "Регбі-5", "Самбо", "Скандинавська ходьба", "Скелелазіння", "Спортивне орієнтування", "Спортивний туризм", "Стретчинг", "Стрільба з лука", "Теніс", "Фітнес", "Флорбол", "Функціональний тренінг", "Футбол", "Черлідинг", "Шахи", "Шашки"];
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  reducedMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  // Apple-style spring (damping ratio + response); interruptible, keeps velocity on re-target.
+  springOf(value, onUpdate, precision) {
+    const self = this;
+    const s = { x: value, v: 0, target: value, k: 0, c: 0, raf: 0, last: 0, p: precision || 0.5 };
+    const step = (now) => {
+      const dt = Math.min(0.064, Math.max(0.001, (now - s.last) / 1000));
+      s.last = now;
+      const n = Math.ceil(dt / 0.004), h = dt / n;
+      for (let i = 0; i < n; i++) { const a = -s.k * (s.x - s.target) - s.c * s.v; s.v += a * h; s.x += s.v * h; }
+      if (Math.abs(s.v) < s.p * 4 && Math.abs(s.x - s.target) < s.p) { s.x = s.target; s.v = 0; s.raf = 0; onUpdate(s.x, true); return; }
+      onUpdate(s.x, false);
+      s.raf = requestAnimationFrame(step);
+    };
+    s.to = (target, opts) => {
+      const o = opts || {};
+      const response = o.response || 0.35, damping = o.damping == null ? 1 : o.damping;
+      if (o.velocity != null) s.v = o.velocity;
+      s.target = target;
+      const w = 2 * Math.PI / response;
+      s.k = w * w; s.c = 2 * damping * w;
+      if (self.reducedMotion()) { s.set(target); return; }
+      if (!s.raf) { s.last = performance.now(); s.raf = requestAnimationFrame(step); }
+    };
+    s.stop = () => { if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0; };
+    s.set = (x) => { s.stop(); s.x = x; s.v = 0; s.target = x; onUpdate(x, true); };
+    (this._springs = this._springs || []).push(s);
+    return s;
+  }
+  velTracker() {
+    const h = [];
+    return {
+      add(y, t) { h.push([y, t]); while (h.length > 2 && t - h[0][1] > 100) h.shift(); },
+      vel(now) {
+        if (h.length < 2) return 0;
+        if (now != null && now - h[h.length - 1][1] > 80) return 0;
+        const a = h[0], b = h[h.length - 1], dt = (b[1] - a[1]) / 1000;
+        return dt > 0.004 ? (b[0] - a[0]) / dt : 0;
+      },
+      reset() { h.length = 0; }
+    };
+  }
+  project(v, d) { d = d || 0.998; return (v / 1000) * d / (1 - d); }
+  rubber(over, dim) { const c = 0.55; return (over * dim * c) / (dim + c * Math.abs(over)); }
+  initSheet() {
+    if (this._sheetReady) return;
+    this._sheetReady = true;
+    this.H = 764;
+    this.vt = this.velTracker();
+    this.sy = this.springOf(0, (y) => this.applySheet(y), 0.5);
+    this.onDown = this.onDown.bind(this);
+    this.onMove = this.onMove.bind(this);
+    this.onUp = this.onUp.bind(this);
+    this.sheetRef = (el) => { this.sheetEl = el; if (el) this.applySheet(this.sy.x); };
+    this.dimRef = (el) => { this.dimEl = el; if (el) this.applySheet(this.sy.x); };
+    this.backRef = (el) => { this.backEl = el; };
+    this.dragRef = (el) => {
+      if (el === this.dragEl) return;
+      if (this.dragEl) this.unbind(this.dragEl);
+      this.dragEl = el;
+      if (el) this.bind(el);
+    };
+  }
+  bind(el) {
+    el.addEventListener('pointerdown', this.onDown);
+    el.addEventListener('pointermove', this.onMove);
+    el.addEventListener('pointerup', this.onUp);
+    el.addEventListener('pointercancel', this.onUp);
+  }
+  unbind(el) {
+    el.removeEventListener('pointerdown', this.onDown);
+    el.removeEventListener('pointermove', this.onMove);
+    el.removeEventListener('pointerup', this.onUp);
+    el.removeEventListener('pointercancel', this.onUp);
+  }
+  componentDidMount() {
+    if (this.reducedMotion()) return;
+    this.sy.set(this.H);
+    this.sy.to(0, { damping: 1, response: 0.42 });
+  }
+  componentWillUnmount() {
+    (this._springs || []).forEach((s) => s.stop());
+    if (this.dragEl) this.unbind(this.dragEl);
+  }
+  applySheet(y) {
+    if (this.sheetEl) this.sheetEl.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+    if (this.dimEl) this.dimEl.style.opacity = String(Math.max(0, Math.min(1, 1 - y / this.H)));
+  }
+  onDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    this.drag = { id: e.pointerId, y0: e.clientY, s0: this.sy.x, active: false };
+    this.sy.stop();
+    this.vt.reset();
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onMove(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.active) {
+      if (Math.abs(e.clientY - d.y0) < 8) return; // a tap stays a tap
+      d.active = true; d.y0 = e.clientY; d.s0 = this.sy.x;
+      try { this.dragEl.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const y = d.s0 + e.clientY - d.y0;
+    this.sy.set(y < 0 ? -this.rubber(-y, 844) : y); // rubber-band above the resting point
+    this.vt.add(e.clientY, e.timeStamp);
+  }
+  onUp(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    this.drag = null;
+    if (!d.active) { if (this.sy.x !== 0) this.sy.to(0, { damping: 1, response: 0.35 }); return; }
+    const v = this.vt.vel(e.timeStamp);
+    if (this.sy.x + this.project(v) > this.H * 0.45 || v > 900) this.dismiss(v);
+    else this.sy.to(0, { damping: 0.9, response: 0.35, velocity: v });
+  }
+  dismiss(v) {
+    this.sy.to(this.H + 24, { damping: 1, response: 0.28, velocity: v || 0 });
+    setTimeout(() => { if (this.backEl) this.backEl.click(); }, this.reducedMotion() ? 0 : 240);
+  }
+  renderVals() {
+    this.initSheet();
+    const v = { sheetRef: this.sheetRef, dimRef: this.dimRef, backRef: this.backRef, dragRef: this.dragRef };
+    if (!this.f) this.f = apClubs.get();
+    const f = this.f;
+    // Back to the map or to the catalogue, wherever the filter was opened
+    let map = false;
+    try {
+      if (/L2ClubsMap/.test(document.referrer)) sessionStorage.setItem('ap-clubs-from', 'map');
+      else if (/FLOW-/.test(document.referrer) && !/L2ClubsFilter/.test(document.referrer)) sessionStorage.setItem('ap-clubs-from', 'list');
+      map = sessionStorage.getItem('ap-clubs-from') === 'map';
+    } catch (e) {}
+    v.onMap = map; v.onList = !map;
+    v.from = map ? 'FLOW-L2ClubsMap.dc.html' : 'FLOW-L2Clubs.dc.html';
+    const flip = (key, x) => () => {
+      f[key] = f[key].includes(x) ? f[key].filter((y) => y !== x) : f[key].concat(x);
+      this.forceUpdate();
+    };
+    const row = (key, cls, on) => (x) => ({ name: x, on: f[key].includes(x), cls: cls + (f[key].includes(x) ? ' ' + on : ''), flip: flip(key, x) });
+    v.types = TYPES.map(row('types', 'cf-opt', 'f2-opt-on'));
+    v.acts = ACTS.map(row('acts', 'cf-chip', 'cf-chip-on'));
+    if (!this.sel) {
+      this.sel = {};
+      for (const key of ['sort', 'oblast', 'raion', 'hromada']) {
+        this[key + 'Ref'] = (el) => { if (el) { this.sel[key] = el; el.value = f[key]; } };
+        this[key + 'Set'] = (e) => { f[key] = e.target.value; this.forceUpdate(); };
+      }
+    }
+    for (const key of ['sort', 'oblast', 'raion', 'hromada']) { v[key + 'Ref'] = this[key + 'Ref']; v[key + 'Set'] = this[key + 'Set']; }
+    v.count = f.types.length + f.acts.length + [f.sort, f.oblast, f.raion, f.hromada].filter(Boolean).length;
+    v.apply = () => apClubs.set(f);
+    v.reset = () => {
+      Object.assign(f, apClubs.EMPTY);
+      for (const key in this.sel) this.sel[key].value = '';
+      this.forceUpdate();
+    };
+    return v;
+  }
+}
+</script>
+<script src="clubs.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
