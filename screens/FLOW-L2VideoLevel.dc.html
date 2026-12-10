@@ -78,7 +78,10 @@ class Component extends DCLogic {
     for (let i = 0; i < 3; i++) {
       v['on' + i] = on === i;
       v['p' + i] = 'vw-p' + (on >= 0 && on !== i ? ' vw-off' : '');
-      v['t' + i] = () => this.setState({ on: on === i ? -1 : i });
+      v['t' + i] = () => {
+        this.setState({ on: i });
+        setTimeout(() => { location.href = `FLOW-L3Player.dc.html?r=${new URLSearchParams(location.search).get('r') || 0}&l=${i}`; }, 260);
+      };
     }
     return v;
   }

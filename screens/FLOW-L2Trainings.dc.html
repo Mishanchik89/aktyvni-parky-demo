@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=390">
 <meta name="robots" content="noindex">
 <title>Є. Усі тренування (рівень 2)</title>
-<style>html,body{margin:0;overflow:hidden}</style>
+<link rel="stylesheet" href="kit.css">
 </head>
 <body>
 <div id="dc-root"></div>
@@ -38,12 +38,18 @@ a{color:#0b627c}a:hover{color:#084b5f}
 @keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes f2-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
+.tr-card{margin-top:16px;border-radius:22px;background:#ffffff;overflow:hidden}
+.tr-row{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;column-gap:12px;align-items:center;min-height:62px;padding:8px 16px;box-sizing:border-box;color:#0f1c22;text-decoration:none;position:relative}
+.tr-row+.tr-row::before{content:"";position:absolute;left:62px;right:0;top:0;border-top:0.5px solid rgba(15,28,34,0.14)}
+.tr-dot{width:34px;height:34px;border-radius:17px;background:#e1eef2;color:#0b627c;display:flex;align-items:center;justify-content:center}
+.tr-name{display:block;font-weight:600;letter-spacing:-0.008em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr-sub{display:block;font-size:15px;line-height:20px;color:#53636b;font-variant-numeric:tabular-nums}
 </style>
 </helmet>
 <div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #edf1f2; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
   <div class="fl-scroll" style="padding: 118px 16px 40px">
     <div class="fl-seg" role="group" aria-label="Період"><span class="{{ lensCls }}" style="width: calc((100% - 8px) / 4)"></span><button type="button" class="fl-seg-btn" aria-pressed="{{ p0 }}" onClick="{{ pick0 }}" style="height: 36px; font-size: 15px">Тиждень</button><button type="button" class="fl-seg-btn" aria-pressed="{{ p1 }}" onClick="{{ pick1 }}" style="height: 36px; font-size: 15px">Місяць</button><button type="button" class="fl-seg-btn" aria-pressed="{{ p2 }}" onClick="{{ pick2 }}" style="height: 36px; font-size: 15px">Рік</button><button type="button" class="fl-seg-btn" aria-pressed="{{ p3 }}" onClick="{{ pick3 }}" style="height: 36px; font-size: 15px">Весь час</button></div>
-    <div class="fl-card" style="margin-top: 16px; padding: 22px 16px"><p class="fl-empty">Ви ще не проявили жодну активність</p></div>
+    <sc-if value="{{ none }}"><div class="fl-card" style="margin-top: 16px; padding: 22px 16px"><p class="fl-empty">Ви ще не проявили жодну активність</p></div></sc-if><sc-if value="{{ some }}"><div class="tr-card"><sc-for list="{{ list }}" as="t"><a href="{{ t.href }}" class="tr-row"><span class="tr-dot"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="{{ t.icon }}"/></svg></span><span style="min-width: 0"><span class="tr-name">{{ t.title }}</span><span class="tr-sub">{{ t.sub }}</span></span><span style="color: #a3b0b6; display: flex"><svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span></a></sc-for></div></sc-if>
   </div>
   <header class="fl-bar" style="position: absolute; left: 0; right: 0; top: 0; height: 106px; box-sizing: border-box; padding: 54px 8px 0; display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; z-index: 10"><a href="FLOW-L1Profile.dc.html" aria-label="Назад" class="fl-ib"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><div style="text-align: center; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.008em">Активності</div><div style="display: flex; justify-content: flex-end"></div></header>
 </div>
@@ -54,12 +60,18 @@ class Component extends DCLogic {
   renderVals() {
     const v = {};
     const p = this.st('p', 3);
+    v.list = apTraining.all().map((t) => { const x = apTraining.view(t); return { title: x.title, icon: x.icon, sub: [x.date, t.km == null ? '' : x.dist, x.time].filter(Boolean).join(' · '), href: 'FLOW-L3Training.dc.html?id=' + t.id }; });
+    v.some = v.list.length > 0;
+    v.none = !v.some;
     v.lensCls = 'fl-seg-lens fl-lens-' + p;
     for (let i = 0; i < 4; i++) { v['p' + i] = p === i; v['pick' + i] = () => this.setState({ p: i }); }
     return v;
   }
 }
 </script>
+<script src="activity.js"></script>
+<script src="training.js"></script>
+<script src="kit.js"></script>
 <script src="dc-lite.js"></script>
 <script src="menu.js"></script>
 </body>

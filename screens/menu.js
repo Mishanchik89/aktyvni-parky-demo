@@ -1,6 +1,6 @@
 /* One menu for every screen of the app («Течія», design/techiia): a capsule, a red record button
-   and a burger list. Scrolling down folds the capsule into its current icon, scrolling up or a tap
-   unfolds it. The menu is a trial, so all of it lives here: to go back, restore this file.
+   and a burger list. A swipe or scroll up the screen folds the capsule into its current icon (the burger,
+   if none is current), down or a tap unfolds it; a moved map folds it too. The menu is a trial, so all of it lives here: to go back, restore this file.
    Also: links home lead to the Home variant seen last, and <a data-back="A B"> returns to A or B
    when the visitor came from there. */
 (() => {
@@ -41,9 +41,9 @@
     profile: ['L1Profile', 'L2WhoHint', 'L2MonthPicker'],
     scan: ['L2QR'],
     record: ['L1Workout'],
-    menu: ['L2Notifications', 'L1Map', 'L2Clubs', 'L2ClubsMap', 'Club', 'L2Events', 'Schedule', 'L1Video', 'L2VideoLevel', 'L2Blog'],
+    menu: ['L2Notifications', 'L1Map', 'L2Clubs', 'L2ClubsMap', 'Club', 'L2Events', 'L1Video', 'L2VideoLevel', 'L2Blog'],
   };
-  const PART_OF = { L2ClubsMap: 'L2Clubs', Club: 'L2Clubs', Schedule: 'L2Events', L2VideoLevel: 'L1Video' };
+  const PART_OF = { L2ClubsMap: 'L2Clubs', Club: 'L2Clubs', L2VideoLevel: 'L1Video' };
   const UNDER = ['L2WhoHint', 'L2MonthPicker']; // a dialog is open over the screen
 
   const file = (s) => `FLOW-${s}.dc.html`;
@@ -83,7 +83,7 @@
 .ap-menu.min{width:64px}
 .ap-tab,.ap-tab:hover{all:unset;box-sizing:border-box;flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:26px;color:#53636b;font-size:10px;line-height:13px;font-weight:600;transition:transform 140ms ease-out,flex-grow 360ms cubic-bezier(0.2,0.8,0.2,1),opacity 200ms ease}
 .ap-lbl{max-height:13px;transition:opacity 160ms ease,max-height 240ms ease}
-.ap-menu.min .ap-tab:not([aria-current]){flex-grow:0;opacity:0;visibility:hidden}
+.ap-menu.min .ap-tab:not(.ap-face){flex-grow:0;opacity:0;visibility:hidden}
 .ap-menu.min .ap-lbl{opacity:0;max-height:0}
 .ap-tab:active,.ap-rec:active{transform:scale(0.96);transition:transform 60ms ease-out}
 .ap-tab[aria-current],.ap-tab[aria-current]:hover,.ap-tab[aria-expanded=true],.ap-tab[aria-expanded=true]:hover{background:rgba(11,98,124,0.10);color:#0b627c}
@@ -118,9 +118,10 @@
   nav.innerHTML = TABS.map(([id, title, scr, line, fill]) => {
     const on = id === tab;
     const inner = svg(on ? fill : line, 24) + `<span class="ap-lbl">${title}</span>`;
+    const cls = on || (id === 'menu' && tab === 'record') ? 'ap-tab ap-face' : 'ap-tab'; // what the folded capsule shows
     return scr
-      ? `<a class="ap-tab" href="${file(scr)}"${current(on)}>${inner}</a>`
-      : `<button type="button" class="ap-tab" id="ap-burger" aria-expanded="false" aria-controls="ap-pop"${current(on)}>${inner}</button>`;
+      ? `<a class="${cls}" href="${file(scr)}"${current(on)}>${inner}</a>`
+      : `<button type="button" class="${cls}" id="ap-burger" aria-expanded="false" aria-controls="ap-pop"${current(on)}>${inner}</button>`;
   }).join('');
   const dim = el('div', 'ap-dim');
   const pop = el('nav', 'ap-pop ap-glass', { id: 'ap-pop', 'aria-label': 'Меню' });
@@ -198,18 +199,66 @@
   pop.addEventListener('transitionend', (e) => { if (!open && e.propertyName === 'transform') pop.style.transform = ''; });
   pop.addEventListener('click', (e) => { if (dragged && e.detail) { e.preventDefault(); e.stopPropagation(); } }, true);
 
-  // Scrolling down folds the capsule, scrolling up unfolds it (a screen that is no tab stays unfolded)
-  const fold = (on) => nav.classList.toggle('min', on && !open && !nav.inert && !!nav.querySelector('[aria-current]'));
+  // Scrolling down folds the capsule, scrolling up unfolds it; under an open window it stays as it is
+  const busy = () => open || nav.inert || !!document.querySelector('.k-dim.on,.k-dlg.on,.k-sheet.on,.cl-tip.on');
+  const fold = (on) => { if (!busy()) nav.classList.toggle('min', on); };
+  const LITTLE = 120; // px: a screen that scrolls less is left to the swipe below
   const lastY = new WeakMap();
   document.addEventListener('scroll', (e) => {
     const box = e.target;
-    if (!(box instanceof Element) || box.clientHeight < 400) return;
+    if (!(box instanceof Element) || box.clientHeight < 400 || box.scrollHeight - box.clientHeight <= LITTLE) return;
     const y = Math.max(0, Math.min(box.scrollTop, box.scrollHeight - box.clientHeight));
     const dy = y - (lastY.get(box) || 0);
     if (Math.abs(dy) < 8) return;
     lastY.set(box, y);
     fold(dy > 0 && y > 60);
   }, { capture: true, passive: true });
+  // Where there is nothing to scroll, the swipe itself does it: up folds, down unfolds. A map that is
+  // moved folds. Short moves, sideways ones and taps do nothing.
+  const MAP = '[data-map]:not([data-still]),.map-drawn,.cm-pin,[aria-label="Клуби на мапі України"]';
+  const OWN = '.ap-menu,.ap-pop,.ap-dim,.ap-rec,input,textarea,select';
+  const scrolls = (n) => {
+    for (; n && n !== document.body; n = n.parentElement) {
+      if (n.scrollHeight - n.clientHeight > LITTLE && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true;
+    }
+    return false;
+  };
+  let swipe = null, swiped = false;
+  const begin = (t, x, y) => {
+    swipe = null;
+    if (!(t instanceof Element) || t.closest(OWN) || busy()) return;
+    const map = !!t.closest(MAP);
+    if (map || !scrolls(t)) swipe = { map, x, y };
+  };
+  const follow = (x, y) => {
+    if (!swipe) return;
+    const dx = x - swipe.x, dy = y - swipe.y;
+    if (swipe.map ? Math.hypot(dx, dy) < 12 : Math.abs(dy) < 28 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
+    swipe.x = x;
+    swipe.y = y;
+    if (!swipe.map) swiped = true;
+    fold(swipe.map || dy < 0);
+  };
+  const quiet = { capture: true, passive: true };
+  document.addEventListener('touchstart', (e) => begin(e.target, e.touches[0].clientX, e.touches[0].clientY), quiet);
+  document.addEventListener('touchmove', (e) => follow(e.touches[0].clientX, e.touches[0].clientY), quiet);
+  for (const t of ['touchend', 'touchcancel']) document.addEventListener(t, (e) => { if (!e.touches.length) { swipe = null; swiped = false; } }, quiet);
+  // The same with a mouse: a drag that has folded the menu does not press what it began on
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { swiped = false; swipe = null; if (!e.button) begin(e.target, e.clientX, e.clientY); } }, quiet);
+  document.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && e.buttons) follow(e.clientX, e.clientY); }, quiet);
+  document.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') swipe = null; }, quiet);
+  document.addEventListener('click', (e) => { if (swiped && e.detail) { e.preventDefault(); e.stopPropagation(); } swiped = false; }, true);
+  let wheel = 0, wheelAt = 0;
+  document.addEventListener('wheel', (e) => {
+    const t = e.target;
+    if (!(t instanceof Element) || t.closest(OWN)) return;
+    if (t.closest(MAP)) { fold(true); return; }
+    if (e.ctrlKey || scrolls(t)) return;
+    if (e.timeStamp - wheelAt > 250) wheel = 0;
+    wheelAt = e.timeStamp;
+    wheel += e.deltaY;
+    if (Math.abs(wheel) >= 40) { fold(wheel > 0); wheel = 0; }
+  }, quiet);
   nav.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) fold(false); });
   nav.addEventListener('click', (e) => {
     if (!nav.classList.contains('min')) return;

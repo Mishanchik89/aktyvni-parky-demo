@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: відео на весь екран</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+.f2-player{position:relative;height:202px;border-radius:22px;overflow:hidden;background:#0f1c22;color:#ffffff}
+.f2-player img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.f2-pctl{position:absolute;left:0;right:0;top:62px;display:flex;justify-content:center;align-items:center;gap:28px}
+.k-page .f2-pbtn{width:44px;height:44px;border:0;padding:0;border-radius:22px;background:#ffffff;color:#0f1c22;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.k-page .f2-pbtn-main{width:60px;height:60px;border-radius:30px;background:#ffffff}
+.f2-pbar{position:absolute;left:14px;right:14px;bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto 22px;column-gap:10px;align-items:center;font-size:13px;line-height:18px;font-weight:600}
+.f2-track{position:relative;height:4px;border-radius:2px;background:rgba(255,255,255,0.35)}
+.f2-track i{position:absolute;left:0;top:0;bottom:0;width:2%;border-radius:2px;background:#ffffff}
+.f2-track b{position:absolute;left:2%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:6px;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
+.f2-back-row{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;column-gap:12px;align-items:center;min-height:54px;padding:0 16px;margin-top:16px;border-radius:22px;background:#ffffff;color:#0f1c22;text-decoration:none;font-size:17px;line-height:22px;letter-spacing:-0.008em}
+.f2-back-row:hover{color:#0f1c22}
+.wide{position:absolute;left:390px;top:0;width:844px;height:390px;transform-origin:0 0;transform:rotate(90deg);background:#0f1c22;color:#ffffff;overflow:hidden}
+.wide .f2-pctl{top:165px;gap:44px}
+.wide .f2-pbar{left:64px;right:64px;bottom:26px}
+</style>
+</helmet>
+<div class="fl-root k-page" style="background: #0f1c22; color: #ffffff">
+<div class="wide"><img src="{{ v.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(rgba(15,28,34,0.55), rgba(15,28,34,0.10) 40%, rgba(15,28,34,0.70))"></span><p style="position: absolute; left: 64px; right: 120px; top: 24px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ v.title }}</p><div class="f2-pctl"><button type="button" class="f2-pbtn fl-press" aria-label="Назад на 10 секунд" onClick="{{ back10 }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-rewind-fill"/></svg></button><button type="button" class="f2-pbtn f2-pbtn-main fl-press" aria-label="{{ playLabel }}" onClick="{{ toggle }}"><svg class="k-i" viewBox="0 0 256 256" width="28" height="28" aria-hidden="true"><use href="{{ playIcon }}"/></svg></button><button type="button" class="f2-pbtn fl-press" aria-label="Вперед на 10 секунд" onClick="{{ fwd10 }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-fast-forward-fill"/></svg></button></div><div class="f2-pbar"><span style="font-variant-numeric: tabular-nums">{{ now }}</span><span class="f2-track"><i style="width: {{ done }}%"></i><b style="left: {{ done }}%"></b></span><span style="font-variant-numeric: tabular-nums">{{ total }}</span><a href="{{ small }}" aria-label="Вийти з повного екрана" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -11px; color: #ffffff"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-corners-in"/></svg></a></div></div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  renderVals() {
+    const p = apVideos.player(this);
+    return Object.assign(p, { v: apVideos.video, small: 'FLOW-L3Player.dc.html' + p.here });
+  }
+}
+</script>
+<script src="videos.js"></script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

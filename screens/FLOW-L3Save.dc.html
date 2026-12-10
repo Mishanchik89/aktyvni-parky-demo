@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: збереження тренування</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+.cv{font-size:13px;line-height:18px}.cv b{display:block;font-size:17px;line-height:22px;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div class="fl-root k-page">
+<div class="fl-scroll" inert="{{ busy }}" style="padding: 118px 16px 40px">
+<section class="k-cover"><sc-if value="{{ t.cover }}"><img src="{{ t.cover }}" alt=""></sc-if><sc-if value="{{ plain }}"><span class="mark" aria-hidden="true"><img src="img/ap-logo.svg" alt="" width="347" height="121"></span></sc-if><span class="shade" aria-hidden="true"></span><button type="button" class="k-round" aria-label="Фото обкладинки" onClick="{{ askCover }}" style="position: absolute; left: 14px; top: 14px"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-camera-plus"/></svg></button><div class="foot"><div style="font-size: 13px; line-height: 18px; opacity: 0.9">{{ t.date }}</div><div style="display: flex; align-items: center; gap: 8px; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.015em"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><path d="{{ t.icon }}"/></svg>{{ t.act }}</div><div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px"><span class="cv"><b>{{ t.dist }}</b>Дистанція</span><span class="cv"><b>{{ t.kcal }}</b>Витрачено калорій</span><span class="cv"><b>{{ t.time }}</b>Активна тривалість</span></div></div></section>
+    <sc-if value="{{ t.outdoors }}"><div class="k-card" style="margin-top: 12px"><div class="k-row ico"><span class="k-dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-map-pin"/></svg></span><span>Парк Шевченка, Рівне<small>Точка старту</small></span></div><sc-if value="{{ t.weather }}"><div class="k-row ico"><span class="k-dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-cloud"/></svg></span><span>{{ t.weather }}<small>Погода</small></span></div></sc-if></div></sc-if>
+    <label class="k-lab" style="display: block"><span class="k-cap">Назва тренування</span><input class="k-f" type="text" maxlength="100" autocomplete="off" value="{{ name }}" onInput="{{ setName }}"></label>
+    <div class="k-lab"><span class="k-cap" id="l-feel">Як ви себе почуваєте після тренування</span><button type="button" class="k-f" aria-haspopup="dialog" aria-labelledby="l-feel v-feel" onClick="{{ askFeel }}" style="cursor: pointer"><span style="color: #0b627c"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-smiley"/></svg></span><span class="k-v" id="v-feel">{{ feel }}</span><span class="k-chev"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-caret-right"/></svg></span></button></div>
+    <sc-if value="{{ t.outdoors }}"><div style="margin-top: 12px"><div class="k-mini"><div class="map-drawn"><svg viewBox="40 60 300 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-400" y="-400" width="1190" height="1644" fill="#e6e9e4"/><path d="M96 214 C150 176 290 178 336 236 C372 282 360 388 310 430 C256 474 142 470 104 420 C70 376 60 252 96 214Z" fill="#d3e5d2"/><path d="M160 248 C196 222 262 228 280 262 C298 298 272 338 226 346 C182 354 146 330 142 298 C140 276 146 260 160 248Z" fill="#b9d6e1"/><path d="M-10 250 L70 256M236 -10 C236 70 240 140 252 186" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/></svg></div><div data-map="track" data-own data-still data-small data-credit="156px" data-m="{{ t.metres }}"></div></div></div></sc-if>
+    <div style="margin-top: 12px"><div class="k-card k-nums" style="overflow: hidden"><sc-for list="{{ t.stats }}" as="x"><div class="k-num">{{ x.value }}<small>{{ x.name }}</small></div></sc-for></div></div>
+    <label class="k-lab" style="display: block"><span class="k-cap">Нотатки</span><span style="position: relative; display: block"><textarea class="k-f" maxlength="255" onInput="{{ setNotes }}"></textarea><span class="k-sub" style="position: absolute; right: 14px; bottom: 8px; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums">{{ left }}</span></span></label>
+    <button type="button" class="k-btn main fl-press" style="margin-top: 20px" onClick="{{ keep }}">Зберегти</button>
+    <button type="button" class="k-btn red fl-press" style="margin-top: 4px" onClick="{{ askDrop }}">Не зберігати</button>
+  </div>
+  <header class="fl-bar" inert="{{ busy }}"><span></span><h1>{{ t.when }}</h1><div style="display: flex; justify-content: flex-end"><button type="button" aria-label="Не зберігати" class="fl-ib" onClick="{{ askDrop }}"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-x"/></svg></button></div></header>
+  <div class="{{ dim }}" onClick="{{ close }}"></div>
+  <section class="{{ shCls }}" ref="{{ shRef }}" role="dialog" aria-modal="true" aria-label="{{ shTitle }}" inert="{{ shShut }}"><button type="button" class="k-handle" aria-label="Закрити" onClick="{{ close }}"></button><h2 style="font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.018em; margin-bottom: 6px">{{ shTitle }}</h2><sc-for list="{{ rows }}" as="r"><button type="button" class="k-row" role="{{ r.role }}" aria-checked="{{ r.on }}" onClick="{{ r.pick }}"><span>{{ r.name }}</span><sc-if value="{{ r.tick }}"><span class="k-tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span></sc-if></button></sc-for></section>
+  <section class="{{ dropCls }}" role="alertdialog" aria-modal="true" aria-labelledby="d-drop" inert="{{ dropShut }}"><h2 class="k-h3" id="d-drop">Видалити це тренування без збереження?</h2><p class="k-sub" style="margin-top: 8px">Дані не можна буде відновити</p><button type="button" class="k-btn stop fl-press" style="margin-top: 20px" onClick="{{ drop }}">Так</button><button type="button" class="k-btn  fl-press" style="margin-top: 4px" data-first onClick="{{ close }}">Ні</button></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  componentDidMount() { kit.dialogs(this, () => this.setState({ open: '' })); }
+  componentDidUpdate() { kit.focusOpen(); }
+  renderVals() {
+    const s = this.state || {}, open = s.open !== undefined ? s.open : kit.param('open') || '';
+    if (!this.t) this.t = Object.assign({}, apTraining.fresh());
+    if (!this.shRef) this.shRef = (el) => kit.sheet(el, () => this.setState({ open: '' }));
+    const t = this.t, set = (patch) => { Object.assign(t, patch); this.setState({ open: '' }); };
+    const view = apTraining.view(t), feel = t.feel || 'Відмінно';
+    if (open && open !== 'delete') this.sheet = open;
+    const photos = [['Зробити фотографію', 'img/ap-listen.jpg'], ['Вибрати з галереї', 'img/ap-group.jpg']];
+    const rows = this.sheet === 'cover'
+      ? photos.map(([name, img]) => ({ name, pick: () => set({ cover: img }) })).concat({ name: 'Скасувати', pick: () => set({}) })
+      : ['Відмінно', 'Чудово', 'Добре', 'Погано', 'Жахливо'].map((name) => ({ name, role: 'radio', tick: true, on: name === feel, pick: () => set({ feel: name }) }));
+    return {
+      t: view, plain: !t.cover, feel, name: this.name || (this.name = view.title), rows, shRef: this.shRef,
+      setName: (e) => { t.name = e.target.value.trim(); }, setNotes: (e) => { t.notes = e.target.value; this.setState({ n: t.notes.length }); }, left: (s.n || 0) + ' / 255',
+      busy: !!open, dim: open ? 'k-dim on' : 'k-dim', close: () => this.setState({ open: '' }),
+      shCls: open && open !== 'delete' ? 'k-sheet on' : 'k-sheet', shShut: !open || open === 'delete', shTitle: this.sheet === 'cover' ? 'Фото обкладинки' : 'Самопочуття',
+      dropCls: open === 'delete' ? 'k-dlg on' : 'k-dlg', dropShut: open !== 'delete',
+      askFeel: () => this.setState({ open: 'feel' }), askCover: () => this.setState({ open: 'cover' }), askDrop: () => this.setState({ open: 'delete' }),
+      keep: () => { apTraining.keep(Object.assign({}, t, { feel })); kit.later('Тренування збережено'); kit.go('L3Training'); },
+      drop: () => { apTraining.drop(); kit.go('L1Workout'); },
+    };
+  }
+}
+</script>
+<script src="rivne.js"></script>
+<script src="activity.js"></script>
+<script src="training.js"></script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="map.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

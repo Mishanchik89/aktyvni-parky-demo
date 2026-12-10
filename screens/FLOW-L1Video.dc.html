@@ -87,7 +87,7 @@ class Component extends DCLogic {
       v['p' + i] = 'vw-p' + (on >= 0 && on !== i ? ' vw-off' : '');
       v['t' + i] = () => {
         this.setState({ on: i });
-        setTimeout(() => { location.href = 'FLOW-L2VideoLevel.dc.html'; }, 260);
+        setTimeout(() => { location.href = 'FLOW-L2VideoLevel.dc.html?r=' + i; }, 260);
       };
     }
     return v;
