@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: реєстрація, крок 3</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:rgba(15,28,34,0.07)}
+.k-page .seg button{position:relative;height:36px;text-align:center;font-size:15px;line-height:20px;font-weight:600;color:#53636b}
+.seg button::after{content:"";position:absolute;inset:-4px 0}
+.k-page .seg button[aria-pressed=true]{color:#0f1c22}
+.lens{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.12);transition:transform 320ms cubic-bezier(0.2,0.8,0.2,1)}
+.lens-1{transform:translateX(100%)}
+@media (prefers-reduced-motion: reduce){.lens{transition:none}}
+</style>
+</helmet>
+<div class="fl-root k-page">
+<div class="fl-scroll" style="padding: 106px 20px 40px">
+<h1 class="k-h1">Розкажіть про себе</h1><p class="k-sub" style="margin-top: 6px">Крок 3 з 3</p><div class="k-steps" role="img" aria-label="Крок 3 з 3"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <p class="k-sub" style="margin-top: 12px">Усе це необов’язково — можна заповнити пізніше в профілі</p>
+    <div class="k-lab"><span class="k-cap" id="l-name">Ім’я</span><button type="button" class="{{ name.cls }}" aria-labelledby="l-name v-name" aria-disabled="{{ name.off }}" onClick="{{ name.tap }}"><span class="k-v" id="v-name">{{ name.text }}</span></button><sc-if value="{{ name.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ name.err }}</p></sc-if></div>
+    <div class="k-lab"><span class="k-cap" id="l-last">Прізвище</span><button type="button" class="{{ last.cls }}" aria-labelledby="l-last v-last" aria-disabled="{{ last.off }}" onClick="{{ last.tap }}"><span class="k-v" id="v-last">{{ last.text }}</span></button><sc-if value="{{ last.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ last.err }}</p></sc-if><p class="k-note">Ім’я та прізвище потрібні, щоб подати заявку на роль Тренер</p></div>
+    <div class="k-lab"><span class="k-cap" id="l-born">Дата народження</span><button type="button" class="{{ born.cls }}" aria-labelledby="l-born v-born" aria-disabled="{{ born.off }}" onClick="{{ born.tap }}"><span class="k-v" id="v-born">{{ born.text }}</span></button><sc-if value="{{ born.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ born.err }}</p></sc-if><p class="k-note">Потрібна для розрахунку пульсових зон і вікових груп</p></div>
+    <div class="k-lab"><span class="k-cap" id="l-sex">Стать</span><div class="seg" role="group" aria-labelledby="l-sex"><sc-if value="{{ sexOn }}"><span class="{{ lens }}"></span></sc-if><button type="button" aria-pressed="{{ s0 }}" onClick="{{ ps0 }}">Чоловіча</button><button type="button" aria-pressed="{{ s1 }}" onClick="{{ ps1 }}">Жіноча</button></div></div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"><div class="k-lab"><span class="k-cap" id="l-kg">Вага, кг</span><button type="button" class="{{ kg.cls }}" aria-labelledby="l-kg v-kg" aria-disabled="{{ kg.off }}" onClick="{{ kg.tap }}"><span class="k-v" id="v-kg">{{ kg.text }}</span></button><sc-if value="{{ kg.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ kg.err }}</p></sc-if></div><div class="k-lab"><span class="k-cap" id="l-cm">Зріст, см</span><button type="button" class="{{ cm.cls }}" aria-labelledby="l-cm v-cm" aria-disabled="{{ cm.off }}" onClick="{{ cm.tap }}"><span class="k-v" id="v-cm">{{ cm.text }}</span></button><sc-if value="{{ cm.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ cm.err }}</p></sc-if></div></div>
+    <p class="k-note">Вага, зріст і стать потрібні для розрахунку калорій і пульсових зон</p>
+    <div class="k-card" style="margin-top: 20px"><button type="button" class="k-row ico" style="grid-template-columns: 24px minmax(0, 1fr); font-size: 17px" role="checkbox" aria-checked="{{ vpo }}" onClick="{{ vpoFlip }}"><span class="k-tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span><span>Я внутрішньо переміщена особа</span></button><button type="button" class="k-row ico" style="grid-template-columns: 24px minmax(0, 1fr); font-size: 17px" role="checkbox" aria-checked="{{ vet }}" onClick="{{ vetFlip }}"><span class="k-tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span><span>Я ветеран / ветеранка</span></button><button type="button" class="k-row ico" style="grid-template-columns: 24px minmax(0, 1fr); font-size: 17px" role="checkbox" aria-checked="{{ inv }}" onClick="{{ invFlip }}"><span class="k-tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span><span>Я особа з інвалідністю</span></button></div>
+    <button type="button" class="k-btn main fl-press" style="margin-top: 24px" disabled="{{ bad }}" onClick="{{ home }}">Завершити реєстрацію</button>
+    <button type="button" class="k-link act mid" style="margin-top: 4px" onClick="{{ home }}">Пропустити й заповнити пізніше</button>
+  </div>
+  <header class="fl-bar clear"><span></span><span></span><div style="display: flex; justify-content: flex-end"></div></header>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {}, via = /via=/.test(location.search);
+    const letters = 'Використовуйте лише українські літери, апостроф і дефіс';
+    const v = {
+      name: kit.field(this, 'name', { good: 'Миша', bad: 'Misha', err: letters, start: via && 'Миша' }),
+      last: kit.field(this, 'last', { good: 'Онищук', bad: 'Onyshchuk', err: letters, start: via && 'Онищук' }),
+      born: kit.field(this, 'born', { good: '01.01.1990', bad: '01.01.2015', err: 'Самостійна реєстрація можлива з 16 років. Дитину може додати один із батьків у своєму обліковому записі', ph: 'ДД.ММ.РРРР' }),
+      kg: kit.field(this, 'kg', { good: '70', bad: '700', err: 'Перевірте значення' }),
+      cm: kit.field(this, 'cm', { good: '175', bad: '17', err: 'Перевірте значення' }),
+      sexOn: s.sex != null, lens: 'lens lens-' + s.sex, s0: s.sex === 0, s1: s.sex === 1,
+      ps0: () => this.setState({ sex: 0 }), ps1: () => this.setState({ sex: 1 }),
+      home: kit.home,
+    };
+    for (const k of ['vpo', 'vet', 'inv']) { v[k] = !!s[k]; v[k + 'Flip'] = () => this.setState({ [k]: !s[k] }); }
+    v.bad = ['name', 'last', 'born', 'kg', 'cm'].some((k) => v[k].bad);
+    return v;
+  }
+}
+</script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

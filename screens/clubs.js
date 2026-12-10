@@ -1,6 +1,7 @@
 /* Clubs of «Каталог» and the map of clubs, and the filter both share.
    x, y is the place on the map of Ukraine (600 × 407), roughly, by the oblast in the address;
-   a club without an oblast in its address is not on the map. */
+   a club without an oblast in its address is not on the map, the four in Kyiv are moved apart.
+   The way in sets the filter: ?type=workout — only that type, ?all — every club. */
 window.apClubs = (() => {
   'use strict';
   const list = [
@@ -17,8 +18,13 @@ window.apClubs = (() => {
     {"name": "Активний Ямпіль", "type": "Клуби акТИвні", "members": 91, "img": "img/ap-group.jpg", "pos": "15% 50%", "addr": "Вінницька область, Ямпіль", "oblast": "Вінницька область", "x": 220.3, "y": 214.9},
     {"name": "АКТИВНІ ПАРКИ ШЕГИНІВСЬКОЇ ТГ", "type": "Клуби акТИвні", "members": 48, "img": "img/ap-trainer.jpg", "pos": "85% 40%", "addr": "Балицька загальноосвітня школа, Львівська об…", "oblast": "Львівська область", "x": 40.8, "y": 156.9},
     {"name": "Активна Липоводолинська ТГ", "type": "Клуби акТИвні", "members": 71, "img": "img/ap-listen.jpg", "pos": "70% 30%", "addr": "Сумська область, Липова Долина, 2-й Оболонської вулиці…", "oblast": "Сумська область", "x": 383.8, "y": 96.5},
-    {"name": "Мультиспортивна Вознесенщина", "type": "Клуби акТИвні", "members": 116, "img": "img/ap-group.jpg", "pos": "85% 45%", "addr": "Миколаївська область, Вознесенськ, Собор…", "oblast": "Миколаївська область", "x": 306.9, "y": 241.5}
+    {"name": "Мультиспортивна Вознесенщина", "type": "Клуби акТИвні", "members": 116, "img": "img/ap-group.jpg", "pos": "85% 45%", "addr": "Миколаївська область, Вознесенськ, Собор…", "oblast": "Миколаївська область", "x": 306.9, "y": 241.5},
+    {"name": "— КРОСФІТ — (R)", "type": "WorkOut клуби", "members": 4, "img": "img/ap-group.jpg", "pos": "50% 30%", "addr": "Київ, Дружби Народів бульвар 32", "oblast": "м. Київ", "x": 266, "y": 76},
+    {"name": "Smart Sport Club", "type": "WorkOut клуби", "members": 9, "img": "img/ap-trainer.jpg", "pos": "50% 30%", "addr": "Київ, Труханівська вулиця", "oblast": "м. Київ", "x": 314, "y": 76},
+    {"name": "SUPboard клуб", "type": "WorkOut клуби", "members": 19, "img": "img/ap-listen.jpg", "pos": "40% 40%", "addr": "Київ, Михайла Омеляновича-Павленка вулиця 4", "oblast": "м. Київ", "x": 266, "y": 124},
+    {"name": "Smart Club", "type": "WorkOut клуби", "members": 13, "img": "img/ap-group.jpg", "pos": "15% 50%", "addr": "Київ, Євгена Коновальця вулиця 44", "oblast": "м. Київ", "x": 314, "y": 124}
   ];
+  const TYPES = { workout: 'WorkOut клуби', adaptive: 'Адаптивні клуби', running: 'Бігові клуби', aktyvni: 'Клуби акТИвні', nordic: 'Клуби скандинавської ходьби' };
   const KEY = 'ap-clubs-filter';
   const EMPTY = { sort: '', types: [], acts: [], oblast: '', raion: '', hromada: '' };
   const sorts = {
@@ -30,9 +36,16 @@ window.apClubs = (() => {
   const get = () => {
     try { return Object.assign({}, EMPTY, JSON.parse(sessionStorage.getItem(KEY))); } catch (e) { return Object.assign({}, EMPTY); }
   };
+  const set = (f) => { try { sessionStorage.setItem(KEY, JSON.stringify(f)); } catch (e) {} };
+  const way = new URLSearchParams(location.search);
+  if (way.has('all') || TYPES[way.get('type')]) {
+    set(Object.assign({}, EMPTY, { types: way.has('all') ? [] : [TYPES[way.get('type')]] }));
+    history.replaceState(null, '', location.pathname);
+  }
   return {
-    list, EMPTY, get,
-    set(f) { try { sessionStorage.setItem(KEY, JSON.stringify(f)); } catch (e) {} },
+    list, EMPTY, TYPES, get, set,
+    // The chosen types as chips, × takes one off
+    chips: (then) => get().types.map((name) => ({ name, off: () => { const f = get(); set(Object.assign(f, { types: f.types.filter((t) => t !== name) })); then(); } })),
     // Activities, raion and hromada are not known for these clubs, so they do not narrow the list
     find(query) {
       const f = get(), q = (query || '').trim().toLowerCase();

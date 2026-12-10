@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: деактивувати або видалити обліковий запис</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="fl-root k-page">
+<div class="fl-scroll" inert="{{ open }}" style="padding: 106px 16px 40px">
+<h1 class="k-h2">Деактивувати або видалити обліковий запис</h1>
+    <section class="k-card" style="margin-top: 20px; padding: 18px 16px 16px"><h2 class="k-h3">Деактивувати</h2><p class="k-sub" style="margin-top: 6px!important">Обліковий запис буде вимкнено. Ваші дані збережуться — ви зможете повернутися, просто увійшовши знову. Записи на заплановані заходи буде скасовано</p><button type="button" class="k-btn soft fl-press" style="margin-top: 16px" onClick="{{ askOff }}">Деактивувати</button></section>
+    <section class="k-card" style="margin-top: 12px; padding: 18px 16px 16px"><h2 class="k-h3">Видалити</h2><p class="k-sub" style="margin-top: 6px!important">Ваші особисті дані, тренування й дані дітей буде видалено через 14 днів. До того часу ви можете скасувати видалення, увійшовши в обліковий запис. Після 14 днів відновити дані неможливо</p><button type="button" class="k-btn stop fl-press" style="margin-top: 16px" onClick="{{ askDel }}">Видалити обліковий запис</button></section>
+  </div>
+  <header class="fl-bar clear" inert="{{ open }}"><a href="FLOW-L2Menu.dc.html" aria-label="Назад" class="fl-ib"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-caret-left"/></svg></a><span></span><div style="display: flex; justify-content: flex-end"></div></header>
+  <div class="{{ dim }}" onClick="{{ close }}"></div>
+  <section class="{{ offCls }}" role="alertdialog" aria-modal="true" aria-labelledby="d-off" inert="{{ offShut }}"><h2 class="k-h3" id="d-off">Деактивувати обліковий запис?</h2><p class="k-sub" style="margin-top: 8px">Записи на заплановані заходи буде скасовано</p><button type="button" class="k-btn main fl-press" style="margin-top: 20px" onClick="{{ off }}">Деактивувати</button><button type="button" class="k-btn fl-press" style="margin-top: 4px" onClick="{{ close }}" data-first>Скасувати</button></section>
+  <section class="{{ delCls }}" role="alertdialog" aria-modal="true" aria-labelledby="d-del" inert="{{ delShut }}"><h2 class="k-h3" id="d-del">Видалити обліковий запис?</h2><p class="k-sub" style="margin-top: 8px">Ваші особисті дані, тренування й дані дітей буде видалено через 14 днів. До того часу ви можете скасувати видалення, увійшовши в обліковий запис. Після 14 днів відновити дані неможливо</p><div class="k-lab"><span class="k-cap" id="l-pass">Введіть пароль</span><div style="position: relative"><button type="button" class="{{ pass.cls }}" aria-labelledby="l-pass" aria-disabled="{{ pass.off }}" onClick="{{ pass.tap }}"><span class="k-v">{{ pass.text }}</span></button><button type="button" class="k-eye" aria-label="{{ pass.eyeLabel }}" aria-pressed="{{ pass.eyeOn }}" onClick="{{ pass.eye }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="{{ pass.eyeIcon }}"/></svg></button></div><sc-if value="{{ pass.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ pass.err }}</p></sc-if></div><button type="button" class="k-btn stop fl-press" style="margin-top: 20px" disabled="{{ wait }}" onClick="{{ remove }}">Видалити</button><button type="button" class="k-btn fl-press" style="margin-top: 4px" onClick="{{ close }}" data-first>Скасувати</button></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  componentDidMount() { kit.dialogs(this, () => this.setState({ ask: '' })); }
+  componentDidUpdate() { kit.focusOpen(); }
+  renderVals() {
+    const s = this.state || {};
+    const pass = kit.field(this, 'pass', { good: 'Zrazok2026', bad: 'zrazok', err: 'Неправильний пароль', secret: true });
+    return {
+      pass, open: !!s.ask, dim: s.ask ? 'k-dim on' : 'k-dim',
+      offCls: s.ask === 'off' ? 'k-dlg on' : 'k-dlg', offShut: s.ask !== 'off',
+      delCls: s.ask === 'del' ? 'k-dlg on' : 'k-dlg', delShut: s.ask !== 'del',
+      askOff: () => this.setState({ ask: 'off' }),
+      askDel: () => this.setState({ ask: 'del', pass: { v: '', st: '' }, focus: null }),
+      close: () => this.setState({ ask: '' }),
+      wait: !pass.ok,
+      off: () => { kit.account.off(); kit.go('L2Welcome'); },
+      remove: () => { kit.account.remove(); kit.go('L2Welcome'); },
+    };
+  }
+}
+</script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

@@ -215,24 +215,27 @@
 
 <script>
   const PHONE = [
-    ['Вхід', [['L1Splash', 'Заставка'], ['L2Welcome', 'Вітання']]],
-    ['Головна', [['L1Home', 'Головна, варіант 1'], ['Home', 'Головна, варіант 2'], ['Home2', 'Головна, варіант 3'], ['L2Notifications', 'Сповіщення'], ['Personal', 'Персональні тренування'], ['L2Blog', 'Блоги']]],
-    ['Клуби й заходи', [['Clubs', 'Тренування у клубах'], ['L2ClubsMap', 'Мапа клубів'], ['L2Clubs', 'Клуби'], ['L2ClubsFilter', 'Фільтр клубів'], ['L2ClubType', 'Опис типу клубу'], ['Club', 'Клуб'], ['Event', 'Заняття клубу'], ['Schedule', 'Розклад занять'], ['L2Events', 'Календар заходів']]],
+    ['Вхід', [['L1Splash', 'Заставка'], ['L2Welcome', 'Вітання'], ['L2Reg1', 'Реєстрація, крок 1'], ['L2Reg2', 'Реєстрація, крок 2'], ['L2Reg3', 'Реєстрація, крок 3'], ['L2Login', 'Вхід'], ['L2Reset', 'Відновлення пароля'], ['L2Finish', 'Завершіть реєстрацію'], ['L2Contacts', 'Підтвердьте контакти']]],
+    ['Головна', [['L1Home', 'Головна, варіант 1'], ['Home', 'Головна, варіант 2'], ['Home2', 'Головна, варіант 3'], ['L2Notifications', 'Сповіщення'], ['L2NotifySettings', 'Налаштування сповіщень'], ['Personal', 'Персональні тренування'], ['L2Blog', 'Блоги']]],
+    ['Клуби й заходи', [['Clubs', 'Тренування у клубах'], ['L2ClubsMap', 'Мапа клубів'], ['L2Clubs', 'Клуби'], ['L2ClubsFilter', 'Фільтр клубів'], ['Club', 'Клуб'], ['Event', 'Заняття клубу'], ['Schedule', 'Розклад занять'], ['L2Events', 'Календар заходів']]],
     ['Відеотренування', [['L1Video', 'Відеотренування'], ['L2VideoLevel', 'Вибір рівня'], ['L2Warmup', 'Розминка'], ['L2Doctor', 'Поради лікаря']]],
     ['Мапа', [['L1Map', 'Мапа'], ['L2ParkSheet', 'Парк'], ['L2RouteSheet', 'Маршрут'], ['L2MapFilter', 'Фільтр'], ['L2Search', 'Пошук адреси'], ['L2Bookmarks', 'Обрані маршрути']]],
     ['Сканер', [['L2QR', 'Сканер']]],
     ['Тренування', [['L1Workout', 'Тренування'], ['L2ActivityType', 'Вибір активності'], ['L2HeartZones', 'Зони пульсу'], ['L2HeartMonitor', 'Пульсометр'], ['L2Countdown', 'Відлік'], ['Workout', 'Тренування триває']]],
-    ['Профіль', [['L1Profile', 'Профіль'], ['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню']]],
+    ['Профіль', [['L1Profile', 'Профіль'], ['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню'], ['L2Account', 'Видалення облікового запису']]],
   ];
   const WATCH = [['', [['Start', 'Початок'], ['Workout', 'Тренування'], ['Controls', 'Керування']]]];
   const MODES = { flow: { groups: PHONE, first: 'L1Home' }, watch: { groups: WATCH, first: 'Start' } };
 
   // Links shared earlier: any style (#c/…, #ios/…, #android/…, #glass/…) opens the same screen here,
   // a screen that was a duplicate opens its replacement.
-  const MOVED = { Map: 'L1Map', Locations: 'L1Map', Videos: 'L1Video', Start: 'L1Workout', Calendar: 'L2Events', Blogs: 'L2Blog', EventDark: 'Event', WorkoutDark: 'Workout' };
+  const MOVED = { L2ClubType: 'L2Clubs', Map: 'L1Map', Locations: 'L1Map', Videos: 'L1Video', Start: 'L1Workout', Calendar: 'L2Events', Blogs: 'L2Blog', EventDark: 'Event', WorkoutDark: 'Workout' };
 
   // Screens with a photo under the status bar: light status bar text there, as on iOS.
   const PHOTO_TOP = ['Home'];
+
+  // The map takes every swipe, so on a phone its screen fits the window: there is nothing to scroll to.
+  const WHOLE = ['L1Map'];
 
   const $ = (s) => document.querySelector(s);
   const all = (s) => document.querySelectorAll(s);
@@ -294,7 +297,7 @@
     const h = watch ? 284 : phone.matches ? 844 : 868;
     const main = $('main');
     const s = phone.matches
-      ? (watch ? Math.min(1.5, (innerWidth - 48) / w) : Math.min(1, innerWidth / w))
+      ? (watch ? Math.min(1.5, (innerWidth - 48) / w) : Math.min(1, innerWidth / w, WHOLE.includes(screen) ? (innerHeight - 57) / h : 1))
       : Math.min(watch ? 2 : 1, (main.clientWidth - 48) / w, (main.clientHeight - (watch ? 200 : 48)) / h);
     fit.style.width = `${w * s}px`;
     fit.style.height = `${h * s}px`;
@@ -313,7 +316,7 @@
       device.className = `device ${mode === 'watch' ? 'watch' : 'iphone'}`;
       list();
     }
-    app.src = mode === 'watch' ? `screens/watch.html#${screen}` : `screens/FLOW-${screen}.dc.html`;
+    app.src = mode === 'watch' ? `screens/watch.html#${screen}` : `screens/FLOW-${screen}.dc.html${/^L2Clubs(Map)?$/.test(screen) ? '?all' : ''}`;
     sync();
     layout();
   }
@@ -328,7 +331,7 @@
     try { file = app.contentWindow.location.pathname.split('/').pop(); } catch (e) { return; }
     const m = file.match(/^FLOW-(\w+)\.dc\.html$/);
     if (!m || mode !== 'flow') { device.classList.remove('on-dark', 'photo-top'); return; }
-    if (m[1] !== screen) { screen = m[1]; sync(); }
+    if (m[1] !== screen) { screen = m[1]; sync(); layout(); }
     // Light status bar over dark screens
     let dark = false;
     try {

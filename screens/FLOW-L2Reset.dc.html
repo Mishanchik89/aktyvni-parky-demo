@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: відновлення пароля</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="fl-root k-page">
+<div class="fl-scroll" style="padding: 106px 20px 40px">
+<h1 class="k-h1">Відновлення пароля</h1>
+    <p class="k-sub" style="margin-top: 8px">Ми надішлемо код на вашу пошту або телефон</p>
+    <sc-if value="{{ one }}"><div class="k-lab"><span class="k-cap" id="l-id">Пошта, телефон або нікнейм</span><button type="button" class="{{ id.cls }}" aria-labelledby="l-id v-id" aria-disabled="{{ id.off }}" onClick="{{ id.tap }}"><span class="k-v" id="v-id">{{ id.text }}</span></button><sc-if value="{{ id.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ id.err }}</p></sc-if></div>
+      <sc-if value="{{ askId }}"><button type="button" class="k-btn main fl-press" style="margin-top: 16px" disabled="{{ idWait }}" onClick="{{ find }}">Далі</button></sc-if></sc-if>
+    <sc-if value="{{ two }}"><div class="k-lab"><span class="k-cap" id="l-way">Надіслати код</span><div class="k-card" role="radiogroup" aria-labelledby="l-way"><button type="button" class="k-row" role="radio" aria-checked="{{ byMail }}" onClick="{{ pickMail }}"><span>на пошту<small>p***@example.com</small></span><span class="k-tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span></button><button type="button" class="k-row" role="radio" aria-checked="{{ byTel }}" onClick="{{ pickTel }}"><span>на телефон<small>+380 67 *** ** 00</small></span><span class="k-tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span></button></div></div>
+      <sc-if value="{{ c.ask }}"><button type="button" class="k-btn main fl-press" style="margin-top: 16px" disabled="{{ c.busy }}" onClick="{{ c.send }}"><sc-if value="{{ c.busy }}"><span class="k-spin" role="img" aria-label="Надсилання"></span></sc-if><sc-if value="{{ c.idle }}">Надіслати код</sc-if></button></sc-if>
+      <sc-if value="{{ c.cells }}"><div class="k-lab"><span class="k-cap" id="l-c-c">Код підтвердження</span><button type="button" class="k-code" aria-labelledby="l-c-c" onClick="{{ c.code.tap }}"><sc-for list="{{ c.code.cells }}" as="d"><span class="{{ d.cls }}">{{ d.d }}</span></sc-for></button><sc-if value="{{ c.code.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ c.code.err }}</p></sc-if></div>
+      <sc-if value="{{ c.open }}"><div style="margin: 4px 4px 0"><sc-if value="{{ c.left.wait }}"><div class="k-link" style="min-height: 36px; font-variant-numeric: tabular-nums">Надіслати код повторно через {{ c.left.text }}</div></sc-if><sc-if value="{{ c.left.done }}"><button type="button" class="k-link act" onClick="{{ c.again }}">Надіслати код повторно</button></sc-if></div></sc-if></sc-if></sc-if>
+    <sc-if value="{{ three }}"><div class="k-lab"><span class="k-cap" id="l-pw-p">Новий пароль</span><div style="position: relative"><button type="button" class="{{ pw.p.cls }}" aria-labelledby="l-pw-p" aria-disabled="{{ pw.p.off }}" onClick="{{ pw.p.tap }}"><span class="k-v">{{ pw.p.text }}</span></button><button type="button" class="k-eye" aria-label="{{ pw.p.eyeLabel }}" aria-pressed="{{ pw.p.eyeOn }}" onClick="{{ pw.p.eye }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="{{ pw.p.eyeIcon }}"/></svg></button></div><sc-if value="{{ pw.p.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ pw.p.err }}</p></sc-if><ul class="k-reqs"><sc-for list="{{ pw.reqs }}" as="q"><li class="{{ q.cls }}"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="{{ q.icon }}"/></svg>{{ q.text }}</li></sc-for></ul></div>
+      <div class="k-lab"><span class="k-cap" id="l-pw-r">Повторіть пароль</span><div style="position: relative"><button type="button" class="{{ pw.r.cls }}" aria-labelledby="l-pw-r" aria-disabled="{{ pw.r.off }}" onClick="{{ pw.r.tap }}"><span class="k-v">{{ pw.r.text }}</span></button><button type="button" class="k-eye" aria-label="{{ pw.r.eyeLabel }}" aria-pressed="{{ pw.r.eyeOn }}" onClick="{{ pw.r.eye }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="{{ pw.r.eyeIcon }}"/></svg></button></div><sc-if value="{{ pw.r.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ pw.r.err }}</p></sc-if></div>
+      <button type="button" class="k-btn main fl-press" style="margin-top: 24px" disabled="{{ pwWait }}" onClick="{{ keep }}">Зберегти пароль</button></sc-if>
+    <a href="#" class="k-link mid" style="margin-top: auto; padding-top: 16px"><span>Немає доступу ні до пошти, ні до телефону? <b>Напишіть у підтримку</b></span></a>
+  </div>
+  <header class="fl-bar clear"><a href="FLOW-L2Login.dc.html" aria-label="Назад" class="fl-ib"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-caret-left"/></svg></a><span></span><div style="display: flex; justify-content: flex-end"></div></header>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const id = kit.field(this, 'id', { good: kit.MAIL.good, off: !!s.found, start: /id=1/.test(location.search) && kit.MAIL.good });
+    const byTel = s.way === 'tel';
+    const c = kit.contact(this, 'c', { good: '-', start: '-', mask: byTel ? kit.PHONE.mask : kit.MAIL.mask });
+    const pw = kit.password(this, false);
+    return {
+      id, c, pw, byTel, byMail: !byTel,
+      one: !c.ok, askId: !s.found, idWait: !id.ok, find: () => this.setState({ found: true, focus: null }),
+      two: !!s.found && !c.ok, three: c.ok,
+      pickMail: () => { if (c.ask) this.setState({ way: 'mail' }); }, pickTel: () => { if (c.ask) this.setState({ way: 'tel' }); },
+      pwWait: !pw.ok, keep: () => { kit.later('Пароль змінено'); kit.home(); },
+    };
+  }
+}
+</script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

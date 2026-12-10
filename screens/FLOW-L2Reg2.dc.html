@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: реєстрація, крок 2</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="fl-root k-page">
+<div class="fl-scroll" style="padding: 106px 20px 40px">
+<h1 class="k-h1">Реєстрація</h1><p class="k-sub" style="margin-top: 6px">Крок 2 з 3</p><div class="k-steps" role="img" aria-label="Крок 2 з 3"><i class="on"></i><i class="on"></i><i></i></div>
+    <div style="margin-top: 12px"><div class="k-lab"><span class="k-cap" id="l-m-f">Електронна пошта</span><button type="button" class="{{ m.f.cls }}" aria-labelledby="l-m-f v-m-f" aria-disabled="{{ m.f.off }}" onClick="{{ m.f.tap }}"><span class="k-v" id="v-m-f">{{ m.f.text }}</span><sc-if value="{{ m.ok }}"><span class="k-good"><svg class="k-i" viewBox="0 0 256 256" width="18" height="18" aria-hidden="true"><use href="#k-check-circle"/></svg>Підтверджено</span></sc-if></button><sc-if value="{{ m.f.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ m.f.err }}</p></sc-if></div>
+      <sc-if value="{{ m.ask }}"><button type="button" class="k-btn main fl-press" style="margin-top: 12px" disabled="{{ m.askOff }}" onClick="{{ m.send }}"><sc-if value="{{ m.busy }}"><span class="k-spin" role="img" aria-label="Надсилання" style="border-color: rgba(11,98,124,0.25); border-top-color: #0b627c"></span></sc-if><sc-if value="{{ m.idle }}">Отримати код</sc-if></button></sc-if>
+      <sc-if value="{{ m.cells }}"><div class="k-lab"><span class="k-cap" id="l-m-c">Код підтвердження</span><button type="button" class="k-code" aria-labelledby="l-m-c" onClick="{{ m.code.tap }}"><sc-for list="{{ m.code.cells }}" as="d"><span class="{{ d.cls }}">{{ d.d }}</span></sc-for></button><sc-if value="{{ m.code.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ m.code.err }}</p></sc-if></div>
+      <sc-if value="{{ m.open }}"><div style="margin: 4px 4px 0"><p class="k-note" style="margin: 2px 0 0!important">Не бачите листа — перевірте папку «Спам»</p><sc-if value="{{ m.left.wait }}"><div class="k-link" style="min-height: 36px; font-variant-numeric: tabular-nums">Надіслати код повторно через {{ m.left.text }}</div></sc-if><sc-if value="{{ m.left.done }}"><button type="button" class="k-link act" onClick="{{ m.again }}">Надіслати код повторно</button></sc-if><button type="button" class="k-link act" onClick="{{ m.change }}">Змінити пошту</button></div></sc-if></sc-if>
+      <div style="height: 8px"></div>
+      <div class="k-lab"><span class="k-cap" id="l-nick">Нікнейм</span><button type="button" class="{{ nick.cls }}" aria-labelledby="l-nick v-nick" aria-disabled="{{ nick.off }}" onClick="{{ nick.tap }}"><span class="k-v" id="v-nick">{{ nick.text }}</span></button><sc-if value="{{ nick.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ nick.err }}</p></sc-if><sc-if value="{{ nick.ok }}"><p class="k-note good"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-check-circle"/></svg>Нікнейм вільний</p></sc-if><sc-if value="{{ nickHint }}"><p class="k-note">3–30 символів: латинські літери, цифри, крапка й підкреслення</p></sc-if></div>
+      <div class="k-lab"><span class="k-cap" id="l-pw-p">Пароль</span><div style="position: relative"><button type="button" class="{{ pw.p.cls }}" aria-labelledby="l-pw-p" aria-disabled="{{ pw.p.off }}" onClick="{{ pw.p.tap }}"><span class="k-v">{{ pw.p.text }}</span></button><button type="button" class="k-eye" aria-label="{{ pw.p.eyeLabel }}" aria-pressed="{{ pw.p.eyeOn }}" onClick="{{ pw.p.eye }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="{{ pw.p.eyeIcon }}"/></svg></button></div><sc-if value="{{ pw.p.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ pw.p.err }}</p></sc-if><ul class="k-reqs"><sc-for list="{{ pw.reqs }}" as="q"><li class="{{ q.cls }}"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="{{ q.icon }}"/></svg>{{ q.text }}</li></sc-for></ul></div>
+      <div class="k-lab"><span class="k-cap" id="l-pw-r">Повторіть пароль</span><div style="position: relative"><button type="button" class="{{ pw.r.cls }}" aria-labelledby="l-pw-r" aria-disabled="{{ pw.r.off }}" onClick="{{ pw.r.tap }}"><span class="k-v">{{ pw.r.text }}</span></button><button type="button" class="k-eye" aria-label="{{ pw.r.eyeLabel }}" aria-pressed="{{ pw.r.eyeOn }}" onClick="{{ pw.r.eye }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="{{ pw.r.eyeIcon }}"/></svg></button></div><sc-if value="{{ pw.r.err }}"><p class="k-note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ pw.r.err }}</p></sc-if></div>
+      <button type="button" class="k-btn main fl-press" style="margin-top: 24px" disabled="{{ wait }}" onClick="{{ next }}">Далі</button></div>
+  </div>
+  <header class="fl-bar clear"><a href="FLOW-L2Reg1.dc.html" aria-label="Назад" class="fl-ib"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-caret-left"/></svg></a><span></span><div style="display: flex; justify-content: flex-end"></div></header>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  renderVals() {
+    const m = kit.contact(this, 'm', kit.MAIL);
+    const off = !m.ok;
+    const nick = kit.field(this, 'nick', Object.assign({ off, start: m.ok && kit.NICK.good }, kit.NICK));
+    const pw = kit.password(this, off);
+    return { m, nick, nickHint: !nick.ok && !nick.bad, pw, wait: !(m.ok && nick.ok && pw.ok), next: () => kit.go('L2Reg3') };
+  }
+}
+</script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
