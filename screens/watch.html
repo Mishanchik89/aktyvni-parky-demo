@@ -27,8 +27,17 @@ svg{display:block;flex:none}
 .view{position:absolute;inset:0;transition:opacity 200ms ease,visibility 0s linear 0s}
 .view[inert]{opacity:0;visibility:hidden;transition:opacity 200ms ease,visibility 0s linear 200ms}
 .track{position:absolute;left:0;top:0;width:416px;height:248px;touch-action:none;will-change:transform}
-.page{position:absolute;top:0;width:208px;height:248px}
-.page+.page{left:208px}
+.page{position:absolute;top:0;width:208px;height:248px;touch-action:none}
+.page+.page{left:208px;overflow:hidden}
+.stack{position:absolute;left:0;top:0;width:208px;height:744px;will-change:transform}
+.sheet{position:absolute;left:0;width:208px;height:248px}
+#zones{top:248px}
+#route{top:496px}
+
+/* Вертикальні сторінки: крапки біля коронки */
+.dots{position:absolute;right:4px;top:74px;transform:translateY(-50%);display:grid;gap:4px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:3px;background:#fff;opacity:.45;transition:height 180ms ease,opacity 180ms ease}
+.dots i.on{height:12px;opacity:1}
 
 .clock{position:absolute;z-index:2;color:#fff;top:13px;right:30px;font:600 16px/20px var(--text);font-variant-numeric:tabular-nums;pointer-events:none}
 .lead{position:absolute;top:13px;left:30px;display:flex;align-items:center;gap:4px;font:600 16px/20px var(--text);color:var(--accent)}
@@ -54,6 +63,34 @@ svg{display:block;flex:none}
 .zbar i.on{height:9px;border-radius:3px;opacity:1}
 .zname{font:600 13px/16px var(--text);color:var(--z3)}
 
+/* Зони пульсу */
+.znow{position:absolute;left:22px;top:37px;display:flex;align-items:center;gap:6px;font-size:38px;line-height:44px;font-weight:600}
+.znow b{font:600 15px/20px var(--text);color:var(--z3)}
+.zlist{position:absolute;left:22px;right:18px;top:86px;margin:0;padding:0;list-style:none}
+.zlist li{display:grid;grid-template-columns:4px minmax(0,1fr) auto;align-items:center;column-gap:8px;height:27px;font-size:14px;line-height:18px;letter-spacing:-.01em;color:var(--ink-muted);white-space:nowrap}
+.zlist i{height:16px;border-radius:2px}
+.zlist .on{color:var(--ink);font-weight:600}
+
+/* Маршрут */
+.way{position:absolute;inset:0;z-index:1;fill:none}
+.map{position:absolute;inset:0;width:208px;height:248px;display:block;-webkit-user-drag:none;pointer-events:none}
+#route::after{content:"";position:absolute;inset:0 0 auto;height:52px;background:linear-gradient(rgba(0,0,0,.8) 45%,transparent)}
+.dots::before{content:"";position:absolute;inset:-5px -3px;border-radius:6px;background:rgba(0,0,0,.55);z-index:-1;opacity:0;transition:opacity 180ms ease}
+.on-map .dots::before{opacity:1}
+.on-map .dots i:not(.on){opacity:.65}
+
+/* Попередження на весь екран */
+.alert{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 14px 10px;text-align:center;background:#000;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity 200ms ease,visibility 0s linear 0s}
+.alert>*{transition:transform 320ms cubic-bezier(.2,.8,.2,1)}
+.alert[inert]{opacity:0;visibility:hidden;transition:opacity 200ms ease,visibility 0s linear 200ms}
+.alert[inert]>*{transform:scale(.92)}
+.alert .huge{font-size:78px;line-height:80px;font-weight:600;letter-spacing:-.02em}
+.alert .say{font-size:22px;line-height:26px;font-weight:600}
+.alert .km{display:flex;align-items:baseline;gap:7px;font-size:68px;line-height:66px}
+.alert .km span{font-size:32px;font-weight:600}
+.arrow{width:104px;height:104px;border-radius:52px;background:var(--lake-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.arrow svg{transform:rotate(-55deg)}
+
 /* Керування */
 .ctrls{position:absolute;left:0;right:0;top:70px;display:grid;grid-template-columns:repeat(2,80px);justify-content:center;column-gap:16px}
 .ctrl{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;line-height:18px}
@@ -68,7 +105,7 @@ svg{display:block;flex:none}
 .cap{white-space:nowrap;text-align:center}
 .cap small{display:block;font-size:13px;line-height:17px;color:var(--ink-muted)}
 
-@media (prefers-reduced-motion: reduce){.press,.press:active,.view,.view[inert],.opt,.tick{transition:none;transform:none}}
+@media (prefers-reduced-motion: reduce){.press,.press:active,.view,.view[inert],.opt,.tick,.dots i,.dots::before,.alert,.alert[inert],.alert>*,.alert[inert]>*{transition:none}.press,.press:active,.alert[inert]>*{transform:none}}
 </style>
 </head>
 <body>
@@ -93,8 +130,9 @@ svg{display:block;flex:none}
           <div class="ctrl"><button class="b-white press" id="pause" aria-label="Пауза"><svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor"><g class="i-pause"><rect x="56" y="40" width="52" height="176" rx="16"/><rect x="148" y="40" width="52" height="176" rx="16"/></g><path class="i-play" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></button><span class="cap" id="pause-cap" aria-hidden="true">Пауза</span></div>
         </div>
       </div>
-      <div class="page" id="workout">
-        <div class="lead" id="lead"></div>
+      <div class="page" id="pages">
+        <div class="stack" id="stack">
+        <div class="sheet" id="workout">
         <div class="metrics">
           <div class="num big time">38:37</div>
           <div class="row"><span class="num">140</span><svg viewBox="0 0 256 256" width="16" height="16" fill="var(--z3)" style="align-self:center"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg></div>
@@ -102,11 +140,34 @@ svg{display:block;flex:none}
           <div class="row"><span class="num">3,20</span><span class="unit">км</span></div>
           <div class="row"><span class="num">12:04</span><span class="unit">хв/км</span></div>
         </div>
+        </div>
+        <div class="sheet" id="zones" aria-label="Зони пульсу">
+          <div class="znow"><span class="num">140</span><svg viewBox="0 0 256 256" width="18" height="18" fill="var(--z3)"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg><b>Аеробна</b></div>
+          <ul class="zlist">
+            <li><i style="background:var(--z5)"></i><span>Верхня межа</span><span class="num">0:00</span></li>
+            <li><i style="background:var(--z4)"></i><span>Анаеробна</span><span class="num">7:48</span></li>
+            <li class="on"><i style="background:var(--z3)"></i><span>Аеробна</span><span class="num">24:06</span></li>
+            <li><i style="background:var(--z2)"></i><span>Спалювання жиру</span><span class="num">3:37</span></li>
+            <li><i style="background:var(--z1)"></i><span>Легко</span><span class="num">0:30</span></li>
+          </ul>
+        </div>
+        <div class="sheet" id="route" role="img" aria-label="Маршрут">
+          <!-- Мапа: © OpenStreetMap contributors, плитки OpenFreeMap (© OpenMapTiles) --><img class="map" src="img/watch-map.webp" alt="" draggable="false"><svg class="way" viewBox="0 0 208 248" width="208" height="248"><path id="way-edge" stroke="#0a1316" stroke-width="8" stroke-linejoin="round"/><path id="way" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/><g id="me"><circle r="14" fill="var(--accent)" opacity=".3"/><circle r="8" fill="#fff" stroke="#000" stroke-width="2.5"/></g></svg>
+        </div>
+        </div>
+        <div class="lead" id="lead"></div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
     </div>
   </section>
+
+  <!-- Попередження. Пульс 168 і стрілка — зразки; темп — з прогулянки 09.12 -->
+  <section class="alert" id="slow" role="alert" inert><svg viewBox="0 0 256 256" width="30" height="30" fill="var(--z5)"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg><span class="huge num">168</span><span class="say">Сповільніться</span></section>
+  <section class="alert" id="km" role="alert" inert><span class="huge km num">1<span>км</span></span><span class="row"><span class="num">10:48</span><span class="unit">хв/км</span></span></section>
+  <section class="alert" id="off" role="alert" inert><span class="arrow"><svg viewBox="0 0 256 256" width="60" height="60" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M128 216V44M56 116l72-72 72 72"/></svg></span><span class="say">Поверніться<br>на маршрут</span></section>
 </div>
 
+<script src="rivne.js"></script>
 <script>
   'use strict';
   const $ = (s) => document.querySelector(s);
@@ -128,41 +189,83 @@ svg{display:block;flex:none}
   opts.forEach((o) => { o.onclick = () => pick(o); });
   pick(opts[0]);
 
-  // Pages: «Керування» on the left, «Тренування» on the right. A spring keeps the finger's speed.
+  // Two pagers with one spring that keeps the finger's speed:
+  // «Керування» to the left of the workout, and down the crown — «Тренування», «Зони пульсу», «Маршрут».
+  function pager(el, size, axis) {
+    const p = { pos: 0, target: 0 };
+    let v = 0, raf = 0, last = 0;
+    p.place = () => { el.style.transform = axis === 'x' ? `translate3d(${p.pos.toFixed(2)}px,0,0)` : `translate3d(0,${p.pos.toFixed(2)}px,0)`; };
+    p.stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    p.set = (t) => { p.stop(); v = 0; p.pos = p.target = t; p.place(); };
+    p.to = (t, speed) => {
+      p.target = t;
+      if (speed !== undefined) v = speed;
+      if (calm.matches) { p.set(t); return; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    };
+    function step(now) {
+      const dt = clamp((now - last) / 1000, 0.001, 0.05);
+      last = now;
+      const w = 2 * Math.PI / 0.35;
+      for (let i = 0; i < 12; i++) { v += (-w * w * (p.pos - p.target) - 2 * w * v) * dt / 12; p.pos += v * dt / 12; }
+      if (Math.abs(p.pos - p.target) < 0.3 && Math.abs(v) < 4) { p.set(p.target); return; }
+      p.place();
+      raf = requestAnimationFrame(step);
+    }
+    // Under the finger; past the ends it pulls harder and harder
+    p.drag = (raw, min) => {
+      const over = raw > 0 ? raw : raw < min ? raw - min : 0;
+      p.pos = over ? raw - over + over * size * 0.55 / (size + 0.55 * Math.abs(over)) : raw;
+      p.place();
+    };
+    return p;
+  }
+  const H = 248;
   const track = $('#track');
-  const at = { Controls: 0, Workout: -W };
-  let x = -W, v = 0, target = -W, raf = 0, last = 0;
-  const place = () => { track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`; };
-  function to(t, speed) {
-    target = t;
-    if (speed !== undefined) v = speed;
-    if (calm.matches) { x = t; v = 0; place(); return; }
-    if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
-  }
-  function step(now) {
-    const dt = clamp((now - last) / 1000, 0.001, 0.05);
-    last = now;
-    const w = 2 * Math.PI / 0.35;
-    for (let i = 0; i < 12; i++) { v += (-w * w * (x - target) - 2 * w * v) * dt / 12; x += v * dt / 12; }
-    if (Math.abs(x - target) < 0.3 && Math.abs(v) < 4) { x = target; v = 0; raf = 0; place(); return; }
-    place();
-    raf = requestAnimationFrame(step);
-  }
-  place();
+  const side = pager(track, W, 'x');
+  const down = pager($('#stack'), H, 'y');
+  side.set(-W);
+
+  const PAGES = ['Workout', 'Zones', 'Route'];
+  const VIEWS = { Workout: '#workout', Zones: '#zones', Route: '#route' };
+  // Alerts: what is shown, which vibration, how long, and the page it leaves behind
+  const ALERTS = {
+    Slow: { el: '#slow', buzz: 'pulse', ms: 6000 },
+    Km: { el: '#km', buzz: 'km', ms: 5000 },
+    OffRoute: { el: '#off', buzz: 'route', ms: 8000, back: 'Route' },
+  };
+  let page = 'Workout';   // the last of the three pages
+  let under = 'Workout';  // what an alert returns to
+  let timer = 0;
 
   function show(name, move) {
-    if (!/^(Start|Workout|Controls)$/.test(name)) name = 'Start';
+    if (!/^(Start|Controls)$/.test(name) && !PAGES.includes(name) && !ALERTS[name]) name = 'Start';
     const same = name === screen;
-    const inRun = screen === 'Workout' || screen === 'Controls';
+    const alert = ALERTS[name];
+    const fresh = !screen || screen === 'Start';
+    if (same && alert) return;
+    if (alert) under = alert.back || (ALERTS[screen] ? under : fresh ? 'Workout' : screen);
     screen = name;
-    if (name === 'Start') setPaused(false);
-    $('#start').inert = name !== 'Start';
-    $('#run').inert = name === 'Start';
+    const base = alert ? under : name;
+    if (PAGES.includes(base)) page = base;
+    if (base === 'Start') setPaused(false);
+
+    clearTimeout(timer);
+    for (const k in ALERTS) $(ALERTS[k].el).inert = k !== name;
+    $('#start').inert = base !== 'Start' || !!alert;
+    $('#run').inert = base === 'Start';
     $('#controls').inert = name !== 'Controls';
-    $('#workout').inert = name !== 'Workout';
-    if (name !== 'Start' && !move) {
-      if (inRun) to(at[name]);
-      else { cancelAnimationFrame(raf); raf = 0; v = 0; x = target = at[name]; place(); }
+    for (const k of PAGES) $(VIEWS[k]).inert = k !== name;
+    $('#pages').classList.toggle('on-map', page === 'Route');
+    document.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', PAGES[i] === page));
+    if (base !== 'Start' && !move) {
+      const go = fresh || alert ? 'set' : 'to';
+      side[go](base === 'Controls' ? 0 : -W);
+      down[go](-H * PAGES.indexOf(page));
+    }
+    if (alert) {
+      buzz(alert.buzz);
+      timer = setTimeout(() => show(under), alert.ms);
     }
     if (!same) {
       if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
@@ -170,6 +273,62 @@ svg{display:block;flex:none}
     }
   }
   addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+  // Vibration. In the demo the page with the watch plays it: there the viewer has clicked, and there the watch moves.
+  function buzz(kind) {
+    if (parent !== window) parent.postMessage({ buzz: kind }, '*');
+  }
+
+  // One step with the crown (d: 1 down, -1 up) or sideways
+  function turn(d) {
+    const next = PAGES[PAGES.indexOf(screen) + d];
+    if (PAGES.includes(screen) && next) show(next);
+  }
+  function aside(d) {
+    if (d < 0 && PAGES.includes(screen)) show('Controls');
+    if (d > 0 && screen === 'Controls') show(page);
+  }
+  const close = () => { if (ALERTS[screen]) show(under); };
+  function key(k) {
+    if (k === 'ArrowDown') turn(1);
+    else if (k === 'ArrowUp') turn(-1);
+    else if (k === 'ArrowLeft') aside(-1);
+    else if (k === 'ArrowRight') aside(1);
+    else if (k === 'Escape') close();
+    else return false;
+    return screen !== 'Start';
+  }
+  addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (key(e.key)) { e.preventDefault(); return; }
+    if (ALERTS[screen] && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); close(); }
+  });
+  for (const k in ALERTS) $(ALERTS[k].el).onclick = close;
+
+  // The mouse wheel is the crown: one page for one turn, the tail of a trackpad swipe does not count
+  let wheelAt = -1e9, sum = 0, stepped = -1e9;
+  function wheel(dx, dy, now) {
+    if (now - wheelAt > 160) { sum = 0; stepped = -1e9; }
+    wheelAt = now;
+    if (stepped > 0 && now - stepped < 600) return;
+    if (stepped > 0 && Math.abs(dy) < 80) return;
+    if (stepped > 0) { sum = 0; stepped = -1e9; }
+    const wide = Math.abs(dx) > Math.abs(dy);
+    sum += wide ? dx : dy;
+    if (Math.abs(sum) < 24) return;
+    stepped = now;
+    if (wide) aside(Math.sign(sum)); else turn(Math.sign(sum));
+  }
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const k = e.deltaMode ? 30 : 1;
+    wheel(e.deltaX * k, e.deltaY * k, performance.now());
+  }, { passive: false });
+
+  // The same wheel and keys over the rest of the page
+  window.crown = { wheel: (dx, dy) => wheel(dx, dy, performance.now()), key };
+
   $('#go').onclick = () => show('Workout');
 
   // «Пауза» / «Продовжити»
@@ -185,34 +344,45 @@ svg{display:block;flex:none}
   let drag = null;
   track.addEventListener('pointerdown', (e) => {
     if (e.button || e.target.closest('#stop')) return;
-    drag = { id: e.pointerId, x0: e.clientX, s0: x, on: false, h: [[e.clientX, e.timeStamp]] };
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, way: '', h: [] };
   });
   track.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;
-    if (!drag.on) {
-      if (Math.abs(e.clientX - drag.x0) < 6) return;
-      drag.on = true; drag.x0 = e.clientX;
-      cancelAnimationFrame(raf); raf = 0; drag.s0 = x;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.way) {
+      if (Math.hypot(dx, dy) < 6) return;
+      if (Math.abs(dy) > Math.abs(dx) && screen === 'Controls') { drag = null; return; }
+      drag.way = Math.abs(dy) > Math.abs(dx) ? 'y' : 'x';
+      const p = drag.way === 'y' ? down : side;
+      p.stop();
+      drag.x = e.clientX; drag.y = e.clientY; drag.s0 = p.pos;
       track.setPointerCapture(e.pointerId);
+      return;
     }
-    drag.h.push([e.clientX, e.timeStamp]);
+    const at = drag.way === 'y' ? e.clientY : e.clientX;
+    drag.h.push([at, e.timeStamp]);
     while (drag.h.length > 2 && e.timeStamp - drag.h[0][1] > 100) drag.h.shift();
-    const raw = drag.s0 + e.clientX - drag.x0;
-    const over = raw > 0 ? raw : raw < -W ? raw + W : 0;
-    x = over ? raw - over + over * W * 0.55 / (W + 0.55 * Math.abs(over)) : raw;
-    place();
+    if (drag.way === 'y') down.drag(drag.s0 + dy, -H * (PAGES.length - 1));
+    else side.drag(drag.s0 + dx, -W);
   });
   const drop = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag;
     drag = null;
-    if (!d.on) return;
+    if (!d.way) return;
     const a = d.h[0], b = d.h[d.h.length - 1];
-    const speed = e.timeStamp - b[1] < 80 && b[1] > a[1] ? (b[0] - a[0]) / (b[1] - a[1]) * 1000 : 0;
-    const rest = x + speed / 1000 * 0.99 / 0.01;
-    const name = rest > -W / 2 ? 'Controls' : 'Workout';
-    show(name, true);
-    to(at[name], speed);
+    const speed = b && e.timeStamp - b[1] < 80 && b[1] > a[1] ? (b[0] - a[0]) / (b[1] - a[1]) * 1000 : 0;
+    const throwTo = speed * (d.way === 'x' ? 0.099 : 0.25);
+    if (d.way === 'x') {
+      const left = side.pos + throwTo > -W / 2;
+      show(left ? 'Controls' : page, true);
+      side.to(left ? 0 : -W, speed);
+    } else {
+      const from = PAGES.indexOf(page);
+      const n = clamp(Math.round(-(down.pos + throwTo) / H), Math.max(0, from - 1), Math.min(PAGES.length - 1, from + 1));
+      show(PAGES[n], true);
+      down.to(-H * n, speed);
+    }
   };
   track.addEventListener('pointerup', drop);
   track.addEventListener('pointercancel', drop);
@@ -237,6 +407,24 @@ svg{display:block;flex:none}
   stop.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); hold(); } });
   stop.addEventListener('keyup', letGo);
   stop.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // The route: the walk round Парк Шевченка (rivne.js, © OpenStreetMap contributors), turned the way the person is
+  // heading; the person is 3,20 km along it, as on «Тренування». img/watch-map.webp is drawn for this very place,
+  // scale and turn: another route or another point of it needs a new picture.
+  {
+    const R = window.rivne, rad = Math.PI / 180;
+    const gone = R.walked(3200 % R.length), me = gone[gone.length - 1], ahead = R.loop[(gone.length - 1) % R.loop.length];
+    const flat = (p) => [(p[0] - me[0]) * Math.cos(me[1] * rad), p[1] - me[1]];
+    const f = flat(ahead), t = Math.atan2(f[0], f[1]);
+    const turned = (p) => { const [x, y] = flat(p); return [x * Math.cos(t) - y * Math.sin(t), -x * Math.sin(t) - y * Math.cos(t)]; };
+    const pts = R.loop.map(turned), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const box = { x: 22, y: 40, w: 160, h: 184 };
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const k = Math.min(box.w / (x1 - x0), box.h / (y1 - y0));
+    const on = (p) => [box.x + box.w / 2 + (p[0] - (x0 + x1) / 2) * k, box.y + box.h / 2 + (p[1] - (y0 + y1) / 2) * k].map((n) => n.toFixed(1)).join(' ');
+    for (const s of ['#way-edge', '#way']) $(s).setAttribute('d', 'M' + pts.map(on).join('L') + 'Z');
+    $('#me').setAttribute('transform', `translate(${on([0, 0])})`);
+  }
 
   show(location.hash.slice(1));
 </script>

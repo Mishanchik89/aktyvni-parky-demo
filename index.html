@@ -121,9 +121,12 @@
   .watch iframe { width: 208px; height: 248px; }
   .watch .status, .watch .cam, .watch .home { display: none; }
   .stage { display: grid; justify-items: center; gap: 28px; }
-  #pages { position: relative; z-index: 1; width: 260px; background: #d8dee1; visibility: hidden; }
+  #pages { position: relative; z-index: 1; grid-template-columns: none; grid-auto-flow: column; background: #d8dee1; visibility: hidden; }
+  #pages button { padding: 0 16px; }
   #pages.on { visibility: visible; }
-  body:not(.on-watch) #pages { display: none; }
+  body:not(.on-watch) #pages, body:not(.on-watch) #credit { display: none; }
+  #credit { margin-top: -16px; font-size: 12px; line-height: 16px; color: #53636b; text-decoration: none; visibility: hidden; }
+  #credit.on { visibility: visible; }
 
   .mbar { display: none; }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -160,6 +163,7 @@
     .iphone::before, .iphone::after, .status, .cam, .home { display: none; }
     .iphone .screen { border-radius: 0; }
     .on-watch main { padding: 32px 0; }
+    #pages button { padding: 0 8px; font-size: 12px; }
   }
 </style>
 </head>
@@ -209,7 +213,10 @@
   <div class="switch" id="pages" role="group" aria-label="Екрани тренування на годиннику">
     <button type="button" data-page="Controls">Керування</button>
     <button type="button" data-page="Workout">Тренування</button>
+    <button type="button" data-page="Zones">Зони пульсу</button>
+    <button type="button" data-page="Route">Маршрут</button>
   </div>
+  <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors</a>
   </div>
 </main>
 
@@ -224,7 +231,7 @@
     ['Тренування', [['L1Workout', 'Тренування'], ['L2ActivityType', 'Вибір активності'], ['L2HeartZones', 'Зони пульсу'], ['L2HeartMonitor', 'Пульсометр'], ['L2Countdown', 'Відлік'], ['Workout', 'Тренування триває'], ['L3Save', 'Збереження тренування'], ['L3SaveFeel', 'Самопочуття'], ['L3SaveCover', 'Фото обкладинки'], ['L3SaveDelete', 'Видалити тренування'], ['L3Training', 'Картка тренування']]],
     ['Профіль', [['L1Profile', 'Профіль'], ['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню'], ['L2Account', 'Видалення облікового запису']]],
   ];
-  const WATCH = [['', [['Start', 'Початок'], ['Workout', 'Тренування'], ['Controls', 'Керування']]]];
+  const WATCH = [['', [['Start', 'Початок'], ['Workout', 'Тренування'], ['Zones', 'Зони пульсу'], ['Route', 'Маршрут'], ['Controls', 'Керування'], ['Slow', 'Сповільніться'], ['Km', 'Кілометр'], ['OffRoute', 'Поверніться на маршрут']]]];
   const MODES = { flow: { groups: PHONE, first: 'L1Home' }, watch: { groups: WATCH, first: 'Start' } };
 
   // Entries of the list that are another state of a screen: [screen, the query that opens it]
@@ -288,6 +295,7 @@
     for (const b of all('[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
     for (const b of all('[data-page]')) b.setAttribute('aria-pressed', String(b.dataset.page === screen));
     $('#pages').classList.toggle('on', mode === 'watch' && screen !== 'Start');
+    $('#credit').classList.toggle('on', mode === 'watch' && screen === 'Route');
     for (const b of all('.scr')) {
       if (b.dataset.scr === screen) {
         b.setAttribute('aria-current', 'page');
@@ -331,8 +339,44 @@
 
   // Taps inside the device move between screens; the panel follows.
   addEventListener('message', (e) => {
-    if (e.source !== app.contentWindow || mode !== 'watch' || !e.data || !has('watch', e.data.watch)) return;
-    if (e.data.watch !== screen) { screen = e.data.watch; sync(); }
+    if (e.source !== app.contentWindow || mode !== 'watch' || !e.data) return;
+    if (BUZZ[e.data.buzz]) buzz(BUZZ[e.data.buzz]);
+    if (has('watch', e.data.watch) && e.data.watch !== screen) { screen = e.data.watch; sync(); }
+  });
+
+  // The watch vibrates: three rhythms, [on, off, on, …] in milliseconds. The watch on the page moves along with it.
+  const BUZZ = { pulse: [120, 90, 120, 90, 120], km: [450], route: [90, 70, 90, 320, 90, 70, 90] };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  function buzz(beat) {
+    if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(beat);
+    if (still.matches) return;
+    const whole = beat.reduce((s, ms) => s + ms, 0);
+    const frames = [{ transform: 'none', offset: 0 }];
+    let at = 0;
+    beat.forEach((ms, i) => {
+      if (i % 2 === 0) {
+        const n = Math.max(2, Math.round(ms / 30));
+        for (let j = 1; j < n; j++) frames.push({ transform: `translateX(${j % 2 ? 2 : -2}px) rotate(${j % 2 ? 0.5 : -0.5}deg)`, offset: (at + ms * j / n) / whole });
+        frames.push({ transform: 'none', offset: Math.min(1, (at + ms) / whole) });
+      }
+      at += ms;
+    });
+    fit.animate(frames, { duration: whole });
+  }
+
+  // The wheel and the arrow keys turn the crown anywhere on the page with the watch
+  const crown = () => { try { return mode === 'watch' ? app.contentWindow.crown : null; } catch (e) { return null; } };
+  $('main').addEventListener('wheel', (e) => {
+    const c = crown();
+    if (!c || e.ctrlKey || screen === 'Start' || phone.matches) return;
+    e.preventDefault();
+    const k = e.deltaMode ? 30 : 1;
+    c.wheel(e.deltaX * k, e.deltaY * k);
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const c = crown();
+    if (!c || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('select')) return;
+    if (c.key(e.key)) e.preventDefault();
   });
   app.addEventListener('load', () => {
     let file = '';
