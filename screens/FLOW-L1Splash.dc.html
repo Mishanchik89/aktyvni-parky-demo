@@ -18,9 +18,6 @@ a{color:#0b627c}a:hover{color:#084b5f}
 .fl-press:active{transform:scale(0.96);transition:transform 60ms ease-out}
 .fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
 .fl-glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.9),inset 0 0 0 0.5px rgba(15,28,34,0.08),0 10px 30px rgba(15,28,34,0.14)}
-.fl-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:26px;color:#53636b;text-decoration:none;font-size:10px;line-height:13px;font-weight:600;letter-spacing:0}
-.fl-tab:hover{color:#0f1c22}
-.fl-tab-on,.fl-tab-on:hover{background:rgba(11,98,124,0.10);color:#0b627c}
 .fl-bar{background:rgba(237,241,242,0.8);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 0.5px 0 rgba(15,28,34,0.12)}
 .fl-ib{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#0f1c22;text-decoration:none}
 .fl-ib:hover{color:#0f1c22;background:rgba(15,28,34,0.05)}
@@ -28,7 +25,8 @@ a{color:#0b627c}a:hover{color:#084b5f}
 .fl-scroll::-webkit-scrollbar{display:none}
 .fl-h2{margin:0;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-0.018em}
 .fl-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 10px}
-.fl-more{font-size:17px;line-height:22px;font-weight:500;text-decoration:none;letter-spacing:-0.008em}
+.fl-more{position:relative;font-size:17px;line-height:22px;font-weight:500;text-decoration:none;letter-spacing:-0.008em}
+.fl-more::after{content:"";position:absolute;inset:-11px -8px}
 .fl-card{background:#ffffff;border-radius:22px}
 .fl-cta{height:50px;border-radius:25px;background:#0b627c;color:#ffffff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:600;text-decoration:none;letter-spacing:-0.008em}
 .fl-cta:hover{color:#ffffff;background:#084b5f}
@@ -39,13 +37,15 @@ a.fl-row:hover{background:rgba(15,28,34,0.03);color:#0f1c22}
 .fl-row-plain+.fl-row-plain::before{left:16px}
 .fl-dot{width:34px;height:34px;border-radius:17px;background:#e1eef2;color:#0b627c;display:flex;align-items:center;justify-content:center}
 .fl-chev{color:#a3b0b6;display:flex}
-.fl-sw{width:51px;height:31px;border-radius:16px;border:0;padding:0;background:#d5dcdf;position:relative;cursor:pointer;transition:background-color 200ms ease;flex:none}
-.fl-sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.15),0 1px 1px rgba(15,28,34,0.16);transition:transform 320ms cubic-bezier(0.34,1.36,0.64,1)}
+.fl-sw{width:51px;height:31px;border-radius:16px;border:0;padding:0;background:#7d8b92;position:relative;cursor:pointer;transition:background-color 200ms ease;flex:none}
+.fl-sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.15),0 1px 1px rgba(15,28,34,0.16);transition:transform 320ms cubic-bezier(0.2,0.8,0.2,1)}
+.fl-sw::before{content:"";position:absolute;inset:-9px}
 .fl-sw-on{background:#0b627c}
 .fl-sw-on::after{transform:translateX(20px)}
 .fl-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:999px;background:rgba(15,28,34,0.07)}
-.fl-seg-lens{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.12),0 0 0 0.5px rgba(15,28,34,0.05);transition:transform 420ms cubic-bezier(0.32,1.25,0.5,1)}
+.fl-seg-lens{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.12),0 0 0 0.5px rgba(15,28,34,0.05);transition:transform 420ms cubic-bezier(0.2,0.8,0.2,1)}
 .fl-seg-btn{position:relative;z-index:1;height:36px;border:0;padding:0 6px;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.004em;color:#53636b;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:color 200ms ease}
+.fl-seg-btn::after{content:"";position:absolute;inset:-4px 0}
 .fl-seg-btn[aria-pressed=true]{color:#0f1c22}
 .fl-lens-0{transform:translateX(0)}
 .fl-lens-1{transform:translateX(100%)}
@@ -72,5 +72,6 @@ class Component extends DCLogic {
 }
 </script>
 <script src="dc-lite.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>

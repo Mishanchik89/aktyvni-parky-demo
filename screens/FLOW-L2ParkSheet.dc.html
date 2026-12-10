@@ -19,8 +19,9 @@ a{color:#0b627c}a:hover{color:#084b5f}
 .fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
 .fl-glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.9),inset 0 0 0 0.5px rgba(15,28,34,0.08),0 10px 30px rgba(15,28,34,0.14)}
 .fl-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:999px;background:rgba(15,28,34,0.07)}
-.fl-seg-lens{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.12),0 0 0 0.5px rgba(15,28,34,0.05);transition:transform 420ms cubic-bezier(0.32,1.25,0.5,1)}
+.fl-seg-lens{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#ffffff;box-shadow:0 3px 8px rgba(15,28,34,0.12),0 0 0 0.5px rgba(15,28,34,0.05);transition:transform 420ms cubic-bezier(0.2,0.8,0.2,1)}
 .fl-seg-btn{position:relative;z-index:1;height:36px;border:0;padding:0 6px;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.004em;color:#53636b;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:color 200ms ease}
+.fl-seg-btn::after{content:"";position:absolute;inset:-4px 0}
 .fl-seg-btn[aria-pressed=true]{color:#0f1c22}
 .fl-lens-0{transform:translateX(0)}
 .fl-lens-1{transform:translateX(100%)}
@@ -40,10 +41,11 @@ a{color:#0b627c}a:hover{color:#084b5f}
 .fl-pin{position:absolute;width:44px;height:52px}
 .fl-pin-tail{position:absolute;left:50%;top:30px;width:12px;height:12px;margin-left:-6px;background:#0b627c;transform:rotate(45deg);border-radius:0 0 3px 0}
 .fl-pin-head{position:absolute;left:4px;top:0;width:36px;height:36px;border-radius:999px;background:#ffffff;color:#0b627c;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #0b627c,0 4px 10px rgba(15,28,34,0.22)}
-.fl-pill{height:34px;padding:0 12px;border-radius:17px;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;text-decoration:none}
+.fl-pill{position:relative;height:36px;padding:0 12px;border-radius:18px;display:inline-flex;align-items:center;gap:5px;font-size:15px;letter-spacing:-0.004em;font-weight:600;text-decoration:none}
+.fl-pill::after{content:"";position:absolute;inset:-4px 0}
 .fl-pill-lake,.fl-pill-lake:hover{background:#0b627c;color:#ffffff}
 .fl-pill-tint,.fl-pill-tint:hover{background:#e1eef2;color:#0b627c}
-.f2-dim{position:absolute;inset:0;z-index:30;display:block;background:rgba(8,24,30,0.42)}
+.f2-dim{position:absolute;inset:0;z-index:30;display:block;background:transparent}
 .f2-sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;box-sizing:border-box;background:#ffffff;border-radius:28px 28px 0 0;box-shadow:0 -0.5px 0 rgba(15,28,34,0.08),0 -12px 40px rgba(15,28,34,0.18);will-change:transform}
 .f2-drag{touch-action:none;cursor:grab}
 .f2-grab{display:block;height:26px;position:relative}
@@ -68,7 +70,7 @@ a{color:#0b627c}a:hover{color:#084b5f}
 <g stroke="#f7f9f5" stroke-width="3" fill="none" stroke-linecap="round"><path d="M150 360 C130 330 128 270 156 240 C190 208 266 212 294 252 C318 290 300 346 254 366 C218 380 180 380 150 360Z"/><path d="M104 420 C130 400 140 380 150 360"/><path d="M294 252 C316 232 330 230 336 236"/></g></svg>
   <div class="fl-layer"><a href="FLOW-L2ParkSheet.dc.html" aria-label="Майданчик з флорболу" class="fl-pin" style="left: 52px; top: 150px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="ДП «Спортивний комплекс" class="fl-pin" style="left: 262px; top: 128px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="Маріїнський парк" class="fl-pin" style="left: 128px; top: 300px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="Куренівський парк" class="fl-pin" style="left: 304px; top: 262px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="Спортивно-оздоровчий клуб" class="fl-pin" style="left: 70px; top: 430px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="м. Київ, проспект Академіка" class="fl-pin" style="left: 236px; top: 372px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a><a href="FLOW-L2ParkSheet.dc.html" aria-label="Мій парк (проспект Володимира" class="fl-pin" style="left: 318px; top: 520px"><span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span></a></div>
   <span role="img" aria-label="Ви тут" style="position: absolute; left: 176px; top: 476px; width: 40px; height: 40px; border-radius: 999px; background: rgba(11,98,124,0.18); display: flex; align-items: center; justify-content: center"><span style="width: 16px; height: 16px; border-radius: 999px; background: #0b627c; box-shadow: 0 0 0 3px #ffffff, 0 2px 6px rgba(15,28,34,0.3)"></span></span>
-  <div style="position: absolute; left: 16px; right: 16px; top: 56px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; align-items: center; z-index: 12"><a href="FLOW-L2Bookmarks.dc.html" aria-label="Обрані маршрути" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0b627c"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"/></svg></a><div class="fl-glass" style="border-radius: 22px"><div class="fl-seg fl-seg-lake" role="group" aria-label="Вигляд"><span class="fl-seg-lens fl-lens-0" style="width: calc((100% - 8px) / 2)"></span><button type="button" class="fl-seg-btn" aria-pressed="true" style="height: 36px; font-size: 15px">Мапа</button><button type="button" class="fl-seg-btn" aria-pressed="false" style="height: 36px; font-size: 15px">Список</button></div></div><a href="FLOW-L2Search.dc.html" aria-label="Пошук адреси" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0b627c"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></a></div>
+  <div style="position: absolute; left: 16px; right: 16px; top: 56px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; align-items: center; z-index: 12"><a href="FLOW-L2Bookmarks.dc.html" aria-label="Обрані маршрути" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0b627c"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"/></svg></a><div class="fl-glass" style="border-radius: 22px"><div class="fl-seg fl-seg-lake" role="group" aria-label="Вигляд"><span class="fl-seg-lens fl-lens-0" style="width: calc((100% - 8px) / 2)"></span><button type="button" class="fl-seg-btn" aria-pressed="true" style="height: 36px; font-size: 15px">Мапа</button><button type="button" class="fl-seg-btn" aria-pressed="false" style="height: 36px; font-size: 15px">Каталог</button></div></div><a href="FLOW-L2Search.dc.html" aria-label="Пошук адреси" class="fl-glass fl-press" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0b627c"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></a></div>
 </div>
   </div>
   <a href="FLOW-L1Map.dc.html" aria-label="Закрити" class="f2-dim" ref="{{ dimRef }}"></a>
@@ -158,7 +160,7 @@ class Component extends DCLogic {
   componentDidMount() {
     if (this.reducedMotion()) return;
     this.sy.set(this.H);
-    this.sy.to(0, { damping: 0.86, response: 0.42 });
+    this.sy.to(0, { damping: 1, response: 0.42 });
   }
   componentWillUnmount() {
     (this._springs || []).forEach((s) => s.stop());
@@ -208,5 +210,6 @@ class Component extends DCLogic {
 }
 </script>
 <script src="dc-lite.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>

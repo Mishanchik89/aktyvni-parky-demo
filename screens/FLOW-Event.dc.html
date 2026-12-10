@@ -16,17 +16,15 @@ body{margin:0}
 a{color:#0b627c}a:hover{color:#084b5f}
 .fl-press{transition:transform 140ms ease-out}
 .fl-press:active{transform:scale(0.96);transition:transform 60ms ease-out}
-.fl-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:26px;color:#53636b;text-decoration:none;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.01em}
-.fl-tab:hover{color:#0f1c22}
-.fl-tab-on,.fl-tab-on:hover{background:rgba(11,98,124,0.10);color:#0b627c}
 .fl-root :focus-visible{outline:2px solid #0b627c;outline-offset:2px}
 .fl-glass{background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.9),inset 0 0 0 0.5px rgba(15,28,34,0.08),0 10px 30px rgba(15,28,34,0.14)}
 @media (prefers-reduced-motion: reduce){.fl-press,.fl-press:active{transition:none;transform:none}}
 @media (prefers-reduced-transparency: reduce){.fl-glass{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
-.flev-cta{width:100%;height:52px;border:0;border-radius:26px;background:#0b627c;color:#ffffff;font-family:inherit;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em;cursor:pointer}
-.flev-sec{width:100%;height:48px;border:0;border-radius:24px;background:#edf1f2;color:#0b627c;font-family:inherit;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em;cursor:pointer}
-.flev-undo{height:36px;padding:0 4px;border:0;background:transparent;color:#53636b;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.flev-cta{width:100%;height:50px;border:0;border-radius:25px;background:#0b627c;color:#ffffff;font-family:inherit;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em;cursor:pointer}
+.flev-sec{width:100%;height:50px;border:0;border-radius:25px;background:#e1eef2;color:#0b627c;font-family:inherit;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em;cursor:pointer}
+.flev-undo::after{content:"";position:absolute;inset:-4px}
+.flev-undo{position:relative;height:36px;padding:0 8px;border:0;background:transparent;color:#53636b;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
 .flev-undo:hover{color:#0f1c22}
 </style>
 </helmet>
@@ -43,31 +41,24 @@ a{color:#0b627c}a:hover{color:#084b5f}
       <div style="display: flex; align-items: center; gap: 14px">
         <span aria-hidden="true" style="width: 56px; height: 56px; flex: none; border-radius: 18px; background: #0b627c; color: #ffffff; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center">Л</span>
         <div>
-          <div style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.016em">Клуб «Липа»</div>
+          <div style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.022em">Клуб «Липа»</div>
           <div style="font-size: 15px; line-height: 20px; color: #53636b">Скандинавська ходьба, 34 учасники</div>
         </div>
       </div>
-      <sc-if value="{{ closed }}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 10px">
-          <button class="flev-cta fl-press" onClick="{{ reopen }}">Відкрити заняття знову</button>
-          <a href="FLOW-Club.dc.html" style="align-self: center; padding: 8px; font-size: 15px; font-weight: 600; text-decoration: none">Перейти на сторінку клубу</a>
-          <p style="margin: 8px 0 0; font-size: 13px; line-height: 18px; color: #53636b; letter-spacing: 0.006em; text-align: center">Панель заняття закривається жестом донизу і повертається тим самим шляхом.</p>
-        </div>
-      </sc-if>
     </div>
   </div>
-  <div ref="{{ scrimRef }}" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(15,28,34,0.36); pointer-events: none"></div>
+  <div ref="{{ scrimRef }}" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(8,24,30,0.42); pointer-events: none"></div>
 
   <section ref="{{ sheetRef }}" role="dialog" aria-label="Заняття клубу" style="position: absolute; left: 0; right: 0; top: 194px; height: 790px; box-sizing: border-box; background: #ffffff; border-radius: 28px 28px 0 0; box-shadow: 0 -12px 40px rgba(15,28,34,0.2); touch-action: none; user-select: none; -webkit-user-select: none; transform: translate3d(0,0,0)">
     <span aria-hidden="true" style="display: block; width: 36px; height: 5px; margin: 8px auto 0; border-radius: 3px; background: #c4ccd0"></span>
     <div style="padding: 6px 16px 0 20px; display: flex; justify-content: space-between; align-items: center">
       <span style="font-size: 15px; line-height: 20px; font-weight: 600; color: #0b627c; letter-spacing: -0.004em">Клуб «Липа»</span>
-      <button aria-label="Закрити" onClick="{{ close }}" style="width: 36px; height: 36px; border: 0; border-radius: 999px; background: #edf1f2; color: #53636b; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+      <button aria-label="Закрити" onClick="{{ close }}" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: #edf1f2; color: #53636b; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
     </div>
     <div style="padding: 4px 20px 0; display: flex; flex-direction: column">
-      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.016em">Скандинавська ходьба</h1>
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.022em">Скандинавська ходьба</h1>
 
-      <div style="margin-top: 16px; background: #edf1f2; border-radius: 24px; padding: 4px 0">
+      <div style="margin-top: 16px; background: #edf1f2; border-radius: 22px; padding: 4px 0">
         <div style="display: flex; gap: 14px; padding: 11px 16px; align-items: flex-start"><span style="color: #0b627c; display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"></path></svg></span><span><span style="display: block; font-size: 17px; line-height: 22px">Сьогодні, середа 25 листопада</span><span style="display: block; font-size: 15px; line-height: 20px; color: #53636b; font-variant-numeric: tabular-nums">08:00–09:30</span></span></div>
         <div style="display: flex; gap: 14px; padding: 11px 16px; align-items: flex-start"><span style="color: #0b627c; display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"></path></svg></span><span><span style="display: block; font-size: 17px; line-height: 22px">Гідропарк, головний вхід</span><span style="display: block; font-size: 15px; line-height: 20px; color: #53636b">Коло навколо озера, 4,8 км</span></span></div>
         <div style="display: flex; gap: 14px; padding: 11px 16px; align-items: flex-start"><span style="color: #0b627c; display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"></path></svg></span><span><span style="display: block; font-size: 17px; line-height: 22px">Тренерка Ірина Мельник</span><span style="display: block; font-size: 15px; line-height: 20px; color: #53636b">Палиці видасть на місці</span></span></div>
@@ -79,12 +70,12 @@ a{color:#0b627c}a:hover{color:#084b5f}
       </div>
     </div>
 
-    <div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; flex-direction: column; gap: 10px">
+    <div style="position: absolute; left: 20px; right: 20px; bottom: 174px; display: flex; flex-direction: column; gap: 10px">
       <sc-if value="{{ notJoined }}" hint-placeholder-val="{{ true }}">
         <button class="flev-cta fl-press" onClick="{{ join }}">Записатися</button>
       </sc-if>
       <sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
-        <div role="status" style="min-height: 52px; box-sizing: border-box; padding: 6px 8px 6px 16px; border-radius: 26px; background: #e1eef2; display: flex; align-items: center; gap: 8px">
+        <div role="status" style="min-height: 50px; box-sizing: border-box; padding: 6px 8px 6px 16px; border-radius: 25px; background: #e1eef2; display: flex; align-items: center; gap: 8px">
           <span style="color: #0b627c; display: flex"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></span>
           <span style="flex: 1; font-size: 15px; line-height: 20px"><strong style="font-weight: 600; color: #0b627c">Ви записані.</strong> Нагадаємо о 07:00.</span>
           <button class="flev-undo" onClick="{{ unjoin }}">Скасувати</button>
@@ -206,6 +197,7 @@ class Component extends DCLogic {
       this.bgEl.style.borderRadius = (28 * (1 - p)).toFixed(1) + 'px';
     }
     if (this.scrimEl) this.scrimEl.style.opacity = String(1 - p);
+    if (done && y >= this.H - 1) { location.replace('FLOW-Club.dc.html'); return; }
     if (done) {
       const closed = y >= this.H - 1;
       if (closed !== this.st('closed', false)) this.setState({ closed: closed });
@@ -269,5 +261,6 @@ class Component extends DCLogic {
 }
 </script>
 <script src="dc-lite.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>

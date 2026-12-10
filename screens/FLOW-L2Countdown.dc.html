@@ -27,10 +27,10 @@ a{color:#0b627c}a:hover{color:#084b5f}
 @keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes f2-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
-@keyframes f2-pa{0%{opacity:0;transform:scale(0.6)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
-@keyframes f2-pb{0%{opacity:0;transform:scale(0.6)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
-.f2-pa{animation:f2-pa 520ms cubic-bezier(0.3,1.2,0.5,1) both}
-.f2-pb{animation:f2-pb 520ms cubic-bezier(0.3,1.2,0.5,1) both}
+@keyframes f2-pa{0%{opacity:0;transform:scale(0.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes f2-pb{0%{opacity:0;transform:scale(0.8)}100%{opacity:1;transform:scale(1)}}
+.f2-pa{animation:f2-pa 520ms cubic-bezier(0.2,0.8,0.2,1) both}
+.f2-pb{animation:f2-pb 520ms cubic-bezier(0.2,0.8,0.2,1) both}
 .f2-digit{font-size:200px;line-height:200px;font-weight:800;letter-spacing:-0.04em}
 .f2-go{font-size:76px;line-height:84px;font-weight:800;letter-spacing:-0.035em}
 @media (prefers-reduced-motion: reduce){.f2-pa,.f2-pb{animation:none}}
@@ -52,7 +52,7 @@ class Component extends DCLogic {
   }
   run(k) {
     this.setState({ k: k, n: this.st('n', 0) + 1 });
-    this.t = setTimeout(() => this.run(k === 3 ? 0 : k + 1), k === 3 ? 1600 : 1000);
+    this.t = setTimeout(() => (k === 3 ? location.replace('FLOW-Workout.dc.html') : this.run(k + 1)), k === 3 ? 1200 : 1000);
   }
   renderVals() {
     const k = this.st('k', 0), n = this.st('n', 0);
@@ -64,5 +64,6 @@ class Component extends DCLogic {
 }
 </script>
 <script src="dc-lite.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>

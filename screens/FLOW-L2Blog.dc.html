@@ -30,14 +30,14 @@ a{color:#0b627c}a:hover{color:#084b5f}
 @media (prefers-reduced-transparency: reduce){.fl-glass,.fl-bar{background:#ffffff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast: more){.fl-glass{background:#ffffff;box-shadow:inset 0 0 0 1px #0f1c22}}
 .f2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.f2-field{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:14px;background:#ffffff;color:#53636b;box-sizing:border-box}
+.f2-field{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border-radius:16px;background:#ffffff;color:#53636b;box-sizing:border-box}
 .f2-field input{flex:1;min-width:0;height:40px;border:0;background:transparent;color:#0f1c22;font-family:inherit;font-size:17px;letter-spacing:-0.008em;outline-offset:4px}
-.f2-field input::placeholder{color:#7d8b92;opacity:1}
+.f2-field input::placeholder{color:#53636b;opacity:1}
 @keyframes f2-in{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:none}}
 @keyframes f2-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes f2-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.f2-in,.f2-up,.f2-fadein{animation:none}}
-.f2-post{display:block;border-radius:24px;overflow:hidden;background:#ffffff;color:#0f1c22;text-decoration:none}
+.f2-post{display:block;border-radius:22px;overflow:hidden;background:#ffffff;color:#0f1c22;text-decoration:none}
 .f2-post:hover{color:#0f1c22}
 .f2-post+.f2-post{margin-top:12px}
 .f2-post img{display:block;width:100%;height:190px;object-fit:cover}
@@ -45,7 +45,7 @@ a{color:#0b627c}a:hover{color:#084b5f}
 </style>
 </helmet>
 <div class="fl-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #edf1f2; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
-  <div class="fl-scroll" style="padding: 118px 16px 40px">
+  <div class="fl-scroll" style="padding: 118px 16px 112px">
     <label class="f2-field"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span class="f2-sr">Пошук блогу</span><input type="search" placeholder="Пошук блогу"></label>
     <div style="margin-top: 14px"><a href="#" class="f2-post fl-press"><img src="img/ap-listen.jpg" alt="" width="358" height="190"><span class="f2-post-t">Чим небезпечний Оземпік?</span></a><a href="#" class="f2-post fl-press"><img src="img/ap-vid1.jpg" alt="" width="358" height="190"><span class="f2-post-t">Що ламає боксерів?</span></a><a href="#" class="f2-post fl-press"><img src="img/ap-vid2.jpg" alt="" width="358" height="190"><span class="f2-post-t">Підкорила Еверест із ковідом</span></a><a href="#" class="f2-post fl-press"><img src="img/ap-vid3.jpg" alt="" width="358" height="190"><span class="f2-post-t">Вся правда про СЗЧ</span></a><a href="#" class="f2-post fl-press"><img src="img/ap-trainer.jpg" alt="" width="358" height="190"><span class="f2-post-t">Сучасні баскетболісти слабкі?</span></a></div>
   </div>
@@ -60,5 +60,6 @@ class Component extends DCLogic {
 }
 </script>
 <script src="dc-lite.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>
