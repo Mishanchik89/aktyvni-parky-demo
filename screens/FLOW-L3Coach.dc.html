@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: профіль тренера</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="fl-root k-page">
+<div class="fl-scroll" style="padding: 106px 16px 40px">
+<div style="position: relative; height: 192px"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 8px; height: 124px; border-radius: 22px; overflow: hidden; background: radial-gradient(90% 140% at 15% 0%, #137f9c 0%, #0b627c 55%, #084b5f 100%)"><span style="position: absolute; right: -34px; top: -40px; width: 150px; height: 150px; border-radius: 75px; background: rgba(255,255,255,0.08)"></span><span style="position: absolute; left: -26px; bottom: -60px; width: 120px; height: 120px; border-radius: 60px; background: rgba(255,255,255,0.08)"></span></div><span aria-hidden="true" style="position: absolute; left: 50%; top: 72px; margin-left: -58px; width: 116px; height: 116px; border-radius: 58px; background: #e1eef2; color: #0b627c; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; box-shadow: 0 0 0 4px #edf1f2, 0 10px 24px rgba(15,28,34,0.18)">І</span></div>
+    <div style="margin-top: 6px; text-align: center"><h2 class="k-h2">Ірина Мельник</h2><p class="k-sub" style="margin-top: 2px">Тренер</p></div>
+    <h2 class="k-h3" style="margin: 24px 4px 10px">Клуби</h2>
+    <div class="k-card"><a href="FLOW-Club.dc.html" class="k-row ico"><span class="k-dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-users-three"/></svg></span><span>Клуб «Липа»<small>Скандинавська ходьба, 34 учасники</small></span><span class="k-chev"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-caret-right"/></svg></span></a></div>
+    <h2 class="k-h3" style="margin: 24px 4px 10px">Найближчі заходи</h2>
+    <div class="k-card"><a href="FLOW-Event.dc.html" class="k-row ico"><span class="k-dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-calendar-blank"/></svg></span><span>Скандинавська ходьба<small>Сьогодні, середа 25 листопада, 08:00–09:30</small></span><span class="k-chev"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-caret-right"/></svg></span></a></div>
+  </div>
+  <header class="fl-bar"><a href="{{ back }}" aria-label="Назад" class="fl-ib"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-caret-left"/></svg></a><h1>Профіль</h1><div style="display: flex; justify-content: flex-end"></div></header>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  renderVals() {
+    const from = (document.referrer.match(/FLOW-(Event|Club)\./) || [])[1];
+    return { back: from ? `FLOW-${from}.dc.html` : 'FLOW-L3Park.dc.html?park=' + (kit.param('park') || 'hidropark') };
+  }
+}
+</script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

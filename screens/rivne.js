@@ -45,6 +45,8 @@ window.rivne = (() => {
   }
   const km = (m, digits) => (m / 1000).toFixed(digits).replace('.', ',') + '\u00a0км';
   return {
+    // Directions open in the maps of the viewer's phone
+    way: (at) => `https://www.google.com/maps/dir/?api=1&destination=${at[1]},${at[0]}`,
     parks, loop: ring, length, places, here, walked, km,
     park: () => parks.find((p) => p.id === new URLSearchParams(location.search).get('park')) || parks[0],
     near: () => parks.map((p) => Object.assign({ km: km(metres(here, p.at), 2), m: metres(here, p.at) }, p)).sort((a, b) => a.m - b.m),

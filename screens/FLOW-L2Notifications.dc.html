@@ -123,13 +123,14 @@ class Component extends DCLogic {
     const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
     const IN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
     const say = (d) => `${d.getDate()} ${IN[d.getMonth()]}`;
+    const asked = kit.load('ap-asked'); // the club applied to last
     const list = [
-      { day: 'Сьогодні', type: 'good', title: 'Вас прийнято в клуб', text: `Ласкаво просимо до клубу «Липа»! Найближче тренування: ${say(day(1))} о 08:00.`, time: '5 хв тому', go: 'Club', fresh: true },
+      { day: 'Сьогодні', type: 'good', title: 'Вас прийнято в клуб', text: asked ? `Ласкаво просимо до клубу «${asked.name}»!` : `Ласкаво просимо до клубу «Липа»! Найближче тренування: ${say(day(1))} о 08:00.`, time: '5 хв тому', href: (asked ? asked.href : 'FLOW-Club.dc.html') + (asked && asked.href.includes('?') ? '&in=1' : '?in=1'), fresh: true },
       { day: 'Сьогодні', type: 'bell', title: 'Завтра: Скандинавська ходьба', text: `${say(day(1))} о 08:00, Гідропарк, головний вхід.`, time: 'о 08:00', go: 'Event', fresh: true },
-      { day: 'Вчора', type: 'warn', title: 'Зміни в заході «Бокс»', text: 'Тепер: 19:00. Було: 17:00.', time: 'о 18:05', go: 'L2Events', fresh: true },
+      { day: 'Вчора', type: 'warn', title: 'Зміни в заході «Бокс»', text: 'Тепер: 19:00. Було: 17:00.', time: 'о 18:05', href: 'FLOW-Event.dc.html?e=box', fresh: true },
       { day: 'Вчора', type: 'stop', title: 'Пароль змінено', text: `Пароль вашого облікового запису змінено ${say(day(-1))} о 14:20. Якщо це були не ви, відновіть пароль і напишіть у підтримку`, time: 'о 14:20' },
       { day: 'Вчора', type: 'logo', title: 'Реєстрація на забіг відкрита', time: 'о 12:00' },
-      { day: 'Вчора', type: 'info', title: 'Новини: Чим небезпечний Оземпік?', time: 'о 10:30', go: 'L2Blog' },
+      { day: 'Вчора', type: 'info', title: 'Новини: Чим небезпечний Оземпік?', time: 'о 10:30', go: 'L3Post' },
     ];
     // Real ones from the live app, seen on 1 December 2026 («160 д. тому» and so on), in the new wording
     const camp = 'Мультиспортивні дитячі табори акТИвні Рівненська обл.';
@@ -158,7 +159,7 @@ class Component extends DCLogic {
       groups[groups.length - 1].items.push({
         id: n.id, title: n.title, text: n.text, time: n.time, kind, dot, icon, logo: !icon, fresh: n.unread,
         ttl: n.unread ? 'nt-ttl new' : 'nt-ttl', txt: more.includes(n.id) ? 'nt-txt all' : 'nt-txt',
-        open: () => { this.setState({ read: keep([n.id]), more: more.concat(n.id) }); if (n.go) kit.go(n.go); },
+        open: () => { this.setState({ read: keep([n.id]), more: more.concat(n.id) }); if (n.href) location.href = n.href; else if (n.go) kit.go(n.go); },
       });
     }
     const unread = all.filter((n) => n.unread);

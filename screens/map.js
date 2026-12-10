@@ -6,7 +6,7 @@ window.apMap = (() => {
   const box = document.querySelector('[data-map]');
   const none = { run() {} };
   if (!box) return none;
-  const mode = box.dataset.map; // parks | park | route | here | run | club
+  const mode = box.dataset.map; // parks | park | route | here | run | club | track
   const root = document.documentElement;
   const LAKE = '#0b627c';
   const BOUNDS = [[26.08, 50.55], [26.42, 50.69]];
@@ -130,8 +130,11 @@ window.apMap = (() => {
   // Where the map of parks was left, so that the sheets open over the same place
   function camera() {
     const R = rivne;
-    if (mode === 'park') return { center: R.park().at, zoom: 14.2 };
-    if (mode === 'route') return { bounds: around(R.loop), fitBoundsOptions: { padding: { top: 120, bottom: 420, left: 36, right: 36 } } };
+    const small = 'small' in box.dataset; // a map in a card, not behind a sheet
+    if (mode === 'park') return { center: R.park().at, zoom: small ? 13.4 : 14.2 };
+    if (mode === 'route') return { bounds: around(R.loop), fitBoundsOptions: { padding: small ? 34 : { top: 120, bottom: 420, left: 36, right: 36 } } };
+    if (mode === 'track') return { bounds: around(R.walked(+box.dataset.m)), fitBoundsOptions: { padding: 44, maxZoom: 17 } };
+    if (mode === 'club' && small) return { center: [26.2406, 50.6120], zoom: 12.6 };
     if (mode === 'club') return { center: [26.2435, 50.6072], zoom: 12.1 };
     if (mode === 'here') return { center: R.loop[0], zoom: 15.6 };
     if (mode === 'run') return { center: R.loop[0], zoom: 17 };
@@ -198,6 +201,13 @@ window.apMap = (() => {
     if (mode === 'here') marker(el('map-me', '', '', 'Ви тут'), R.loop[0]);
     if (mode === 'club') marker(el('map-dot'), CLUB);
     if (mode === 'run') ready.run();
+    if (mode === 'track') {
+      const way = R.walked(+box.dataset.m);
+      map.addSource('track', { type: 'geojson', data: line(way) });
+      map.addLayer({ id: 'track-edge', type: 'line', source: 'track', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 8 } });
+      map.addLayer({ id: 'track', type: 'line', source: 'track', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': LAKE, 'line-width': 5 } });
+      marker(el('map-dot'), way[way.length - 1]);
+    }
     if (mode === 'parks') {
       map.on('moveend', () => { const c = map.getCenter(); try { sessionStorage.setItem('ap-map', JSON.stringify({ center: [c.lng, c.lat], zoom: map.getZoom() })); } catch (e) {} });
     }

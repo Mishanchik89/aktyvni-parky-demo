@@ -37,13 +37,26 @@ window.apClubs = (() => {
     try { return Object.assign({}, EMPTY, JSON.parse(sessionStorage.getItem(KEY))); } catch (e) { return Object.assign({}, EMPTY); }
   };
   const set = (f) => { try { sessionStorage.setItem(KEY, JSON.stringify(f)); } catch (e) {} };
+  list.forEach((c, i) => { c.href = `FLOW-Club.dc.html?club=${i}`; });
   const way = new URLSearchParams(location.search);
+  // The club of the screen «Клуб»: from the catalogue, the organiser of the «Бокс» event or the sample «Липа»
+  const club = list[way.get('club')] || (way.get('club') === 'total' ? { name: 'Total Combat [52]', type: '', img: 'img/ap-group.jpg', pos: '50% 40%', href: 'FLOW-Club.dc.html?club=total' } : { name: 'Липа', href: 'FLOW-Club.dc.html', sample: true });
+  const stands = () => { try { return JSON.parse(sessionStorage.getItem('ap-club')) || {}; } catch (e) { return {}; } };
   if (way.has('all') || TYPES[way.get('type')]) {
     set(Object.assign({}, EMPTY, { types: way.has('all') ? [] : [TYPES[way.get('type')]] }));
     history.replaceState(null, '', location.pathname);
   }
   return {
-    list, EMPTY, TYPES, get, set,
+    list, EMPTY, TYPES, get, set, club,
+    // '' | 'asked' | 'in'; the club asked last is the one the notification says «Вас прийнято» about
+    standing: () => stands()[club.name] || '',
+    stand(how) {
+      try {
+        sessionStorage.setItem('ap-club', JSON.stringify(Object.assign(stands(), { [club.name]: how })));
+        if (how === 'asked') sessionStorage.setItem('ap-asked', JSON.stringify({ name: club.name, href: club.href }));
+        else sessionStorage.removeItem('ap-asked');
+      } catch (e) {}
+    },
     // The chosen types as chips, × takes one off
     chips: (then) => get().types.map((name) => ({ name, off: () => { const f = get(); set(Object.assign(f, { types: f.types.filter((t) => t !== name) })); then(); } })),
     // Activities, raion and hromada are not known for these clubs, so they do not narrow the list

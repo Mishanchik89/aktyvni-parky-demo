@@ -26,7 +26,6 @@ a{color:#0b627c}a:hover{color:#084b5f}
 .flwk-big-paused{color:#53636b}
 .flwk-dot{background:#0b627c}
 .flwk-dot-p{background:#53636b}
-.flwk-new{height:50px;padding:0 24px;border-radius:25px;background:#0b627c;color:#ffffff;display:flex;align-items:center;text-decoration:none;font-family:inherit;font-size:17px;font-weight:600;letter-spacing:-0.008em;cursor:pointer}
 </style>
 </helmet>
 <div class="fl-root" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #e6e9e4; color: #0f1c22; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 24px">
@@ -78,20 +77,6 @@ a{color:#0b627c}a:hover{color:#084b5f}
           <span style="font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.006em; text-align: center">Утримуйте, щоб завершити</span>
         </div>
       </div>
-    </sc-if>
-
-    <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
-      <div role="status" style="display: flex; flex-direction: column; gap: 4px">
-        <span style="display: inline-flex; align-items: center; gap: 8px; color: #0b627c; font-size: 15px; font-weight: 600"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Zm37.66-93.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L144,148.69l42.34-42.35A8,8,0,0,1,197.66,106.34Z"/></svg>Збережено</span>
-        <h2 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.022em">{{ doneTitle }}</h2>
-      </div>
-      <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-        <div style="background: #edf1f2; border-radius: 16px; padding: 12px"><div style="font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.012em; font-variant-numeric: tabular-nums">{{ dist }}</div><div style="font-size: 13px; line-height: 18px; color: #53636b">км</div></div>
-        <div style="background: #edf1f2; border-radius: 16px; padding: 12px"><div style="font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.012em; font-variant-numeric: tabular-nums">{{ time }}</div><div style="font-size: 13px; line-height: 18px; color: #53636b">час</div></div>
-        <div style="background: #edf1f2; border-radius: 16px; padding: 12px"><div style="font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.012em; font-variant-numeric: tabular-nums">{{ pace }}</div><div style="font-size: 13px; line-height: 18px; color: #53636b">хв/км</div></div>
-      </div>
-      <p style="margin: 16px 0 0; font-size: 15px; line-height: 21px; color: #53636b">Цього тижня 104 хвилини активності з 150, які радить ВООЗ.</p>
-      <a href="FLOW-L1Workout.dc.html" class="flwk-new fl-press" style="margin-top: 20px; align-self: flex-start">Нове тренування</a>
     </sc-if>
   </section>
 </div>
@@ -197,6 +182,7 @@ class Component extends DCLogic {
     el.removeEventListener('keyup', this.onKeyUp);
   }
   componentDidMount() {
+    this.t0 = Date.now();
     this.timer = setInterval(() => {
       if (!this.st('paused', false) && !this.st('done', false)) this.setState({ sec: this.st('sec', 0) + 1 });
     }, 1000);
@@ -247,15 +233,17 @@ class Component extends DCLogic {
   onKeyUp(e) {
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); this.holdEnd(); }
   }
+  // The workout goes to «Збереження тренування»
   finish() {
+    const act = apActivity.get(), sec = this.st('sec', 0), now = Date.now();
     this.setState({ done: true });
-    this.ring.set(0);
+    apTraining.finish({ act, t0: this.t0, t1: now, sec, full: Math.round((now - this.t0) / 1000), km: act === 4 ? null : sec / this.perKm(act) });
+    location.href = 'FLOW-L3Save.dc.html';
   }
   renderVals() {
     this.init();
     const sec = this.st('sec', 0);
     const paused = this.st('paused', false);
-    const done = this.st('done', false);
     const act = apActivity.get(), name = apActivity.list[act].name;
     const gym = act === 4; // «Зал/майданчик»: no distance
     const perKm = this.perKm(act);
@@ -264,10 +252,9 @@ class Component extends DCLogic {
     const two = (x) => (x < 10 ? '0' : '') + x;
     return {
       holdRef: this.holdRef, ringRef: this.ringRef,
-      live: !done, done: done,
+      live: true,
       running: !paused, paused: paused,
       actName: name,
-      doneTitle: gym ? name : name + ' у парку Шевченка',
       dist: dist,
       pace: dist === '0,00' ? '00:00' : Math.floor(perKm / 60) + ':' + two(perKm % 60),
       time: (h > 0 ? h + ':' : '') + two(m) + ':' + two(s),
@@ -275,13 +262,13 @@ class Component extends DCLogic {
       dotCls: paused ? 'flwk-dot-p' : 'flwk-dot',
       bigCls: paused ? 'flwk-big-paused' : 'flwk-big',
       pauseLabel: paused ? 'Продовжити' : 'Пауза',
-      togglePause: () => this.setState({ paused: !paused }),
-      restart: () => this.setState({ done: false, paused: false, sec: 0 })
+      togglePause: () => this.setState({ paused: !paused })
     };
   }
 }
 </script>
 <script src="activity.js"></script>
+<script src="training.js"></script>
 <script src="rivne.js"></script>
 <script src="dc-lite.js"></script>
 <script src="map.js"></script>

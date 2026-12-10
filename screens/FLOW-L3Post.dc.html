@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Є. Течія: пост блогу</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="fl-root k-page">
+<div class="fl-scroll" style="padding: 0 16px 40px">
+<section class="k-hero"><img src="{{ p.img }}" alt=""><span class="shade" aria-hidden="true"></span></section>
+    <h1 class="k-h2" style="margin: 18px 4px 0">{{ p.title }}</h1>
+    <sc-if value="{{ p.date }}"><p class="k-sub" style="margin: 6px 4px 0">Опубліковано: {{ p.date }}</p></sc-if>
+    <sc-if value="{{ p.text }}"><p style="margin: 16px 4px 0; line-height: 25px">{{ p.text }}</p></sc-if>
+  </div>
+  <div class="k-top"><a href="FLOW-L2Blog.dc.html" aria-label="Назад" class="k-round"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-caret-left"/></svg></a><button type="button" aria-label="Поділитися" class="k-round" onClick="{{ share }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-export"/></svg></button></div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  renderVals() {
+    const POSTS = [
+      { title: 'Чим небезпечний Оземпік?', img: 'img/ap-listen.jpg', date: '18 листопада 2026', text: 'Розмова з лікаркою-дієтологинею про харчові звички, міфи й раціон спортсменів. Чому «чарівні уколи» для схуднення можуть зашкодити здоров’ю.' },
+      { title: 'Що ламає боксерів?', img: 'img/ap-vid1.jpg' }, { title: 'Підкорила Еверест із ковідом', img: 'img/ap-vid2.jpg' },
+      { title: 'Вся правда про СЗЧ', img: 'img/ap-vid3.jpg' }, { title: 'Сучасні баскетболісти слабкі?', img: 'img/ap-trainer.jpg' },
+    ];
+    const p = POSTS[kit.param('p')] || POSTS[0];
+    return { p, share: () => kit.share(p.title, 'L3Post') };
+  }
+}
+</script>
+<script src="kit.js"></script>
+<script src="dc-lite.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
