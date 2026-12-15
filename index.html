@@ -265,7 +265,7 @@
     ['Відеотренування', [['L1Video', 'Відеотренування'], ['L2VideoLevel', 'Вибір рівня'], ['L3Player', 'Відео'], ['L3PlayerFull', 'Відео на весь екран'], ['L2Warmup', 'Розминка'], ['L2Doctor', 'Поради лікаря']]],
     ['Мапа', [['L1Map', 'Мапа'], ['L2ParkSheet', 'Парк'], ['L3Park', 'Інформація про парк'], ['L3Coach', 'Профіль тренера'], ['L2RouteSheet', 'Маршрут'], ['L3Route', 'Інформація про маршрут'], ['L3RoutePhoto', 'Фото маршруту'], ['L2MapFilter', 'Фільтр'], ['L2Search', 'Пошук адреси'], ['L2Bookmarks', 'Обрані маршрути']]],
     ['Сканер', [['L2QR', 'Сканер']]],
-    ['Тренування', [['L1Workout', 'Тренування'], ['L2ActivityType', 'Вибір активності'], ['L2HeartZones', 'Зони пульсу'], ['L2HeartMonitor', 'Пульсометр'], ['L2Countdown', 'Відлік'], ['Workout', 'Тренування триває'], ['L3Save', 'Збереження тренування'], ['L3SaveFeel', 'Самопочуття'], ['L3SaveCover', 'Фото обкладинки'], ['L3SaveDelete', 'Видалити тренування'], ['L3Training', 'Картка тренування']]],
+    ['Тренування', [['L1Workout', 'Тренування'], ['L1WorkoutFirst', 'Перше тренування'], ['L2HeartZones', 'Зони пульсу'], ['L2HeartMonitor', 'Пульсометри'], ['L2HeartMonitorOff', 'Bluetooth вимкнено'], ['L2Countdown', 'Відлік'], ['Workout', 'Тренування триває'], ['L3Save', 'Збереження тренування'], ['L3SaveFeel', 'Самопочуття'], ['L3SaveCover', 'Фото обкладинки'], ['L3SaveDelete', 'Видалити тренування'], ['L3Training', 'Картка тренування']]],
     ['Профіль', [['L1Profile', 'Профіль'], ['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню'], ['L2Account', 'Видалення облікового запису']]],
   ];
   const WATCH = [['', [['Start', 'Початок'], ['Workout', 'Тренування'], ['Zones', 'Зони пульсу'], ['Route', 'Маршрут'], ['Controls', 'Керування'], ['Slow', 'Сповільніться'], ['Km', 'Кілометр'], ['OffRoute', 'Поверніться на маршрут']]]];
@@ -288,13 +288,14 @@
   // Entries of the list that are another state of a screen: [screen, the query that opens it]
   const STATES = {
     L2Clubs: ['L2Clubs', 'all'], L2ClubsMap: ['L2ClubsMap', 'all'], ClubAsked: ['Club', 'open=asked'], ClubLeft: ['Club', 'open=left'], EventNotIn: ['Event', 'e=box&open=notin'],
+    L1WorkoutFirst: ['L1Workout', 'first'], L2HeartMonitorOff: ['L2HeartMonitor', 'bt-off'],
     L3SaveFeel: ['L3Save', 'open=feel'], L3SaveCover: ['L3Save', 'open=cover'], L3SaveDelete: ['L3Save', 'open=delete'],
   };
   const stateOf = (file, query) => Object.keys(STATES).find((k) => STATES[k][0] === file && query === '?' + STATES[k][1]) || file;
 
   // Links shared earlier: #c/…, #ios/… and #android/… open the same screen in «Течія» (#glass/… opens «Скло»),
   // a screen that was a duplicate opens its replacement.
-  const MOVED = { L2ClubType: 'L2Clubs', Map: 'L1Map', Locations: 'L1Map', Videos: 'L1Video', Start: 'L1Workout', Calendar: 'L2Events', Schedule: 'L2Events', Blogs: 'L2Blog', EventDark: 'Event', WorkoutDark: 'Workout' };
+  const MOVED = { L2ClubType: 'L2Clubs', Map: 'L1Map', Locations: 'L1Map', Videos: 'L1Video', Start: 'L1Workout', Calendar: 'L2Events', Schedule: 'L2Events', Blogs: 'L2Blog', EventDark: 'Event', WorkoutDark: 'Workout', L2ActivityType: 'L1Workout' };
 
   // Screens with a photo under the status bar: light status bar text there, as on iOS.
   const PHOTO_TOP = { flow: ['Home', 'Event', 'L3Park', 'L3Route', 'L3Post'], glass: ['Club', 'Event', 'Personal'] };

@@ -14,5 +14,10 @@ window.apActivity = (() => {
       try { const i = +sessionStorage.getItem('ap-activity'); return list[i] ? i : 0; } catch (e) { return 0; }
     },
     set(i) { try { sessionStorage.setItem('ap-activity', i); } catch (e) {} },
+    // −1 until one is picked: the first workout asks for it
+    chosen() {
+      try { const v = sessionStorage.getItem('ap-activity'); return v !== null && list[+v] ? +v : -1; } catch (e) { return 0; }
+    },
+    reset() { try { sessionStorage.removeItem('ap-activity'); } catch (e) {} },
   };
 })();
