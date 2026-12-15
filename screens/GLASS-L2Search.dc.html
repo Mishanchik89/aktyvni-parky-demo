@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Ж. Пошук адреси (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--tink)}
+.g-root{--paper:#eef2ef;--card:#ffffff;--ink:#000000;--ink2:#444f60;--line:rgba(0,0,0,0.12);--tint:rgba(30,189,193,0.15);--tink:#00767a;--tg:#0e9ca0;--gl:rgba(255,255,255,0.5);--glx:rgba(255,255,255,0.8);--rim:rgba(255,255,255,0.95);--rim2:rgba(255,255,255,0.28);--sheen:rgba(255,255,255,0.45);--gsh:0 8px 24px rgba(0,0,0,0.12),0 1px 2px rgba(0,0,0,0.08);--fill:rgba(0,0,0,0.06);-webkit-font-smoothing:antialiased}
+.g-root :focus-visible{outline:2px solid var(--tg);outline-offset:2px}
+.g{position:relative;isolation:isolate;background:var(--gl);-webkit-backdrop-filter:blur(7px) saturate(190%);backdrop-filter:blur(7px) saturate(190%);box-shadow:var(--gsh)}
+.g::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.2px;background:linear-gradient(155deg,var(--rim),var(--rim2) 28%,rgba(255,255,255,0) 50%,var(--rim2) 76%,var(--rim));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.g::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(90% 60% at 50% 0%,var(--sheen),rgba(255,255,255,0) 72%);pointer-events:none}
+.gx{background:var(--glx);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
+.g-press{transition:transform 180ms cubic-bezier(0.3,0.7,0.4,1)}
+.g-press:active{transform:scale(0.96);transition-duration:80ms}
+.g-chrome{display:contents}
+.g-top{position:absolute;left:16px;right:16px;top:56px;height:44px;display:flex;align-items:center;gap:10px;z-index:25}
+.g-circ{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;border:0;padding:0;font:inherit;cursor:pointer;flex:none}
+.g-edge-t{position:absolute;left:0;right:0;top:0;height:116px;z-index:20;pointer-events:none;opacity:0;transition:opacity 220ms ease;background:linear-gradient(var(--paper) 35%,rgba(0,0,0,0));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.g-edge-b{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:20;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),var(--paper) 92%);opacity:0.8}
+.g-card{background:var(--card);border-radius:26px;overflow:hidden}
+.g-seg{height:44px;border-radius:22px;padding:3px;box-sizing:border-box;display:grid}
+.g-seg-lens{position:absolute;top:3px;bottom:3px;left:3px;z-index:0;border-radius:19px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.12),0 0 0 0.5px rgba(0,0,0,0.04);transition:transform 420ms cubic-bezier(0.3,1.25,0.5,1)}
+.g-at1{transform:translateX(100%)}
+.g-at2{transform:translateX(200%)}
+.g-at3{transform:translateX(300%)}
+.g-seg-b{position:relative;z-index:1;border:0;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border-radius:19px;padding:0 4px;white-space:nowrap}
+.ap-layer{transition:opacity 200ms ease}
+@media (prefers-reduced-motion: reduce){.g-root *,.g-root *::before,.g-root *::after{transition-duration:0ms!important;animation:none!important}}
+@media (prefers-reduced-transparency: reduce){.g,.gx{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.g-lime,.g-root a.g-lime{background:#c5e505}}
+@media (prefers-contrast: more){.g,.gx{background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}}
+.g-root .g-edge-t{height:124px;background:linear-gradient(var(--paper) 62%,rgba(0,0,0,0));-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.g-frz{position:absolute;inset:0;overflow:hidden}
+.g-dim{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,0.3)}
+.g-isheet{position:absolute;left:8px;right:8px;bottom:8px;z-index:50;border-radius:40px;display:flex;flex-direction:column;overflow:hidden}
+.g-isheet.gx{background:rgba(246,249,247,0.9)}
+.g-hdl{display:block;flex:none;height:24px;position:relative}
+.g-hdl::after{content:"";position:absolute;left:50%;top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(0,0,0,0.22)}
+.g-field{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;background:var(--card);color:var(--ink2);box-sizing:border-box}
+.g-field input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:17px;color:var(--ink)}
+.g-field-f{box-shadow:inset 0 0 0 2px var(--tg)}
+.g-cl2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.g-pin{position:absolute;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:var(--tink);z-index:5}
+.g-me{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:8px;background:#0e9ca0;box-shadow:0 0 0 3px #ffffff,0 2px 6px rgba(0,0,0,0.3);z-index:4}
+.g-me::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:rgba(14,156,160,0.22);animation:g-ping 2.4s ease-out infinite}
+@keyframes g-ping{0%{transform:scale(0.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.g-res{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:12px;align-items:start;padding:12px 16px;color:var(--ink);text-decoration:none;font-size:17px;line-height:22px;position:relative}
+.g-res+.g-res::before{content:"";position:absolute;left:46px;right:0;top:0;border-top:0.5px solid var(--line)}
+</style>
+</helmet>
+<div class="g-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div class="g-frz" aria-hidden="true">
+  <div class=""><svg viewBox="0 0 390 844" width="390" height="844" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+    <rect x="-200" y="-200" width="800" height="1300" fill="#e7ebe5"/>
+    <g fill="#dce1da">
+      <rect x="292" y="70" width="74" height="54" rx="6"/><rect x="186" y="58" width="44" height="58" rx="6"/><rect x="246" y="40" width="34" height="40" rx="6"/>
+      <rect x="18" y="476" width="62" height="42" rx="6"/><rect x="24" y="536" width="54" height="50" rx="6"/><rect x="96" y="548" width="44" height="42" rx="6"/>
+      <rect x="226" y="610" width="60" height="44" rx="6"/><rect x="40" y="640" width="70" height="60" rx="6"/><rect x="300" y="680" width="70" height="56" rx="6"/>
+      <rect x="120" y="720" width="66" height="50" rx="6"/><rect x="210" y="760" width="58" height="48" rx="6"/><rect x="20" y="300" width="56" height="60" rx="6"/>
+    </g>
+    <path d="M96 214 C150 176 290 178 336 236 C372 282 360 388 310 430 C256 474 142 470 104 420 C70 376 60 252 96 214Z" fill="#cfe4cc"/>
+    <path d="M20 108 C60 88 140 94 160 128 C176 158 150 194 110 202 C70 210 26 194 18 158 C14 138 14 120 20 108Z" fill="#cfe4cc"/>
+    <path d="M262 470 C300 454 372 462 384 504 C394 544 362 584 318 588 C276 592 246 568 244 532 C242 504 248 480 262 470Z" fill="#cfe4cc"/>
+    <path d="M-20 700 C60 660 120 610 160 560 C196 512 210 470 250 452 C300 430 360 400 410 340" stroke="#b3d7e2" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M160 248 C196 222 262 228 280 262 C298 298 272 338 226 346 C182 354 146 330 142 298 C140 276 146 260 160 248Z" fill="#b3d7e2"/>
+    <g stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round">
+      <path d="M-10 462 C60 462 110 470 150 500 C200 540 250 620 400 640"/><path d="M236 -10 C236 70 240 140 252 186"/>
+      <path d="M150 854 C156 770 170 700 200 650"/><path d="M-10 250 L70 256"/>
+    </g>
+    <g stroke="#f6f9f4" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M150 360 C130 330 128 270 156 240 C190 208 266 212 294 252 C318 290 300 346 254 366 C218 380 180 380 150 360Z"/>
+      <path d="M104 420 C130 400 140 380 150 360"/><path d="M294 252 C316 232 330 230 336 236"/>
+    </g>
+    
+  </svg><div class="ap-layer"><a href="#" tabindex="-1" class="g g-pin g-press" aria-label="Майданчик з флорболу" style="left: 98px; top: 126px"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M231.19,195.51A8,8,0,0,1,224,200H136v40a8,8,0,0,1-16,0V200H32a8,8,0,0,1-6.31-12.91l46-59.09H48a8,8,0,0,1-6.34-12.88l80-104a8,8,0,0,1,12.68,0l80,104A8,8,0,0,1,208,128H184.36l45.95,59.09A8,8,0,0,1,231.19,195.51Z"/></svg></a><a href="#" tabindex="-1" class="g g-pin g-press" aria-label="ДП «Спортивний комплекс…" style="left: 286px; top: 280px"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M231.19,195.51A8,8,0,0,1,224,200H136v40a8,8,0,0,1-16,0V200H32a8,8,0,0,1-6.31-12.91l46-59.09H48a8,8,0,0,1-6.34-12.88l80-104a8,8,0,0,1,12.68,0l80,104A8,8,0,0,1,208,128H184.36l45.95,59.09A8,8,0,0,1,231.19,195.51Z"/></svg></a><a href="#" tabindex="-1" class="g g-pin g-press" aria-label="Маріїнський парк" style="left: 106px; top: 384px"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M231.19,195.51A8,8,0,0,1,224,200H136v40a8,8,0,0,1-16,0V200H32a8,8,0,0,1-6.31-12.91l46-59.09H48a8,8,0,0,1-6.34-12.88l80-104a8,8,0,0,1,12.68,0l80,104A8,8,0,0,1,208,128H184.36l45.95,59.09A8,8,0,0,1,231.19,195.51Z"/></svg></a><a href="#" tabindex="-1" class="g g-pin g-press" aria-label="Куренівський парк" style="left: 298px; top: 492px"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M231.19,195.51A8,8,0,0,1,224,200H136v40a8,8,0,0,1-16,0V200H32a8,8,0,0,1-6.31-12.91l46-59.09H48a8,8,0,0,1-6.34-12.88l80-104a8,8,0,0,1,12.68,0l80,104A8,8,0,0,1,208,128H184.36l45.95,59.09A8,8,0,0,1,231.19,195.51Z"/></svg></a><a href="#" tabindex="-1" class="g g-pin g-press" aria-label="Спортивно-оздоровчий клуб" style="left: 42px; top: 540px"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M231.19,195.51A8,8,0,0,1,224,200H136v40a8,8,0,0,1-16,0V200H32a8,8,0,0,1-6.31-12.91l46-59.09H48a8,8,0,0,1-6.34-12.88l80-104a8,8,0,0,1,12.68,0l80,104A8,8,0,0,1,208,128H184.36l45.95,59.09A8,8,0,0,1,231.19,195.51Z"/></svg></a><a href="#" tabindex="-1" class="g g-pin g-press" aria-label="м. Київ, проспект Академіка…" style="left: 232px; top: 584px"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M231.19,195.51A8,8,0,0,1,224,200H136v40a8,8,0,0,1-16,0V200H32a8,8,0,0,1-6.31-12.91l46-59.09H48a8,8,0,0,1-6.34-12.88l80-104a8,8,0,0,1,12.68,0l80,104A8,8,0,0,1,208,128H184.36l45.95,59.09A8,8,0,0,1,231.19,195.51Z"/></svg></a><a href="#" tabindex="-1" class="g g-pin g-press" aria-label="Мій парк (проспект Володимира…" style="left: 192px; top: 108px"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M231.19,195.51A8,8,0,0,1,224,200H136v40a8,8,0,0,1-16,0V200H32a8,8,0,0,1-6.31-12.91l46-59.09H48a8,8,0,0,1-6.34-12.88l80-104a8,8,0,0,1,12.68,0l80,104A8,8,0,0,1,208,128H184.36l45.95,59.09A8,8,0,0,1,231.19,195.51Z"/></svg></a></div><span class="g-me" role="img" aria-label="Ви тут" style="left: 196px; top: 470px"></span></div>
+  
+  <div class="g-chrome"><div class="g-edge-t" aria-hidden="true"></div><div class="g-edge-b" aria-hidden="true"></div><div class="g-top"><a href="#" tabindex="-1" aria-label="Обрані маршрути" class="g g-circ g-press"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"/></svg></a><div role="tablist" aria-label="Вигляд" class="g g-seg" style="grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1"><span class="g-seg-lens" aria-hidden="true" style="width: calc((100% - 6px) / 2)"></span><button type="button" role="tab" aria-selected="true" class="g-seg-b">Мапа</button><button type="button" role="tab" aria-selected="false" class="g-seg-b">Список</button></div><a href="#" tabindex="-1" aria-label="Пошук адреси" class="g g-circ g-press"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></a></div></div>
+</div>
+  <a href="GLASS-L1Map.dc.html" class="g-dim" aria-label="Закрити"></a><section class="g gx g-isheet" aria-label="Пошук адреси" style="height: 574px; "><a href="GLASS-L1Map.dc.html" class="g-hdl" aria-label="Закрити"></a><div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 14px"><label class="g-field g-field-f" style="background: var(--card)"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input aria-label="Назва міста" placeholder="Назва міста"></label><div class="g-card"><a href="#" class="g-res g-press"><span style="color: var(--ink2); display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><span class="g-cl2">Київ, Україна</span></a><a href="#" class="g-res g-press"><span style="color: var(--ink2); display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><span class="g-cl2">Київ, Прибузька сільська громада, Вознесенський район, Миколаївська область, 56419, Україна</span></a><a href="#" class="g-res g-press"><span style="color: var(--ink2); display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><span class="g-cl2">Київ, СШ №273, Набережно-Корчуватська вулиця, Корчувате, Голосіївський район, Київ, 03013, Україна</span></a><a href="#" class="g-res g-press"><span style="color: var(--ink2); display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><span class="g-cl2">СШ №148 м. Києва, Будівельників вулиця, Селище будівельників, Дніпровський район, Київ, 02100, Україна</span></a><a href="#" class="g-res g-press"><span style="color: var(--ink2); display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><span class="g-cl2">Київ, 26/1, Михайла Грушевського вулиця, Хрести, Печерський район, Київ, 01029, Україна</span></a><a href="#" class="g-res g-press"><span style="color: var(--ink2); display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><span class="g-cl2">Київ, 19, Велика Васильківська вулиця, Печерський район, Київ, 03150, Україна</span></a><a href="#" class="g-res g-press"><span style="color: var(--ink2); display: flex; padding-top: 1px"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><span class="g-cl2">Київ, Броварський проспект, Биківня, Деснянський район, Київ, 02092,</span></a></div></div></section>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  init() {
+    if (this._ready) return;
+    this._ready = true;
+  }
+  componentDidMount() {
+  }
+  componentWillUnmount() {
+  }
+  renderVals() {
+    this.init();
+    return {
+      
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

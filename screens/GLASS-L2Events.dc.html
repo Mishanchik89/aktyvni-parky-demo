@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Ж. Календар заходів (рівень 2)</title>
+<style>html,body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--tink)}
+.g-root{--paper:#eef2ef;--card:#ffffff;--ink:#000000;--ink2:#444f60;--line:rgba(0,0,0,0.12);--tint:rgba(30,189,193,0.15);--tink:#00767a;--tg:#0e9ca0;--gl:rgba(255,255,255,0.5);--glx:rgba(255,255,255,0.8);--rim:rgba(255,255,255,0.95);--rim2:rgba(255,255,255,0.28);--sheen:rgba(255,255,255,0.45);--gsh:0 8px 24px rgba(0,0,0,0.12),0 1px 2px rgba(0,0,0,0.08);--fill:rgba(0,0,0,0.06);-webkit-font-smoothing:antialiased}
+.g-root :focus-visible{outline:2px solid var(--tg);outline-offset:2px}
+.g{position:relative;isolation:isolate;background:var(--gl);-webkit-backdrop-filter:blur(7px) saturate(190%);backdrop-filter:blur(7px) saturate(190%);box-shadow:var(--gsh)}
+.g::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.2px;background:linear-gradient(155deg,var(--rim),var(--rim2) 28%,rgba(255,255,255,0) 50%,var(--rim2) 76%,var(--rim));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.g::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(90% 60% at 50% 0%,var(--sheen),rgba(255,255,255,0) 72%);pointer-events:none}
+.g-press{transition:transform 180ms cubic-bezier(0.3,0.7,0.4,1)}
+.g-press:active{transform:scale(0.96);transition-duration:80ms}
+.g-chrome{display:contents}
+.g-top{position:absolute;left:16px;right:16px;top:56px;height:44px;display:flex;align-items:center;gap:10px;z-index:25}
+.g-circ{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;border:0;padding:0;font:inherit;cursor:pointer;flex:none}
+.g-chip{height:32px;border-radius:16px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:600;color:var(--ink)}
+.g-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.g-scroll::-webkit-scrollbar{display:none}
+.g-edge-t{position:absolute;left:0;right:0;top:0;height:116px;z-index:20;pointer-events:none;opacity:0;transition:opacity 220ms ease;background:linear-gradient(var(--paper) 35%,rgba(0,0,0,0));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.g-sc .g-edge-t{opacity:1}
+.g-edge-b{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:20;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),var(--paper) 92%);opacity:0.8}
+.g-h2{margin:0;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-0.016em}
+.g-card{background:var(--card);border-radius:26px;overflow:hidden}
+.g-seg{height:44px;border-radius:22px;padding:3px;box-sizing:border-box;display:grid}
+.g-seg-lens{position:absolute;top:3px;bottom:3px;left:3px;z-index:0;border-radius:19px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.12),0 0 0 0.5px rgba(0,0,0,0.04);transition:transform 420ms cubic-bezier(0.3,1.25,0.5,1)}
+.g-at1{transform:translateX(100%)}
+.g-at2{transform:translateX(200%)}
+.g-at3{transform:translateX(300%)}
+.g-seg-b{position:relative;z-index:1;border:0;background:transparent;font:inherit;font-size:15px;line-height:20px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border-radius:19px;padding:0 4px;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.g-root *,.g-root *::before,.g-root *::after{transition-duration:0ms!important;animation:none!important}}
+@media (prefers-reduced-transparency: reduce){.g,.gx{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.g-lime,.g-root a.g-lime{background:#c5e505}}
+@media (prefers-contrast: more){.g,.gx{background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}}
+.g-hide{display:none!important}
+.g-title{position:absolute;left:72px;right:72px;top:56px;height:44px;display:flex;align-items:center;justify-content:center;z-index:25;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.01em;pointer-events:none}
+.g-root .g-edge-t{height:124px;background:linear-gradient(var(--paper) 62%,rgba(0,0,0,0));-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.g-ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-field{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;background:var(--card);color:var(--ink2);box-sizing:border-box}
+.g-field input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:17px;color:var(--ink)}
+.g-cl3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.g-btm{position:absolute;left:16px;right:16px;bottom:24px;z-index:30}
+.g-av{width:28px;height:28px;border-radius:14px;background:#dfe6e2;color:#6b7a72;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #ffffff;flex:none}
+.g-av+.g-av{margin-left:-8px}
+.g-more-n{margin-left:6px;height:24px;border-radius:12px;padding:0 8px;background:rgba(0,0,0,0.42);color:#ffffff;font-size:13px;line-height:24px;font-weight:600}
+.g-cal-a{width:36px;height:36px;border-radius:18px;border:0;background:var(--fill);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.g-cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px;text-align:center}
+.g-cal-w{font-size:13px;line-height:18px;font-weight:600;color:var(--ink2);padding:4px 0 6px}
+.g-cd,.g-cal-o{position:relative;height:42px;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);border-radius:21px;padding:0;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.g-cd{cursor:pointer;width:42px;margin:0 auto;transition:background-color 180ms ease,color 180ms ease}
+.g-cal-o{color:rgba(0,0,0,0.26)}
+.g-cd-on{background:var(--tg);color:#ffffff;font-weight:600}
+.g-cd i,.g-cal-o i{position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:3px;background:var(--tg)}
+.g-cd-on i{background:#ffffff}
+.g-seg-sm .g-seg-b{font-size:14px;letter-spacing:-0.01em}
+</style>
+</helmet>
+<div class="g-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 22px">
+  <div class="g-scroll" ref="{{ scrollRef }}"><div style="padding: 112px 16px 104px; display: flex; flex-direction: column; gap: 14px"><label class="g-field"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input aria-label="Пошук заходів" placeholder="Пошук заходів"></label><section class="g-card" aria-label="Календар" style="padding: 10px 10px 12px"><div style="display: flex; align-items: center; gap: 4px; padding: 0 4px 6px 8px"><span style="flex: 1; font-size: 17px; line-height: 22px; font-weight: 600">Грудень 2026</span><button type="button" class="g-cal-a" aria-label="Попередній місяць"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button><button type="button" class="g-cal-a" aria-label="Наступний місяць"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button></div><div class="g-cal-g"><span class="g-cal-w">пн</span><span class="g-cal-w">вт</span><span class="g-cal-w">ср</span><span class="g-cal-w">чт</span><span class="g-cal-w">пт</span><span class="g-cal-w">сб</span><span class="g-cal-w">нд</span><span class="g-cal-o">30<i style="opacity: 0.35"></i></span><button type="button" class="{{ dc1 }}" aria-pressed="{{ ds1 }}" onClick="{{ dp1 }}">1<i></i></button><button type="button" class="{{ dc2 }}" aria-pressed="{{ ds2 }}" onClick="{{ dp2 }}">2<i></i></button><button type="button" class="{{ dc3 }}" aria-pressed="{{ ds3 }}" onClick="{{ dp3 }}">3<i></i></button><button type="button" class="{{ dc4 }}" aria-pressed="{{ ds4 }}" onClick="{{ dp4 }}">4<i></i></button><button type="button" class="{{ dc5 }}" aria-pressed="{{ ds5 }}" onClick="{{ dp5 }}">5<i></i></button><button type="button" class="{{ dc6 }}" aria-pressed="{{ ds6 }}" onClick="{{ dp6 }}">6<i></i></button><button type="button" class="{{ dc7 }}" aria-pressed="{{ ds7 }}" onClick="{{ dp7 }}">7<i></i></button><button type="button" class="{{ dc8 }}" aria-pressed="{{ ds8 }}" onClick="{{ dp8 }}">8<i></i></button><button type="button" class="{{ dc9 }}" aria-pressed="{{ ds9 }}" onClick="{{ dp9 }}">9</button><button type="button" class="{{ dc10 }}" aria-pressed="{{ ds10 }}" onClick="{{ dp10 }}">10<i></i></button><button type="button" class="{{ dc11 }}" aria-pressed="{{ ds11 }}" onClick="{{ dp11 }}">11</button><button type="button" class="{{ dc12 }}" aria-pressed="{{ ds12 }}" onClick="{{ dp12 }}">12<i></i></button><button type="button" class="{{ dc13 }}" aria-pressed="{{ ds13 }}" onClick="{{ dp13 }}">13<i></i></button><button type="button" class="{{ dc14 }}" aria-pressed="{{ ds14 }}" onClick="{{ dp14 }}">14<i></i></button><button type="button" class="{{ dc15 }}" aria-pressed="{{ ds15 }}" onClick="{{ dp15 }}">15<i></i></button><button type="button" class="{{ dc16 }}" aria-pressed="{{ ds16 }}" onClick="{{ dp16 }}">16</button><button type="button" class="{{ dc17 }}" aria-pressed="{{ ds17 }}" onClick="{{ dp17 }}">17<i></i></button><button type="button" class="{{ dc18 }}" aria-pressed="{{ ds18 }}" onClick="{{ dp18 }}">18</button><button type="button" class="{{ dc19 }}" aria-pressed="{{ ds19 }}" onClick="{{ dp19 }}">19<i></i></button><button type="button" class="{{ dc20 }}" aria-pressed="{{ ds20 }}" onClick="{{ dp20 }}">20<i></i></button><button type="button" class="{{ dc21 }}" aria-pressed="{{ ds21 }}" onClick="{{ dp21 }}">21<i></i></button><button type="button" class="{{ dc22 }}" aria-pressed="{{ ds22 }}" onClick="{{ dp22 }}">22<i></i></button><button type="button" class="{{ dc23 }}" aria-pressed="{{ ds23 }}" onClick="{{ dp23 }}">23</button><button type="button" class="{{ dc24 }}" aria-pressed="{{ ds24 }}" onClick="{{ dp24 }}">24<i></i></button><button type="button" class="{{ dc25 }}" aria-pressed="{{ ds25 }}" onClick="{{ dp25 }}">25</button><button type="button" class="{{ dc26 }}" aria-pressed="{{ ds26 }}" onClick="{{ dp26 }}">26<i></i></button><button type="button" class="{{ dc27 }}" aria-pressed="{{ ds27 }}" onClick="{{ dp27 }}">27<i></i></button><button type="button" class="{{ dc28 }}" aria-pressed="{{ ds28 }}" onClick="{{ dp28 }}">28<i></i></button><button type="button" class="{{ dc29 }}" aria-pressed="{{ ds29 }}" onClick="{{ dp29 }}">29<i></i></button><button type="button" class="{{ dc30 }}" aria-pressed="{{ ds30 }}" onClick="{{ dp30 }}">30</button><button type="button" class="{{ dc31 }}" aria-pressed="{{ ds31 }}" onClick="{{ dp31 }}">31<i></i></button><span class="g-cal-o">1</span><span class="g-cal-o">2</span><span class="g-cal-o">3</span><span class="g-cal-o">4</span><span class="g-cal-o">5</span><span class="g-cal-o">6</span><span class="g-cal-o">7</span><span class="g-cal-o">8</span><span class="g-cal-o">9</span><span class="g-cal-o">10</span></div></section><h2 class="g-h2" style="margin-top: 6px">Найближчі заходи</h2><div class="{{ paneT }}" style="display: flex; flex-direction: column; gap: 12px"><a href="#" class="g-press" style="position: relative; display: block; height: 196px; border-radius: 26px; overflow: hidden; background: #2b3a30; color: #ffffff; text-decoration: none; flex: none"><img src="img/ap-group.jpg" alt="" width="358" height="196" style="display: block; width: 358px; height: 196px; object-fit: cover; object-position: 30% 40%; border-radius: 0"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0) 30%, rgba(0,0,0,0.62) 100%)"></span><span style="position: absolute; left: 16px; right: 96px; bottom: 14px; display: flex; flex-direction: column; gap: 2px"><span class="g-cl3" style="font-size: 20px; line-height: 25px; font-weight: 700; letter-spacing: -0.014em">плавання</span><span style="font-size: 15px; line-height: 20px; color: rgba(255,255,255,0.92); font-variant-numeric: tabular-nums">01/12/26, 11:00–12:00</span></span><span aria-label="Організатори" style="position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center"><span class="g-av"><svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg></span><span class="g-av"><svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg></span><span class="g-more-n">+2</span></span></a><a href="#" class="g-press" style="position: relative; display: block; height: 196px; border-radius: 26px; overflow: hidden; background: #2b3a30; color: #ffffff; text-decoration: none; flex: none"><img src="img/ap-trainer.jpg" alt="" width="358" height="196" style="display: block; width: 358px; height: 196px; object-fit: cover; object-position: 50% 30%; border-radius: 0"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0) 30%, rgba(0,0,0,0.62) 100%)"></span><span style="position: absolute; left: 16px; right: 60px; bottom: 14px; display: flex; flex-direction: column; gap: 2px"><span class="g-cl3" style="font-size: 20px; line-height: 25px; font-weight: 700; letter-spacing: -0.014em">Адаптивна стрільба з лука</span><span style="font-size: 15px; line-height: 20px; color: rgba(255,255,255,0.92); font-variant-numeric: tabular-nums">01/12/26, 11:00–12:00</span></span><span aria-label="Організатори" style="position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center"><span class="g-av"><svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg></span></span></a><a href="#" class="g-press" style="position: relative; display: block; height: 196px; border-radius: 26px; overflow: hidden; background: #2b3a30; color: #ffffff; text-decoration: none; flex: none"><img src="img/ap-listen.jpg" alt="" width="358" height="196" style="display: block; width: 358px; height: 196px; object-fit: cover; object-position: 50% 40%; border-radius: 0"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0) 30%, rgba(0,0,0,0.62) 100%)"></span><span style="position: absolute; left: 16px; right: 60px; bottom: 14px; display: flex; flex-direction: column; gap: 2px"><span class="g-cl3" style="font-size: 20px; line-height: 25px; font-weight: 700; letter-spacing: -0.014em">Оздоровча гімнастика, настільний теніс, новус, дартс</span><span style="font-size: 15px; line-height: 20px; color: rgba(255,255,255,0.92); font-variant-numeric: tabular-nums">01/12/26, 12:00–14:00</span></span><span aria-label="Організатори" style="position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center"><span class="g-av"><svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg></span></span></a></div><div class="{{ paneD }}" style="display: flex; flex-direction: column; gap: 12px"><a href="#" class="g-press" style="position: relative; display: block; height: 196px; border-radius: 26px; overflow: hidden; background: #2b3a30; color: #ffffff; text-decoration: none; flex: none"><img src="img/ap-group.jpg" alt="" width="358" height="196" style="display: block; width: 358px; height: 196px; object-fit: cover; object-position: 30% 40%; border-radius: 0"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0) 30%, rgba(0,0,0,0.62) 100%)"></span><span class="g g-chip" style="position: absolute; left: 12px; top: 12px; color: var(--ink)"><svg viewBox="0 0 256 256" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M248,121.58a15.76,15.76,0,0,1-11.29,15l-.2.06-78,21.84-21.84,78-.06.2a15.77,15.77,0,0,1-15,11.29h-.3a15.77,15.77,0,0,1-15.07-10.67L41,61.41a1,1,0,0,1-.05-.16A16,16,0,0,1,61.25,40.9l.16.05,175.92,65.26A15.78,15.78,0,0,1,248,121.58Z"/></svg>Від вас: 15,76 км</span><span style="position: absolute; left: 16px; right: 96px; bottom: 14px; display: flex; flex-direction: column; gap: 2px"><span class="g-cl3" style="font-size: 20px; line-height: 25px; font-weight: 700; letter-spacing: -0.014em">Бокс</span><span style="font-size: 15px; line-height: 20px; color: rgba(255,255,255,0.92); font-variant-numeric: tabular-nums">01/12/26, 19:00–20:00</span><span style="font-size: 15px; line-height: 20px; color: rgba(255,255,255,0.92)">Вільних місць: 5</span></span><span aria-label="Організатори" style="position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center"><span class="g-av"><svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg></span><span class="g-av"><svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg></span><span class="g-more-n">+5</span></span></a></div></div></div>
+  <div class="{{ chromeCls }}"><div class="g-edge-t" aria-hidden="true"></div><div class="g-edge-b" aria-hidden="true"></div><div class="g-title"><span class="g-ttl">Календар заходів</span></div><div class="g-top"><a href="GLASS-L1Home.dc.html" aria-label="Назад" class="g g-circ g-press"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><span style="flex: 1"></span></div><div class="g-btm"><div role="radiogroup" aria-label="Сортування заходів" class="g g-seg g-seg-sm" style="grid-template-columns: repeat(3, minmax(0, 1fr)); "><span class="{{ sLens }}" aria-hidden="true" style="width: calc((100% - 6px) / 3)"></span><button type="button" role="radio" aria-checked="{{ s0On }}" class="g-seg-b" onClick="{{ s0Pick }}">За відстанню</button><button type="button" role="radio" aria-checked="{{ s1On }}" class="g-seg-b" onClick="{{ s1Pick }}">За часом</button><button type="button" role="radio" aria-checked="{{ s2On }}" class="g-seg-b" onClick="{{ s2Pick }}">Актуальне</button></div></div></div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  st(k, d) { const s = this.state; return s && s[k] !== undefined ? s[k] : d; }
+  init() {
+    if (this._ready) return;
+    this._ready = true;
+    this.lastY = 0;
+    this.onScroll = () => {
+      const el = this.scrollEl;
+      if (!el) return;
+      const y = el.scrollTop, dy = y - this.lastY;
+      const sc = y > 8;
+      if (sc !== this.st('sc', false)) this.setState({ sc: sc });
+      if (Math.abs(dy) < 8) return;
+      this.lastY = y;
+      const min = dy > 0 && y > 60;
+      if (min !== this.st('min', false)) this.setState({ min: min });
+    };
+    this.scrollRef = (el) => {
+      if (el === this.scrollEl) return;
+      if (this.scrollEl) this.scrollEl.removeEventListener('scroll', this.onScroll);
+      this.scrollEl = el;
+      this.lastY = el ? el.scrollTop : 0;
+      if (el) el.addEventListener('scroll', this.onScroll, { passive: true });
+    };
+  }
+  componentDidMount() {
+  }
+  componentWillUnmount() {
+    if (this.scrollEl) this.scrollEl.removeEventListener('scroll', this.onScroll);
+  }
+  renderVals() {
+    this.init();
+    const sort = this.st('s', 1);
+    const day = this.st('day', 1);
+    const dv = {};
+    for (let d = 1; d <= 31; d++) { dv['dc' + d] = 'g-cd' + (day === d ? ' g-cd-on' : ''); dv['ds' + d] = day === d; dv['dp' + d] = () => this.setState({ day: d }); }
+    return {
+      scrollRef: this.scrollRef,
+      chromeCls: 'g-chrome' + (this.st('min', false) ? ' g-min' : '') + (this.st('sc', false) ? ' g-sc' : ''),
+      sLens: 'g-seg-lens' + (sort ? ' g-at' + sort : ''),
+      s0On: sort === 0, s0Pick: () => this.setState({ s: 0 }),
+      s1On: sort === 1, s1Pick: () => this.setState({ s: 1 }),
+      s2On: sort === 2, s2Pick: () => this.setState({ s: 2 }),
+      paneT: sort === 0 ? 'g-hide' : '', paneD: sort === 0 ? '' : 'g-hide',
+      ...dv
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

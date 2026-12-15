@@ -61,7 +61,7 @@
   .switch button:disabled { opacity: .45; cursor: default; }
 
   .corners .note { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 16px; }
-  body.on-watch .corners { display: none; }
+  body.on-watch .corners, body.on-watch .styles { display: none; }
 
   .screens { margin-left: -10px; }
   .group + .group { margin-top: 16px; }
@@ -151,8 +151,8 @@
       border-bottom: 1px solid var(--line);
     }
     .mbar .switch button { height: 34px; font-size: 13px; }
-    .mbar .corners { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 10px; }
-    .mbar .corners .label { margin: 0; }
+    .mbar .corners, .mbar .styles { grid-column: 1 / -1; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 0 10px; }
+    .mbar .corners .label, .mbar .styles .label { margin: 0; }
     .mbar .corners .note { grid-column: 1 / -1; }
     .mbar select {
       width: 100%;
@@ -184,6 +184,13 @@
     <button type="button" data-mode="flow">Телефон</button>
     <button type="button" data-mode="watch">Apple Watch</button>
   </div>
+  <div class="styles">
+    <h2 class="label">Стиль</h2>
+    <div class="switch" role="group" aria-label="Стиль">
+      <button type="button" data-style="flow">Течія</button>
+      <button type="button" data-style="glass">Скло</button>
+    </div>
+  </div>
   <div class="corners">
     <h2 class="label">Кути</h2>
     <div class="switch" role="group" aria-label="Кути">
@@ -204,6 +211,13 @@
     <button type="button" data-mode="watch">Apple Watch</button>
   </div>
   <label><span class="vh">Екран</span><select id="mscr"></select></label>
+  <div class="styles">
+    <span class="label">Стиль</span>
+    <div class="switch" role="group" aria-label="Стиль">
+      <button type="button" data-style="flow">Течія</button>
+      <button type="button" data-style="glass">Скло</button>
+    </div>
+  </div>
   <div class="corners">
     <span class="label">Кути</span>
     <div class="switch" role="group" aria-label="Кути">
@@ -255,7 +269,21 @@
     ['Профіль', [['L1Profile', 'Профіль'], ['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню'], ['L2Account', 'Видалення облікового запису']]],
   ];
   const WATCH = [['', [['Start', 'Початок'], ['Workout', 'Тренування'], ['Zones', 'Зони пульсу'], ['Route', 'Маршрут'], ['Controls', 'Керування'], ['Slow', 'Сповільніться'], ['Km', 'Кілометр'], ['OffRoute', 'Поверніться на маршрут']]]];
-  const MODES = { flow: { groups: PHONE, first: 'L1Home' }, watch: { groups: WATCH, first: 'Start' } };
+  // «Скло» (напрям Ж): its screens as they were before the demo became «Течія» only
+  const GLASS = [
+    ['', [['Home', 'Головна'], ['Home2', 'Головна, варіант 2'], ['Blogs', 'Блоги та відео']]],
+    ['Тренування в клубі', [['Clubs', 'Тренування у клубах'], ['Schedule', 'Розклад'], ['Calendar', 'Календар'], ['Map', 'Мапа'], ['Club', 'Клуб'], ['Event', 'Заняття клубу']]],
+    ['Персональні тренування', [['Personal', 'Персональні тренування'], ['Videos', 'Відеотренування'], ['Locations', 'Локації'], ['Start', 'Розпочати тренування'], ['Workout', 'Тренування']]],
+    ['Темна тема', [['EventDark', 'Заняття клубу'], ['WorkoutDark', 'Тренування']]],
+    ['Рівень 1 чинного додатка', [['L1Splash', 'Сплеш'], ['L1Home', 'Головна'], ['L1Map', 'Мапа'], ['L1Video', 'Відео'], ['L1Workout', 'Тренування'], ['L1Profile', 'Профіль']]],
+    ['Рівень 2: вхід', [['L2Welcome', 'Вітання']]],
+    ['Рівень 2: головна', [['L2Clubs', 'Клуби'], ['L2ClubType', 'Опис типу клубу'], ['L2Events', 'Календар заходів'], ['L2Blog', 'Блог'], ['L2Notifications', 'Сповіщення'], ['L2QR', 'QR-сканер']]],
+    ['Рівень 2: мапа', [['L2ParkSheet', 'Шторка парку'], ['L2RouteSheet', 'Шторка маршруту'], ['L2MapFilter', 'Фільтр мапи'], ['L2Bookmarks', 'Обрані маршрути'], ['L2Search', 'Пошук адреси']]],
+    ['Рівень 2: відео', [['L2VideoLevel', 'Вибір рівня'], ['L2Warmup', 'Розминка'], ['L2Doctor', 'Поради лікаря']]],
+    ['Рівень 2: тренування', [['L2ActivityType', 'Вибір активності'], ['L2HeartZones', 'Зони пульсу'], ['L2HeartMonitor', 'Пульсометр'], ['L2Countdown', 'Відлік']]],
+    ['Рівень 2: профіль', [['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню']]],
+  ];
+  const MODES = { flow: { groups: PHONE, first: 'L1Home', p: 'FLOW' }, glass: { groups: GLASS, first: 'L1Home', p: 'GLASS' }, watch: { groups: WATCH, first: 'Start' } };
 
   // Entries of the list that are another state of a screen: [screen, the query that opens it]
   const STATES = {
@@ -264,12 +292,12 @@
   };
   const stateOf = (file, query) => Object.keys(STATES).find((k) => STATES[k][0] === file && query === '?' + STATES[k][1]) || file;
 
-  // Links shared earlier: any style (#c/…, #ios/…, #android/…, #glass/…) opens the same screen here,
+  // Links shared earlier: #c/…, #ios/… and #android/… open the same screen in «Течія» (#glass/… opens «Скло»),
   // a screen that was a duplicate opens its replacement.
   const MOVED = { L2ClubType: 'L2Clubs', Map: 'L1Map', Locations: 'L1Map', Videos: 'L1Video', Start: 'L1Workout', Calendar: 'L2Events', Schedule: 'L2Events', Blogs: 'L2Blog', EventDark: 'Event', WorkoutDark: 'Workout' };
 
   // Screens with a photo under the status bar: light status bar text there, as on iOS.
-  const PHOTO_TOP = ['Home', 'Event', 'L3Park', 'L3Route', 'L3Post'];
+  const PHOTO_TOP = { flow: ['Home', 'Event', 'L3Park', 'L3Route', 'L3Post'], glass: ['Club', 'Event', 'Personal'] };
 
   // The map takes every swipe, so on a phone its screen fits the window: there is nothing to scroll to.
   const WHOLE = ['L1Map'];
@@ -283,7 +311,8 @@
   const phone = matchMedia('(max-width: 700px)');
   let mode = '';
   let screen = '';
-  const last = { flow: 'L1Home', watch: 'Start' };
+  const last = { flow: 'L1Home', glass: 'L1Home', watch: 'Start' };
+  let style = 'flow'; // the phone's style: «Течія» or «Скло»
 
   const has = (m, s) => MODES[m].groups.some(([, items]) => items.some(([id]) => id === s));
 
@@ -309,13 +338,15 @@
       $('#screens').append(box);
     }
   }
-  for (const b of all('[data-mode]')) b.onclick = () => go(b.dataset.mode, last[b.dataset.mode]);
+  for (const b of all('[data-mode]')) b.onclick = () => { const m = b.dataset.mode === 'watch' ? 'watch' : style; go(m, last[m]); };
+  for (const b of all('[data-style]')) b.onclick = () => go(b.dataset.style, screen);
   for (const b of all('[data-page]')) b.onclick = () => go('watch', b.dataset.page);
   mscr.onchange = () => go(mode, mscr.value);
 
   function sync() {
     last[mode] = screen;
-    for (const b of all('[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+    for (const b of all('[data-mode]')) b.setAttribute('aria-pressed', String((b.dataset.mode === 'watch') === (mode === 'watch')));
+    for (const b of all('[data-style]')) b.setAttribute('aria-pressed', String(b.dataset.style === style));
     for (const b of all('[data-page]')) b.setAttribute('aria-pressed', String(b.dataset.page === screen));
     $('#pages').classList.toggle('on', mode === 'watch' && screen !== 'Start');
     $('#credit').classList.toggle('on', mode === 'watch' && screen === 'Route');
@@ -348,14 +379,15 @@
     if (!has(m, scr)) scr = MODES[m].first;
     const other = m !== mode;
     mode = m;
+    if (mode !== 'watch') style = mode;
     screen = scr;
     if (other) {
       document.body.classList.toggle('on-watch', mode === 'watch');
       device.className = `device ${mode === 'watch' ? 'watch' : 'iphone'}`;
       list();
     }
-    const [name, query] = STATES[screen] || [screen];
-    app.src = mode === 'watch' ? `screens/watch.html#${screen}` : `screens/FLOW-${name}.dc.html${query ? '?' + query : ''}`;
+    const [name, query] = (mode === 'flow' && STATES[screen]) || [screen];
+    app.src = mode === 'watch' ? `screens/watch.html#${screen}` : `screens/${MODES[mode].p}-${name}.dc.html${query ? '?' + query : ''}`;
     sync();
     layout();
   }
@@ -404,9 +436,9 @@
   app.addEventListener('load', () => {
     let file = '';
     try { file = app.contentWindow.location.pathname.split('/').pop(); } catch (e) { return; }
-    const m = file.match(/^FLOW-(\w+)\.dc\.html$/);
-    if (!m || mode !== 'flow') { device.classList.remove('on-dark', 'photo-top'); return; }
-    const at = stateOf(m[1], app.contentWindow.location.search);
+    const m = file.match(/^(FLOW|GLASS)-(\w+)\.dc\.html$/);
+    if (!m || mode !== (m[1] === 'GLASS' ? 'glass' : 'flow')) { device.classList.remove('on-dark', 'photo-top'); return; }
+    const at = mode === 'flow' ? stateOf(m[2], app.contentWindow.location.search) : m[2];
     if (at !== screen) { screen = at; sync(); layout(); }
     // Light status bar over dark screens
     let dark = false;
@@ -416,7 +448,7 @@
       dark = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] < 110;
     } catch (e) {}
     device.classList.toggle('on-dark', dark);
-    device.classList.toggle('photo-top', PHOTO_TOP.includes(m[1]));
+    device.classList.toggle('photo-top', PHOTO_TOP[mode].includes(m[2]));
   });
 
   // Corners of the phone screens: round or superellipse (screens/corners.js). The choice is remembered.
@@ -429,7 +461,7 @@
       if (b.dataset.corners === 'se') b.disabled = !CAN_SE;
     }
     for (const n of all('.corners .note')) n.hidden = CAN_SE;
-    if (mode !== 'flow') return;
+    if (mode === 'watch') return;
     try {
       const w = app.contentWindow;
       if (w.apCorners) w.apCorners(se);
