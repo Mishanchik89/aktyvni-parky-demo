@@ -58,6 +58,10 @@
     white-space: nowrap;
   }
   .switch button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 3px 8px rgba(15, 28, 34, .12); }
+  .switch button:disabled { opacity: .45; cursor: default; }
+
+  .corners .note { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 16px; }
+  body.on-watch .corners { display: none; }
 
   .screens { margin-left: -10px; }
   .group + .group { margin-top: 16px; }
@@ -147,6 +151,9 @@
       border-bottom: 1px solid var(--line);
     }
     .mbar .switch button { height: 34px; font-size: 13px; }
+    .mbar .corners { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 10px; }
+    .mbar .corners .label { margin: 0; }
+    .mbar .corners .note { grid-column: 1 / -1; }
     .mbar select {
       width: 100%;
       height: 40px;
@@ -177,6 +184,14 @@
     <button type="button" data-mode="flow">Телефон</button>
     <button type="button" data-mode="watch">Apple Watch</button>
   </div>
+  <div class="corners">
+    <h2 class="label">Кути</h2>
+    <div class="switch" role="group" aria-label="Кути">
+      <button type="button" data-corners="round">Звичайні</button>
+      <button type="button" data-corners="se">Суперeліпс</button>
+    </div>
+    <p class="note" hidden>Суперeліпс показують Chrome і Edge, Safari поки ні</p>
+  </div>
   <section class="list">
     <h2 class="label">Екрани</h2>
     <nav class="screens" id="screens" aria-label="Екрани"></nav>
@@ -189,6 +204,14 @@
     <button type="button" data-mode="watch">Apple Watch</button>
   </div>
   <label><span class="vh">Екран</span><select id="mscr"></select></label>
+  <div class="corners">
+    <span class="label">Кути</span>
+    <div class="switch" role="group" aria-label="Кути">
+      <button type="button" data-corners="round">Звичайні</button>
+      <button type="button" data-corners="se">Суперeліпс</button>
+    </div>
+    <p class="note" hidden>Суперeліпс показують Chrome і Edge, Safari поки ні</p>
+  </div>
 </div>
 
 <main>
@@ -395,6 +418,36 @@
     device.classList.toggle('on-dark', dark);
     device.classList.toggle('photo-top', PHOTO_TOP.includes(m[1]));
   });
+
+  // Corners of the phone screens: round or superellipse (screens/corners.js). The choice is remembered.
+  const CAN_SE = CSS.supports('corner-shape', 'squircle');
+  let se = false;
+  try { se = CAN_SE && localStorage.getItem('ap-corners') === 'se'; } catch (e) {}
+  function corners() {
+    for (const b of all('[data-corners]')) {
+      b.setAttribute('aria-pressed', String((b.dataset.corners === 'se') === se));
+      if (b.dataset.corners === 'se') b.disabled = !CAN_SE;
+    }
+    for (const n of all('.corners .note')) n.hidden = CAN_SE;
+    if (mode !== 'flow') return;
+    try {
+      const w = app.contentWindow;
+      if (w.apCorners) w.apCorners(se);
+      else if (se) {
+        const s = w.document.createElement('script');
+        s.src = 'corners.js';
+        s.onload = () => w.apCorners(se);
+        w.document.head.append(s);
+      }
+    } catch (e) {}
+  }
+  for (const b of all('[data-corners]')) b.onclick = () => {
+    se = b.dataset.corners === 'se';
+    try { localStorage.setItem('ap-corners', se ? 'se' : 'round'); } catch (e) {}
+    corners();
+  };
+  app.addEventListener('load', corners);
+  corners();
 
   addEventListener('resize', layout);
   phone.addEventListener('change', layout);
