@@ -40,14 +40,20 @@ window.apClubs = (() => {
   list.forEach((c, i) => { c.href = `FLOW-Club.dc.html?club=${i}`; });
   const way = new URLSearchParams(location.search);
   // The club of the screen «Клуб»: from the catalogue, the organiser of the «Бокс» event or the sample «Липа»
-  const club = list[way.get('club')] || (way.get('club') === 'total' ? { name: 'Total Combat [52]', type: '', img: 'img/ap-group.jpg', pos: '50% 40%', href: 'FLOW-Club.dc.html?club=total' } : { name: 'Липа', href: 'FLOW-Club.dc.html', sample: true });
+  // The club a coach creates on «Новий клуб»: the sample, or what was typed there before «Опублікувати»
+  const SAMPLE = { name: 'Ранкова пробіжка в Гідропарку', slogan: 'Бігаємо разом тричі на тиждень', about: 'Бігаємо 5–8 км алеями Гідропарку. Темп підбираємо під групу, новачкам раді.', addr: 'Гідропарк, Рівне' };
+  const made = () => { try { return JSON.parse(sessionStorage.getItem('ap-new-club')); } catch (e) { return null; } };
+  const mine = Object.assign({}, SAMPLE, made(), { type: '', members: 1, own: true, href: 'FLOW-Club.dc.html?club=new' });
+  const club = way.get('club') === 'new' ? mine : list[way.get('club')] || (way.get('club') === 'total' ? { name: 'Total Combat [52]', type: '', img: 'img/ap-group.jpg', pos: '50% 40%', href: 'FLOW-Club.dc.html?club=total' } : { name: 'Липа', href: 'FLOW-Club.dc.html', sample: true });
   const stands = () => { try { return JSON.parse(sessionStorage.getItem('ap-club')) || {}; } catch (e) { return {}; } };
   if (way.has('all') || TYPES[way.get('type')]) {
     set(Object.assign({}, EMPTY, { types: way.has('all') ? [] : [TYPES[way.get('type')]] }));
     history.replaceState(null, '', location.pathname);
   }
   return {
-    list, EMPTY, TYPES, get, set, club,
+    list, EMPTY, TYPES, get, set, club, SAMPLE, mine,
+    made: () => !!made(),
+    make(c) { try { sessionStorage.setItem('ap-new-club', JSON.stringify(c)); } catch (e) {} },
     // '' | 'asked' | 'in'; the club asked last is the one the notification says «Вас прийнято» about
     standing: () => stands()[club.name] || '',
     stand(how) {

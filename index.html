@@ -261,7 +261,7 @@
   const PHONE = [
     ['Вхід', [['L1Splash', 'Заставка'], ['L2Welcome', 'Вітання'], ['L2Reg1', 'Реєстрація, крок 1'], ['L2Reg2', 'Реєстрація, крок 2'], ['L2Reg3', 'Реєстрація, крок 3'], ['L2Login', 'Вхід'], ['L2Reset', 'Відновлення пароля'], ['L2Finish', 'Завершіть реєстрацію'], ['L2Contacts', 'Підтвердьте контакти']]],
     ['Головна', [['L1Home', 'Головна, варіант 1'], ['Home', 'Головна, варіант 2'], ['Home2', 'Головна, варіант 3'], ['L2Notifications', 'Сповіщення'], ['L2NotifySettings', 'Налаштування сповіщень'], ['Personal', 'Персональні тренування'], ['L2Blog', 'Блоги'], ['L3Post', 'Пост у блозі']]],
-    ['Клуби й заходи', [['Clubs', 'Тренування у клубах'], ['L2ClubsMap', 'Мапа клубів'], ['L2Clubs', 'Клуби'], ['L2ClubsFilter', 'Фільтр клубів'], ['Club', 'Клуб'], ['ClubAsked', 'Заявку подано'], ['ClubLeft', 'Ви покинули клуб'], ['L2Events', 'Календар заходів'], ['Event', 'Захід'], ['EventNotIn', 'Ви не в клубі'], ['L3EventQR', 'QR-код заходу'], ['L3Person', 'Профіль учасника']]],
+    ['Клуби й заходи', [['Clubs', 'Тренування у клубах'], ['L2ClubsMap', 'Мапа клубів'], ['L2Clubs', 'Клуби'], ['L2ClubsCoach', 'Клуби: тренер'], ['L2ClubCreate', 'Новий клуб'], ['L2ClubsFilter', 'Фільтр клубів'], ['Club', 'Клуб'], ['ClubOwn', 'Клуб: власник'], ['ClubAsked', 'Заявку подано'], ['ClubLeft', 'Ви покинули клуб'], ['L2Events', 'Календар заходів'], ['Event', 'Захід'], ['EventNotIn', 'Ви не в клубі'], ['L3EventQR', 'QR-код заходу'], ['L3Person', 'Профіль учасника']]],
     ['Відеотренування', [['L1Video', 'Відеотренування'], ['L2VideoLevel', 'Вибір рівня'], ['L3Player', 'Відео'], ['L3PlayerFull', 'Відео на весь екран'], ['L2Warmup', 'Розминка'], ['L2Doctor', 'Поради лікаря']]],
     ['Мапа', [['L1Map', 'Мапа'], ['L2ParkSheet', 'Парк'], ['L3Park', 'Інформація про парк'], ['L3Coach', 'Профіль тренера'], ['L2RouteSheet', 'Маршрут'], ['L3Route', 'Інформація про маршрут'], ['L3RoutePhoto', 'Фото маршруту'], ['L2MapFilter', 'Фільтр'], ['L2Search', 'Пошук адреси'], ['L2Bookmarks', 'Обрані маршрути']]],
     ['Сканер', [['L2QR', 'Сканер']]],
@@ -287,7 +287,7 @@
 
   // Entries of the list that are another state of a screen: [screen, the query that opens it]
   const STATES = {
-    L2Clubs: ['L2Clubs', 'all'], L2ClubsMap: ['L2ClubsMap', 'all'], ClubAsked: ['Club', 'open=asked'], ClubLeft: ['Club', 'open=left'], EventNotIn: ['Event', 'e=box&open=notin'],
+    L2Clubs: ['L2Clubs', 'all'], L2ClubsMap: ['L2ClubsMap', 'all'], ClubAsked: ['Club', 'open=asked'], ClubLeft: ['Club', 'open=left'], L2ClubsCoach: ['L2Clubs', 'tab=mine&coach'], ClubOwn: ['Club', 'club=new'], EventNotIn: ['Event', 'e=box&open=notin'],
     L1WorkoutFirst: ['L1Workout', 'first'], L2HeartMonitorOff: ['L2HeartMonitor', 'bt-off'],
     L3SaveFeel: ['L3Save', 'open=feel'], L3SaveCover: ['L3Save', 'open=cover'], L3SaveDelete: ['L3Save', 'open=delete'],
   };
