@@ -20,7 +20,7 @@
 </style>
 </helmet>
 <div class="fl-root k-page">
-<div style="position: absolute; left: 0; right: 0; top: 0; height: 260px"><sc-if value="{{ sample }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 260px"><sc-if value="{{ mapTop }}">
     <div class="map-drawn"><svg viewBox="0 0 390 260" width="390" height="260" aria-hidden="true" style="position: absolute; inset: 0">
       <rect width="390" height="260" fill="#e6e9e4"/>
       <g fill="#dadfd9"><rect x="306" y="20" width="70" height="46" rx="6"/><rect x="14" y="26" width="52" height="40" rx="6"/><rect x="326" y="190" width="54" height="48" rx="6"/></g>
@@ -30,12 +30,13 @@
       <text x="204" y="136" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="13" font-style="italic" fill="#245b6f" letter-spacing="0.02em">Басівкутське озеро</text>
     </svg></div>
     <div data-map="club" data-own data-credit="216px" style="position: absolute; inset: 0"></div>
-    <span class="map-drawn" aria-hidden="true" style="position: absolute; left: 102px; top: 186px; width: 20px; height: 20px; border-radius: 999px; background: #0b627c; box-shadow: 0 0 0 3px #ffffff, 0 2px 6px rgba(15,28,34,0.3)"></span></sc-if><sc-if value="{{ real }}"><img src="{{ c.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ c.pos }}"></sc-if>
+    <span class="map-drawn" aria-hidden="true" style="position: absolute; left: 102px; top: 186px; width: 20px; height: 20px; border-radius: 999px; background: #0b627c; box-shadow: 0 0 0 3px #ffffff, 0 2px 6px rgba(15,28,34,0.3)"></span></sc-if><sc-if value="{{ photo }}"><img src="{{ c.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ c.pos }}"></sc-if>
   </div>
   <div class="fl-scroll club" inert="{{ busy }}" style="padding: 20px 16px 116px">
     <div style="display: flex; align-items: center; gap: 14px; padding: 0 4px"><span aria-hidden="true" class="logo">{{ letter }}</span><div style="min-width: 0"><h1 class="name">{{ title }}</h1><sc-if value="{{ sub }}"><p class="k-sub">{{ sub }}</p></sc-if></div></div>
     <sc-if value="{{ out }}"><button type="button" class="k-btn main fl-press" style="margin-top: 16px" onClick="{{ apply }}">Подати заявку</button></sc-if>
     <sc-if value="{{ asked }}"><div class="state"><span role="status" class="pill"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-check"/></svg>Заявку подано</span><button type="button" class="k-link act" onClick="{{ recall }}">Відкликати заявку</button></div></sc-if>
+    <sc-if value="{{ own }}"><div class="state"><span role="status" class="pill"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-check"/></svg>Ви власник клубу</span></div></sc-if>
     <sc-if value="{{ member }}"><div class="state"><span role="status" class="pill"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-check"/></svg>Ви учасник</span><button type="button" class="k-link act" style="color: #c4312a" onClick="{{ askLeave }}">Покинути клуб</button></div></sc-if>
     <div class="k-chips" role="group" aria-label="Розділи клубу" style="margin-top: 14px"><sc-for list="{{ tabs }}" as="b"><button type="button" class="k-chip" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}">{{ b.label }}</button></sc-for></div>
     <div style="margin-top: 10px">
@@ -68,10 +69,10 @@
           <div style="display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; box-shadow: inset 0 -0.5px 0 rgba(15,28,34,0.14)"><span>Де</span><span style="color: #53636b; text-align: right">Гідропарк, головний вхід</span></div>
           <div style="display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; box-shadow: inset 0 -0.5px 0 rgba(15,28,34,0.14)"><span>Для кого</span><span style="color: #53636b; text-align: right">дорослі, ветерани й ветеранки</span></div>
           <p style="margin: 12px 0 0; font-size: 15px; line-height: 21px; color: #53636b">Ходимо 5–7 км алеями Гідропарку. Палиці видаємо на перших заняттях, темп підбираємо під групу.</p>
-        </div></sc-if><sc-if value="{{ facts }}"><div class="k-card"><sc-if value="{{ c.type }}"><div class="k-kv"><span>Тип клубу</span><span>{{ c.type }}</span></div></sc-if><sc-if value="{{ c.addr }}"><div class="k-kv"><span>Адреса</span><span>{{ c.addr }}</span></div></sc-if><sc-if value="{{ c.members }}"><div class="k-kv"><span>Учасників</span><span>{{ c.members }}</span></div></sc-if></div></sc-if>
+        </div></sc-if><sc-if value="{{ facts }}"><div class="k-card"><sc-if value="{{ c.slogan }}"><div class="k-kv"><span>Гасло</span><span>{{ c.slogan }}</span></div></sc-if><sc-if value="{{ c.type }}"><div class="k-kv"><span>Тип клубу</span><span>{{ c.type }}</span></div></sc-if><sc-if value="{{ c.addr }}"><div class="k-kv"><span>Адреса</span><span>{{ c.addr }}</span></div></sc-if><sc-if value="{{ c.members }}"><div class="k-kv"><span>Учасників</span><span>{{ c.members }}</span></div></sc-if><sc-if value="{{ c.about }}"><p style="margin: 0; padding: 12px 16px 16px; font-size: 15px; line-height: 21px; color: #53636b">{{ c.about }}</p></sc-if></div></sc-if>
     </div>
   </div>
-  <div class="k-top" inert="{{ busy }}"><a href="FLOW-L2Clubs.dc.html" data-back="L2ClubsMap" aria-label="Назад" class="k-round"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-caret-left"/></svg></a><button type="button" aria-label="Поділитися" class="k-round" onClick="{{ share }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-export"/></svg></button></div>
+  <div class="k-top" inert="{{ busy }}"><a href="{{ backHref }}" data-back="L2ClubsMap" aria-label="Назад" class="k-round"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-caret-left"/></svg></a><button type="button" aria-label="Поділитися" class="k-round" onClick="{{ share }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-export"/></svg></button></div>
   <div class="{{ dim }}" onClick="{{ close }}"></div>
   <section class="{{ askedCls }}" role="alertdialog" aria-modal="true" aria-labelledby="d-asked" inert="{{ askedShut }}"><h2 class="k-h3" id="d-asked">Заявку подано</h2><p class="k-sub" style="margin-top: 8px">Тренер клубу розгляне її найближчим часом</p><button type="button" class="k-btn main fl-press" style="margin-top: 20px" onClick="{{ close }}">Зрозуміло</button></section>
   <section class="{{ leaveCls }}" role="alertdialog" aria-modal="true" aria-labelledby="d-leave" inert="{{ leaveShut }}"><h2 class="k-h3" id="d-leave">Покинути клуб «{{ c.name }}»?</h2><p class="k-sub" style="margin-top: 8px">Ви більше не бачитимете його розклад і блог</p><button type="button" class="k-btn stop fl-press" style="margin-top: 20px" onClick="{{ leave }}">Покинути</button><button type="button" class="k-btn  fl-press" style="margin-top: 4px" data-first onClick="{{ close }}">Скасувати</button></section>
@@ -93,9 +94,10 @@ class Component extends DCLogic {
     const set = (stand, then) => () => { apClubs.stand(stand); this.setState({ open: then }); };
     const sample = !!c.sample;
     return {
-      c, sample, real: !sample, title: sample ? 'Клуб «Липа»' : c.name, letter: (c.name.match(/[\p{L}\d]/u) || [''])[0].toUpperCase(),
+      c, sample, mapTop: sample || !!c.own, photo: !sample && !c.own, own: !!c.own,
+      backHref: c.own ? 'FLOW-L2Clubs.dc.html?tab=mine&coach' : 'FLOW-L2Clubs.dc.html', title: sample ? 'Клуб «Липа»' : c.name, letter: (c.name.match(/[\p{L}\d]/u) || [''])[0].toUpperCase(),
       sub: sample ? 'Скандинавська ходьба, 34 учасники' : [c.type, c.members ? people(c.members) : ''].filter(Boolean).join(', '), members: c.members ? people(c.members) : '',
-      out: !how, asked: how === 'asked', member: how === 'in',
+      out: !how && !c.own, asked: how === 'asked' && !c.own, member: how === 'in' && !c.own,
       tabs: ['Розклад', 'Активності', 'Блог', 'Учасники', 'Про клуб'].map((label, i) => ({ label, on: i === tab, pick: (e) => { this.setState({ tab: i }); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: kit.calm() ? 'auto' : 'smooth' }); } })),
       plan: tab === 0 && sample, noPlan: tab === 0 && !sample, acts: tab === 1, blog: tab === 2,
       people: tab === 3 && sample, count: tab === 3 && !sample, about: tab === 4 && sample, facts: tab === 4 && !sample,
