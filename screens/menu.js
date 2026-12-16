@@ -79,20 +79,19 @@
 .ap-glass{background:rgba(255,255,255,0.9);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
   box-shadow:inset 0 0.5px 0 rgba(255,255,255,0.9),inset 0 0 0 0.5px rgba(15,28,34,0.08),0 10px 30px rgba(15,28,34,0.14)}
 .ap-menu,.ap-pop{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI',Roboto,sans-serif}
-.ap-menu{position:absolute;left:16px;top:756px;width:286px;height:64px;box-sizing:border-box;padding:6px;border-radius:32px;display:flex;z-index:22;transition:width 360ms cubic-bezier(0.2,0.8,0.2,1)}
-.ap-menu.min{width:64px}
-.ap-tab,.ap-tab:hover{all:unset;box-sizing:border-box;flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:26px;color:#53636b;font-size:10px;line-height:13px;font-weight:600;transition:transform 140ms ease-out,flex-grow 360ms cubic-bezier(0.2,0.8,0.2,1),opacity 200ms ease}
-.ap-lbl{max-height:13px;transition:opacity 160ms ease,max-height 240ms ease}
+.ap-menu{position:absolute;left:16px;top:764px;width:294px;height:56px;box-sizing:border-box;padding:6px;border-radius:28px;display:flex;z-index:22;transition:width 360ms cubic-bezier(0.2,0.8,0.2,1)}
+.ap-menu.min{width:56px}
+.ap-tab,.ap-tab:hover{all:unset;box-sizing:border-box;flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:22px;color:#53636b;font-size:10px;line-height:13px;font-weight:600;transition:transform 140ms ease-out,flex-grow 360ms cubic-bezier(0.2,0.8,0.2,1),opacity 200ms ease}
+.ap-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ap-menu.min .ap-tab:not(.ap-face){flex-grow:0;opacity:0;visibility:hidden}
-.ap-menu.min .ap-lbl{opacity:0;max-height:0}
 .ap-tab:active,.ap-rec:active{transform:scale(0.96);transition:transform 60ms ease-out}
 .ap-tab[aria-current],.ap-tab[aria-current]:hover,.ap-tab[aria-expanded=true],.ap-tab[aria-expanded=true]:hover{background:rgba(11,98,124,0.10);color:#0b627c}
-.ap-rec,.ap-rec:hover{position:absolute;left:310px;top:756px;width:64px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;color:#c4312a;z-index:18;transition:transform 140ms ease-out}
+.ap-rec,.ap-rec:hover{position:absolute;left:318px;top:764px;width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;color:#c4312a;z-index:18;transition:transform 140ms ease-out}
 .ap-tab:focus-visible,.ap-rec:focus-visible,.ap-pop a:focus-visible{outline:2px solid #0b627c;outline-offset:2px}
 .ap-dim{position:absolute;left:0;top:0;width:390px;height:844px;z-index:20;background:rgba(8,24,30,0.28);opacity:0;visibility:hidden;transition:opacity 200ms ease,visibility 0s linear 200ms}
 .ap-dim.on{opacity:1;visibility:visible;transition:opacity 200ms ease}
-.ap-pop{position:absolute;left:16px;top:430px;width:286px;height:316px;box-sizing:border-box;padding:8px;border-radius:28px;z-index:21;touch-action:none;
-  opacity:0;visibility:hidden;transform:scale(0.92);transform-origin:248px 100%;transition:transform 240ms cubic-bezier(0.2,0.8,0.2,1),opacity 180ms ease,visibility 0s linear 240ms}
+.ap-pop{position:absolute;left:16px;top:438px;width:294px;height:316px;box-sizing:border-box;padding:8px;border-radius:28px;z-index:21;touch-action:none;
+  opacity:0;visibility:hidden;transform:scale(0.92);transform-origin:253px 100%;transition:transform 240ms cubic-bezier(0.2,0.8,0.2,1),opacity 180ms ease,visibility 0s linear 240ms}
 .ap-pop.on{opacity:1;visibility:visible;transform:none;transition:transform 320ms cubic-bezier(0.2,0.8,0.2,1),opacity 160ms ease}
 .ap-pop.drag{transition:none}
 .ap-pop a,.ap-pop a:hover{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:14px;align-items:center;height:50px;padding:0 14px;border-radius:20px;color:#0f1c22;text-decoration:none;font-size:17px;line-height:22px;letter-spacing:-0.008em;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
