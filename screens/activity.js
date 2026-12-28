@@ -1,4 +1,5 @@
-/* The activity picked on «Вибір активності»: shared by that screen, «Тренування» and the running workout. */
+/* The activity picked on «Вибір активності»: shared by that screen, «Тренування» and the running workout.
+   With it the heart rate zones: the same bounds and colours as on «Зони пульсу». */
 window.apActivity = (() => {
   'use strict';
   const list = [
@@ -8,8 +9,19 @@ window.apActivity = (() => {
     { name: 'Велоспорт', icon: 'M208,112a47.81,47.81,0,0,0-16.93,3.09L165.93,72H192a8,8,0,0,1,8,8,8,8,0,0,0,16,0,24,24,0,0,0-24-24H152a8,8,0,0,0-6.91,12l11.65,20H99.26L82.91,60A8,8,0,0,0,76,56H48a8,8,0,0,0,0,16H71.41L85.12,95.51,69.41,117.06a48.13,48.13,0,1,0,12.92,9.44l11.59-15.9L125.09,164A8,8,0,1,0,138.91,156l-30.32-52h57.48l11.19,19.17A48,48,0,1,0,208,112ZM80,160a32,32,0,1,1-20.21-29.74l-18.25,25a8,8,0,1,0,12.92,9.42l18.25-25A31.88,31.88,0,0,1,80,160Zm128,32a32,32,0,0,1-22.51-54.72L201.09,164A8,8,0,1,0,214.91,156L199.3,129.21A32,32,0,1,1,208,192Z' },
     { name: 'Зал/майданчик', icon: 'M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.82c0,.06,0,.12,0,.18s0,.12,0,.18V192Zm32-24H208V88h16Z' }
   ];
+  // top is the upper bound, beats a minute; under 92 it is rest
+  const zones = [
+    { name: 'Легко', color: '#1ebdc1', top: 109 }, { name: 'Спалювання жиру', color: '#b0c105', top: 128 }, { name: 'Аеробна', color: '#ffcc00', top: 146 },
+    { name: 'Анаеробна', color: '#ff9500', top: 164 }, { name: 'Верхня межа', color: '#ff3b30', top: Infinity },
+  ];
+  const read = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
   return {
-    list,
+    list, zones,
+    zone: (hr) => (hr < 92 ? -1 : zones.findIndex((z) => hr <= z.top)),
+    hr: () => read('ap-hr') === '1',
+    // «Показувати зони пульсу»: on until switched off
+    showZones: () => read('ap-zones') !== '0',
+    setZones(on) { try { sessionStorage.setItem('ap-zones', on ? '1' : '0'); } catch (e) {} },
     get() {
       try { const i = +sessionStorage.getItem('ap-activity'); return list[i] ? i : 0; } catch (e) { return 0; }
     },

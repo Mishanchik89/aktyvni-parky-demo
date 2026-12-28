@@ -244,7 +244,7 @@
     ['Головна', [['L1Home', 'Головна, варіант 1'], ['Home', 'Головна, варіант 2'], ['Home2', 'Головна, варіант 3'], ['L2Notifications', 'Сповіщення'], ['L2NotifySettings', 'Налаштування сповіщень'], ['Personal', 'Персональні тренування'], ['L2Blog', 'Блоги'], ['L3Post', 'Пост у блозі']]],
     ['Клуби й заходи', [['Clubs', 'Тренування у клубах'], ['L2ClubsMap', 'Мапа клубів'], ['L2Clubs', 'Клуби'], ['L2ClubsCoach', 'Клуби: тренер'], ['L2ClubCreate', 'Новий клуб'], ['L2ClubsFilter', 'Фільтр клубів'], ['Club', 'Клуб'], ['ClubOwn', 'Клуб: власник'], ['ClubAsked', 'Заявку подано'], ['ClubLeft', 'Ви покинули клуб'], ['L2Events', 'Календар заходів'], ['Event', 'Захід'], ['EventNotIn', 'Ви не в клубі'], ['L3EventQR', 'QR-код заходу'], ['L3Person', 'Профіль учасника']]],
     ['Відеотренування', [['L1Video', 'Відеотренування'], ['L2VideoLevel', 'Вибір рівня'], ['L3Player', 'Відео'], ['L3PlayerFull', 'Відео на весь екран'], ['L2Warmup', 'Розминка'], ['L2Doctor', 'Поради лікаря']]],
-    ['Мапа', [['L1Map', 'Мапа'], ['L2ParkSheet', 'Парк'], ['L3Park', 'Інформація про парк'], ['L3Coach', 'Профіль тренера'], ['L2RouteSheet', 'Маршрут'], ['L3Route', 'Інформація про маршрут'], ['L3RoutePhoto', 'Фото маршруту'], ['L2MapFilter', 'Фільтр'], ['L2Search', 'Пошук адреси'], ['L2Bookmarks', 'Обрані маршрути']]],
+    ['Мапа', [['L1Map', 'Мапа'], ['L3Park', 'Парк'], ['L3Coach', 'Профіль тренера'], ['L3Route', 'Маршрут'], ['L3RoutePhoto', 'Фото маршруту'], ['L2MapFilter', 'Фільтр'], ['L2Search', 'Пошук адреси'], ['L2Bookmarks', 'Обрані маршрути']]],
     ['Сканер', [['L2QR', 'Сканер']]],
     ['Тренування', [['L1Workout', 'Тренування'], ['L1WorkoutFirst', 'Перше тренування'], ['L2HeartZones', 'Зони пульсу'], ['L2HeartMonitor', 'Пульсометри'], ['L2HeartMonitorOff', 'Bluetooth вимкнено'], ['L2Countdown', 'Відлік'], ['Workout', 'Тренування триває'], ['L3Save', 'Збереження тренування'], ['L3SaveFeel', 'Самопочуття'], ['L3SaveCover', 'Фото обкладинки'], ['L3SaveDelete', 'Видалити тренування'], ['L3Training', 'Картка тренування']]],
     ['Профіль', [['L1Profile', 'Профіль'], ['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню'], ['L2Account', 'Видалення облікового запису']]],
@@ -276,7 +276,7 @@
 
   // Links shared earlier: #c/…, #ios/… and #android/… open the same screen in «Течія» (#glass/… opens «Скло»),
   // a screen that was a duplicate opens its replacement.
-  const MOVED = { L2ClubType: 'L2Clubs', Map: 'L1Map', Locations: 'L1Map', Videos: 'L1Video', Start: 'L1Workout', Calendar: 'L2Events', Schedule: 'L2Events', Blogs: 'L2Blog', EventDark: 'Event', WorkoutDark: 'Workout', L2ActivityType: 'L1Workout' };
+  const MOVED = { L2ClubType: 'L2Clubs', Map: 'L1Map', Locations: 'L1Map', Videos: 'L1Video', Start: 'L1Workout', Calendar: 'L2Events', Schedule: 'L2Events', Blogs: 'L2Blog', EventDark: 'Event', WorkoutDark: 'Workout', L2ActivityType: 'L1Workout', L2ParkSheet: 'L3Park', L2RouteSheet: 'L3Route' };
 
   // Screens with a photo under the status bar: light status bar text there, as on iOS.
   const PHOTO_TOP = { flow: ['Home', 'Event', 'L3Park', 'L3Route', 'L3Post'], glass: ['Club', 'Event', 'Personal'] };

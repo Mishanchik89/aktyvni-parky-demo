@@ -26,12 +26,12 @@
     <div style="margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) 50px; gap: 8px"><a href="{{ way }}" target="_blank" rel="noopener" class="k-btn soft fl-press"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-navigation-arrow"/></svg>Шлях до старту</a><button type="button" class="k-round white fl-press" aria-label="В обране" aria-pressed="{{ saved }}" onClick="{{ mark }}" style="width: 50px; height: 50px; border-radius: 25px; color: #0b627c"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="{{ markIcon }}"/></svg></button></div>
     <h2 class="k-h3" style="margin: 24px 4px 10px">Інформаційний блок</h2>
     <div class="k-card"><div class="k-kv"><span>Довжина</span><span>{{ km }}</span></div><div class="k-kv"><span>Покриття</span><span>Асфальт</span></div><div class="k-kv"><span>Адреса старту</span><span>Рівне</span></div><div class="k-kv"><span>Рекомендовані активності</span><span>Біг, Ходьба</span></div></div>
-    <div style="margin-top: 12px"><a href="FLOW-L2RouteSheet.dc.html" class="k-mini" aria-label="Показати на мапі"><div class="map-drawn"><svg viewBox="40 60 300 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-400" y="-400" width="1190" height="1644" fill="#e6e9e4"/><path d="M96 214 C150 176 290 178 336 236 C372 282 360 388 310 430 C256 474 142 470 104 420 C70 376 60 252 96 214Z" fill="#d3e5d2"/><path d="M160 248 C196 222 262 228 280 262 C298 298 272 338 226 346 C182 354 146 330 142 298 C140 276 146 260 160 248Z" fill="#b9d6e1"/><path d="M-10 250 L70 256M236 -10 C236 70 240 140 252 186" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/></svg></div><div data-map="route" data-own data-still data-small data-credit="156px"></div></a></div>
+    <div style="margin-top: 12px"><a href="{{ onMap }}" class="k-mini" aria-label="Показати на мапі"><div class="map-drawn"><svg viewBox="40 60 300 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-400" y="-400" width="1190" height="1644" fill="#e6e9e4"/><path d="M96 214 C150 176 290 178 336 236 C372 282 360 388 310 430 C256 474 142 470 104 420 C70 376 60 252 96 214Z" fill="#d3e5d2"/><path d="M160 248 C196 222 262 228 280 262 C298 298 272 338 226 346 C182 354 146 330 142 298 C140 276 146 260 160 248Z" fill="#b9d6e1"/><path d="M-10 250 L70 256M236 -10 C236 70 240 140 252 186" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/></svg></div><div data-map="route" data-own data-still data-small data-credit="156px"></div></a></div>
     <h2 class="k-h3" style="margin: 24px 4px 10px">Фото маршруту</h2>
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px"><sc-for list="{{ photos }}" as="f"><a href="{{ f.href }}" class="fl-press" aria-label="{{ f.name }}"><img src="{{ f.img }}" alt="" style="display: block; width: 100%; height: 92px; border-radius: 16px; object-fit: cover"></a></sc-for></div>
     <a href="FLOW-L1Workout.dc.html" class="k-btn main fl-press" style="margin-top: 24px; color: #ffffff">Почати тренування</a>
   </div>
-  <div class="k-top"><a href="FLOW-L2RouteSheet.dc.html" data-back="L2Bookmarks" aria-label="Назад" class="k-round"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-caret-left"/></svg></a><button type="button" aria-label="Поділитися" class="k-round" onClick="{{ share }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-export"/></svg></button></div>
+  <div class="k-top"><a href="FLOW-L1Map.dc.html?routes" data-back="L2Bookmarks" aria-label="Назад" class="k-round"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-caret-left"/></svg></a><button type="button" aria-label="Поділитися" class="k-round" onClick="{{ share }}"><svg class="k-i" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><use href="#k-export"/></svg></button></div>
 </div>
 </template>
 <script type="text/x-dc" id="dc-logic">
@@ -39,8 +39,8 @@ class Component extends DCLogic {
   renderVals() {
     const saved = !!kit.load('ap-route');
     return {
-      km: rivne.km(rivne.length, 3), way: rivne.way(rivne.loop[0]), saved, markIcon: saved ? '#k-bookmark-simple-fill' : '#k-bookmark-simple',
-      mark: () => { kit.save('ap-route', saved ? null : true); this.forceUpdate(); }, share: () => kit.share('Парк Шевченка', 'L2RouteSheet'),
+      onMap: 'FLOW-L1Map.dc.html?routes&at=' + rivne.loop[0], km: rivne.km(rivne.length, 3), way: rivne.way(rivne.loop[0]), saved, markIcon: saved ? '#k-bookmark-simple-fill' : '#k-bookmark-simple',
+      mark: () => { kit.save('ap-route', saved ? null : true); this.forceUpdate(); }, share: () => kit.share('Парк Шевченка', 'L3Route'),
       photos: ['trainer', 'group', 'listen'].map((n, i) => ({ img: `img/ap-${n}.jpg`, name: `Фото ${i + 1} з 3`, href: 'FLOW-L3RoutePhoto.dc.html?n=' + i })),
     };
   }
