@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Клуби — Активні парки</title>
+<link rel="stylesheet" href="web.css">
+<style>
+/* What only the list of clubs has; the rest is in web.css */
+.kinds{margin-top:24px}
+.kinds .picks{margin-top:10px}
+.kinds .chip{min-height:40px;padding:0 16px;border-radius:20px;background:var(--surface);font-weight:600;letter-spacing:-0.004em}
+.kinds .chip:hover{background:var(--lake-soft)}
+.kinds .chip[aria-pressed=true]{background:var(--lake)}
+.kinds .chip::after{inset:-2px 0}
+.bar-top .tabs{margin-bottom:-4px}
+.ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.sort{display:flex;align-items:center;gap:8px;min-width:0;font-size:15px;line-height:20px;letter-spacing:0;color:var(--muted)}
+.sort .sel{flex:1;min-width:0}
+.sort .field{min-height:44px;border-radius:22px;font-size:15px;line-height:20px;font-weight:600}
+.clubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.club{position:relative;overflow:hidden;font-size:15px;line-height:20px;letter-spacing:0;color:var(--muted);overflow-wrap:anywhere}
+.club .pic{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:var(--lake-soft);color:var(--lake);font-size:44px;line-height:1;font-weight:700}
+.club .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.club .pic .tag{position:absolute;left:12px;top:12px;background:#fff}
+.club>div+div{display:grid;gap:4px;padding:14px 16px 16px}
+.club h2{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em;color:var(--ink)}
+.club h2 a{color:inherit;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.club h2 a::after{content:"";position:absolute;inset:0;border-radius:22px}
+.club:hover h2 a{text-decoration:underline;text-underline-offset:3px}
+.club h2 a:focus-visible{outline:none}
+.club h2 a:focus-visible::after{outline:2px solid var(--lake);outline-offset:-2px}
+.club .addr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.club .far{color:var(--ink);font-weight:600}
+.world{position:relative;height:calc(100vh - var(--head) - 32px);min-height:420px;border-radius:22px;overflow:hidden;background:#e6e9e4;isolation:isolate}
+.world [data-map]{position:absolute!important;inset:0}
+.world .map-credit{top:auto!important;left:auto;right:8px;bottom:6px}
+.world .over{position:absolute;left:72px;right:16px;top:16px;z-index:4;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-end;gap:12px;pointer-events:none}
+.world .over>*{pointer-events:auto}
+.world .place,.world .say{margin:0 auto 0 0;padding:12px 16px;border-radius:22px;background:var(--surface);box-shadow:var(--float);font-size:15px;line-height:20px;letter-spacing:0}
+.world .me{background:var(--surface);box-shadow:var(--float)}
+.world .me:hover{background:var(--lake-soft)}
+.world .about{position:absolute;left:16px;bottom:32px;z-index:4;width:320px;max-width:calc(100% - 32px);padding:16px;border-radius:22px;background:var(--surface);box-shadow:var(--float);font-size:15px;line-height:20px;letter-spacing:0;color:var(--muted);overflow-wrap:anywhere}
+.world .about h2{padding-right:36px;margin-bottom:4px;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em;color:var(--ink)}
+.world .about .round{position:absolute;right:6px;top:6px}
+.world .about .btn{margin-top:12px}
+.world .maplibregl-ctrl-group{margin:16px 0 0 16px;border-radius:14px;box-shadow:var(--float)}
+.world .maplibregl-ctrl-group button{width:40px;height:40px}
+.pin{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--lake);color:#fff;border:3px solid #fff;box-shadow:0 4px 10px rgba(15,28,34,0.22);font-size:15px;line-height:20px;font-weight:700;cursor:pointer}
+.pin.many{background:#fff;color:var(--lake);border-color:var(--lake)}
+.pin.on{background:var(--ink)}
+.pin:focus-visible{outline-offset:3px}
+@media (max-width:1180px){.clubs{gap:12px}.bar-top .ways{flex:1 1 100%;justify-content:space-between}.lists.two{gap:16px;grid-template-columns:232px minmax(0,1fr)}}
+@media (max-width:1023px){.kinds .picks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px calc(-1 * var(--side)) -4px;padding:4px var(--side)}.kinds .picks::-webkit-scrollbar{display:none}.kinds .chip{flex:none}.lists.two{grid-template-columns:minmax(0,1fr);gap:12px}.world{height:calc(100svh - var(--head) - 96px)}}
+@media (max-width:767px){.clubs{grid-template-columns:minmax(0,1fr)}.bar-top,.bar-top .ways{display:grid;grid-template-columns:minmax(0,1fr)}.bar-top .seg{display:grid;width:100%}.top .btn{width:100%}.world .over{left:64px;right:12px;top:12px}.world .about{left:12px;max-width:calc(100% - 24px);width:auto;right:12px}}
+</style>
+</head>
+<body data-section="clubs">
+<main id="dc-root"></main>
+<template id="dc-tpl"><div class="wrap">
+<div class="top"><h1>Клуби</h1><sc-if value="{{ coach }}"><a href="#" class="btn main fit press">Створити клуб</a></sc-if></div>
+<div class="kinds"><h2 class="h2" id="kinds-t">Види клубів</h2><div class="picks" role="group" aria-labelledby="kinds-t"><sc-for list="{{ kinds }}" as="k"><button type="button" class="chip press" aria-pressed="{{ k.on }}" onClick="{{ k.flip }}">{{ k.name }}</button></sc-for></div></div>
+<i data-part="search"></i>
+<div class="lists two">
+<i data-part="filter"></i>
+<section>
+<div class="bar-top"><div class="tabs" role="tablist" aria-label="Клуби"><sc-for list="{{ tabs.list }}" as="t"><button type="button" role="tab" id="{{ t.id }}" aria-selected="{{ t.on }}" aria-controls="panel" tabindex="{{ t.stop }}" onClick="{{ t.pick }}" onKeydown="{{ t.key }}">{{ t.label }}</button></sc-for></div><i data-part="open"></i>
+<div class="ways"><div class="seg fit" role="group" aria-label="Вигляд"><button type="button" aria-pressed="{{ map }}" onClick="{{ toMap }}">Мапа</button><button type="button" aria-pressed="{{ list }}" onClick="{{ toList }}">Каталог</button></div>
+<sc-if value="{{ list }}"><label class="sort"><span>Сортування</span><span class="sel"><select class="field" data-v="{{ sort }}" onChange="{{ setSort }}"><option value="">За замовчуванням</option><option value="new">За датою створення (спочатку нові)</option><option value="old">За датою створення (спочатку старі)</option><option value="fresh">За датою публікації (спочатку нові)</option><option value="stale">За датою публікації (спочатку старі)</option><option value="az">За назвою (А - Я)</option><option value="za">За назвою (Я - А)</option><option value="dist">За відстанню</option><option value="less">За кількістю учасників (зростання)</option><option value="more">За кількістю учасників (спадання)</option></select><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-caret-down"/></svg></span></label></sc-if></div></div>
+<div id="panel" role="tabpanel" aria-labelledby="{{ tabId }}">
+<sc-if value="{{ list }}"><i data-part="place"></i></sc-if>
+<p class="vh" role="status">{{ said }}</p>
+<sc-if value="{{ loading }}"><div class="clubs" role="status" aria-label="Завантаження"><sc-for list="{{ bones }}" as="b"><div class="bone" style="height: 280px"></div></sc-for></div></sc-if>
+<sc-if value="{{ error }}"><div class="card none" role="alert"><p class="read">Щось пішло не так. Спробуйте пізніше або напишіть у підтримку</p><button type="button" class="btn main press" onClick="{{ retry }}">Спробувати ще раз</button></div></sc-if>
+<sc-if value="{{ nothing }}"><div class="card none"><p class="read">{{ nothing }}</p><sc-if value="{{ narrowed }}"><button type="button" class="btn soft press" onClick="{{ reset }}">Скинути фільтр</button></sc-if><sc-if value="{{ alone }}"><button type="button" class="btn main press" onClick="{{ look }}">Знайти клуб</button></sc-if></div></sc-if>
+<sc-if value="{{ cards }}"><div class="clubs"><sc-for list="{{ cards }}" as="c"><article class="card club"><div class="pic"><span aria-hidden="true">{{ c.letter }}</span><sc-if value="{{ c.img }}"><img src="{{ c.img }}" alt="" style="object-position: {{ c.pos }}"></sc-if><sc-if value="{{ mine }}"><span class="tag">{{ c.how }}</span></sc-if></div><div><h2><a href="{{ c.href }}">{{ c.title }}</a></h2><sc-if value="{{ c.type }}"><p>{{ c.type }}</p></sc-if><sc-if value="{{ c.people }}"><p>{{ c.people }}</p></sc-if><sc-if value="{{ c.addr }}"><p class="addr">{{ c.addr }}</p></sc-if><sc-if value="{{ c.away }}"><p class="far">{{ c.away }}</p></sc-if></div></article></sc-for></div></sc-if>
+<sc-if value="{{ more }}"><button type="button" class="btn soft press" style="margin-top: 16px" onClick="{{ showMore }}">Показати ще</button></sc-if>
+<sc-if value="{{ opened }}"><div class="world" hidden="{{ hideMap }}"><sc-if value="{{ noMap }}"><div class="none" role="alert"><p class="read">Щось пішло не так. Спробуйте пізніше або напишіть у підтримку</p><button type="button" class="btn main press" onClick="{{ retry }}">Спробувати ще раз</button></div></sc-if><div data-map="clubs" data-own></div>
+<div class="over"><sc-if value="{{ far }}"><p class="say" role="status">Тут клубів немає. Віддаліть мапу або змініть фільтр</p></sc-if><i data-part="place"></i><button type="button" class="btn fit me press" onClick="{{ toMe }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-navigation-arrow"/></svg>Моє місцезнаходження</button></div>
+<sc-if value="{{ sel }}"><section class="about" aria-label="{{ sel.title }}"><button type="button" class="round" aria-label="Закрити" onClick="{{ unpick }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button><h2>{{ sel.title }}</h2><p>{{ sel.type }}</p><p>{{ sel.people }}</p><p>{{ sel.addr }}</p><a href="{{ sel.href }}" class="btn main press">Відкрити клуб</a></section></sc-if></div></sc-if>
+</div></section></div></div>
+<dialog class="win" aria-labelledby="win-t"><div><sc-if value="{{ is.login }}"><h2 id="win-t" tabindex="-1">Щоб продовжити, увійдіть або зареєструйтеся</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ login }}">Увійти</button><a href="#" class="btn soft press">Зареєструватися</a><button type="button" class="btn press" onClick="{{ close }}">Скасувати</button></div></sc-if><button type="button" class="round x" aria-label="Закрити" onClick="{{ close }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></div></dialog>
+</template>
+<script type="text/x-dc" id="dc-logic">
+const PAGE = 24, UKRAINE = [[22.1, 44.3], [40.3, 52.4]];
+class Component extends DCLogic {
+  constructor() {
+    super();
+    if (web.act === 'mine') web.keep({ tab: 'mine' }); // signed in from «Мої клуби»
+    this.cat = web.catalog(this, { keys: ['kind', 'act', 'oblast', 'raion', 'hromada'], sort: '', ask: 'Пошук за клубами', title: 'Фільтр пошуку клубів', button: 'Фільтр за параметрами' });
+    this.state = { size: PAGE, map: kit.param('view') === 'map' };
+  }
+  componentDidMount() {
+    web.win(this);
+    web.app(web.who === 'owner' ? 'L2ClubsCoach' : 'L2Clubs');
+    if (web.guest && kit.param('tab') === 'mine') { web.keep({ tab: null }); this.setState({ win: 'login' }); }
+    this.after();
+  }
+  componentDidUpdate() { web.win(this); this.after(); }
+  after() {
+    this.cat.after();
+    if (this.state.map && !this.asked && document.querySelector('[data-map]')) this.start();
+    if (this.world) this.draw();
+  }
+
+  // ── Clubs: the catalogue of the app, «Липа» and Total Combat of the events, the club of the coach
+  all() {
+    if (web.state) return [];
+    const T = apClubs.TYPES, own = !web.guest && (web.who === 'owner' || apClubs.made());
+    const lypa = { club: apClubs.club, title: 'Клуб «Липа»', letter: 'Л', type: T.nordic, members: 34, acts: ['Скандинавська ходьба'], addr: 'Гідропарк, головний вхід', oblast: 'Рівненська область', raion: 'Рівненський район', hromada: 'Рівненська міська громада', at: [26.2406, 50.6130] };
+    const mine = { club: apClubs.mine, title: apClubs.mine.name, members: 1, addr: apClubs.mine.addr, oblast: 'Рівненська область', raion: 'Рівненський район', hromada: 'Рівненська міська громада', at: [26.2406, 50.6130], how: 'Ви власник' };
+    return [lypa, { club: apClubs.total }].concat(own ? mine : [], apClubs.list.map((club) => ({ club }))).map((x) => {
+      const c = Object.assign({ title: x.club.name }, x.club, x), how = web.guest || c.how ? '' : apClubs.standing(x.club), n = (c.members || 0) + (how === 'in' ? 1 : 0);
+      return Object.assign(c, {
+        n, people: c.members ? web.many(n, 'учасник', 'учасники', 'учасників') : '', how: c.how || { in: 'Ви учасник', asked: 'Заявку подано' }[how] || '', km: this.cat.far(c.at),
+        letter: c.letter || (c.title.match(/[\p{L}\d]/u) || [''])[0].toUpperCase(), href: web.to('web-club.html', x.club.href.split('?')[1]),
+      });
+    });
+  }
+  sorted(list) {
+    const cat = this.cat, name = (a, b) => a.title.localeCompare(b.title, 'uk'), more = (a, b) => b.n - a.n || name(a, b), km = (x) => (x.km == null ? 1e9 : x.km);
+    const near = (a, b) => km(a) - km(b) || more(a, b);
+    // When clubs were created and published is not known here: those four keep the first order
+    return list.sort({ az: name, za: (a, b) => name(b, a), less: (a, b) => a.n - b.n || name(a, b), more, dist: near }[cat.sort] || (cat.at ? near : more));
+  }
+
+  // ── The map: map.js draws it, the clubs on it are buttons
+  start() {
+    this.asked = true;
+    const box = document.querySelector('[data-map]'), html = document.documentElement;
+    box.camera = () => ({
+      bounds: UKRAINE, fitBoundsOptions: { padding: 24 }, maxBounds: [[12, 40], [50, 56]], minZoom: 3.5,
+      locale: { 'Map.Title': 'Мапа клубів', 'Marker.Title': 'Клуб', 'NavigationControl.ZoomIn': 'Наблизити', 'NavigationControl.ZoomOut': 'Віддалити' },
+    });
+    box.addEventListener('map', (e) => {
+      this.world = e.detail;
+      this.world.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+      this.world.on('moveend', () => this.draw());
+      this.draw();
+    });
+    const s = document.createElement('script');
+    s.src = 'map.js';
+    s.onload = () => {
+      const look = () => { if (!html.classList.contains('map-try') && !this.state.noMap) this.setState({ noMap: true }); };
+      new MutationObserver(look).observe(html, { attributes: true, attributeFilter: ['class'] });
+      look();
+    };
+    document.body.append(s);
+  }
+  // Clubs closer than a button to each other become one circle with their number
+  draw() {
+    const map = this.world, here = (this.found || []).filter((c) => c.at), groups = [];
+    for (const c of here) {
+      const p = map.project(c.at), g = groups.find((x) => Math.hypot(x.p.x - p.x, x.p.y - p.y) < 48);
+      if (g) g.clubs.push(c); else groups.push({ p, clubs: [c] });
+    }
+    const bounds = map.getBounds(), far = !here.some((c) => bounds.contains(c.at));
+    if (far !== !!this.state.far) this.setState({ far });
+    const key = groups.map((g) => g.clubs.map((c) => c.title).join()).join('|') + '#' + (this.state.sel || '');
+    if (key === this.key) return;
+    this.key = key;
+    const held = document.activeElement && document.activeElement.classList.contains('pin') ? document.activeElement.dataset.id : '';
+    for (const m of this.pins || []) m.remove();
+    this.pins = groups.map(({ clubs }) => {
+      const b = document.createElement('button'), many = clubs.length > 1, c = clubs[0];
+      const at = [0, 1].map((i) => clubs.reduce((s, x) => s + x.at[i], 0) / clubs.length);
+      b.type = 'button';
+      b.className = 'pin' + (many ? ' many' : c.title === this.state.sel ? ' on' : '');
+      b.dataset.id = c.title;
+      b.setAttribute('aria-label', many ? `Клубів поруч: ${clubs.length}` : c.title);
+      if (many) b.textContent = clubs.length; else b.innerHTML = '<svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-users-three"/></svg>';
+      b.onclick = (e) => { e.stopPropagation(); if (many) this.closer(clubs); else { this.setState({ sel: c.title }); if (!map.getBounds().contains(c.at)) map.easeTo({ center: c.at, duration: kit.calm() ? 0 : 600 }); } };
+      return new maplibregl.Marker({ element: b }).setLngLat(at).addTo(map);
+    });
+    if (held) { const b = [...document.querySelectorAll('.pin')].find((x) => x.dataset.id === held); if (b) b.focus({ preventScroll: true }); }
+  }
+  closer(clubs) {
+    const x = clubs.map((c) => c.at[0]), y = clubs.map((c) => c.at[1]), box = [[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]], duration = kit.calm() ? 0 : 900;
+    this.world.fitBounds(box, { padding: 90, maxZoom: 16, duration });
+  }
+  toMe() {
+    this.cat.locate(() => {
+      if (!this.world) return;
+      if (!this.me) { const el = document.createElement('span'); el.className = 'map-me'; el.setAttribute('aria-label', 'Ви тут'); this.me = new maplibregl.Marker({ element: el }).setLngLat(this.cat.at).addTo(this.world); }
+      this.world.flyTo({ center: this.cat.at, zoom: 9, duration: kit.calm() ? 0 : 1200 });
+    });
+  }
+
+  renderVals() {
+    const s = this.state, cat = this.cat, f = cat.f, all = this.all(), T = apClubs.TYPES;
+    const tabs = web.tabs(this, { all: 'Всі клуби', mine: 'Мої клуби' }, (id) => { if (id !== 'mine' || !web.guest) return false; this.setState({ win: 'login' }); return true; });
+    const mine = tabs.cur === 'mine' && !web.guest, base = mine ? all.filter((c) => c.how) : all;
+    const found = this.found = this.sorted(base.filter((c) => cat.has(c.title) && cat.fits(c) && (!f.kind.length || f.kind.some((k) => T[k] === c.type)) && (!f.act.length || f.act.some((a) => (c.acts || []).includes(a)))));
+    const ready = !web.state || web.state === 'empty', narrowed = cat.active(), some = ready && found.length > 0, map = !!s.map, win = s.win || '';
+    const show = (on) => () => { web.keep({ view: on ? 'map' : null }); this.setState({ map: on, sel: '' }); };
+    if (map && some) this.once = true;
+    const away = cat.sort === 'dist' || (!cat.sort && !!cat.at), cards = found.slice(0, s.size).map((c) => Object.assign({}, c, { away: away ? cat.away(c.km) : '' }));
+    const names = (list) => Object.fromEntries(list.map((x) => [x, x]));
+    return {
+      cat: cat.view([cat.many('kind', 'Тип клубу', T), cat.many('act', 'Активності', names(apClubs.ACTS), 'Пошук активності'), cat.region(all, apClubs.OBLASTS)]),
+      coach: web.who === 'owner', kinds: Object.keys(T).map((k) => ({ name: T[k] + (ready ? ` (${all.filter((c) => c.type === T[k]).length})` : ''), on: f.kind.includes(k), flip: () => cat.set('kind', f.kind.includes(k) ? f.kind.filter((x) => x !== k) : f.kind.concat(k)) })),
+      tabs, mine, tabId: 'tab-' + tabs.cur, map, list: !map, toMap: show(true), toList: show(false),
+      sort: cat.sort, setSort: (e) => { const v = e.target.value; e.target.value = cat.sort; cat.by(v); },
+      loading: web.state === 'loading', bones: [1, 2, 3, 4, 5, 6], error: web.state === 'error', retry: web.retry,
+      said: ready ? `Знайдено: ${found.length}` : '', cards: some && !map ? cards : null, more: !map && found.length > cards.length, showMore: () => this.setState({ size: s.size + PAGE }),
+      nothing: !ready || some ? '' : mine && !narrowed ? 'Ви ще не в жодному клубі. Знайдіть клуб поруч і приєднайтесь' : 'Не знайдено жодних клубів', narrowed, reset: () => cat.reset(),
+      alone: mine && !narrowed, look: () => { web.keep({ tab: null }); this.setState({ tab: 'all' }); },
+      opened: !!this.once, hideMap: !map || !some, noMap: s.noMap, far: !!s.far && !s.noMap, sel: found.find((c) => c.title === s.sel), unpick: () => this.setState({ sel: '' }), toMe: () => this.toMe(),
+      is: { [win]: true }, close: () => this.setState({ win: '' }), login: () => web.login('mine'),
+    };
+  }
+}
+</script>
+<script src="rivne.js"></script>
+<script src="events.js"></script>
+<script src="clubs.js"></script>
+<script src="kit.js"></script>
+<script src="web.js"></script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

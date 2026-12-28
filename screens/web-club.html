@@ -24,20 +24,6 @@
 .item .t:focus-visible::after{outline:2px solid var(--lake);outline-offset:-3px}
 .item .tags{margin-top:4px;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
 .item .btn{position:relative;z-index:1;justify-self:start;grid-column:1/-1;margin-top:4px}
-.cal{padding:8px 12px 12px}
-.cal header{display:flex;align-items:center;justify-content:space-between}
-.cal header b{font-size:15px;line-height:20px;font-weight:600}
-.cal header .round{color:var(--lake)}
-.days{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}
-.days>small{height:28px;font-size:13px;line-height:28px;color:var(--muted)}
-.days>span,.days>button{position:relative;width:100%;max-width:44px;height:40px;display:grid;place-items:center;color:var(--muted)}
-.days i{width:34px;height:34px;border-radius:17px;display:grid;place-items:center;font-style:normal}
-.days .now i{box-shadow:inset 0 0 0 1.5px var(--lake)}
-.days button{color:var(--ink);font-weight:600}
-.days button::after{content:"";position:absolute;bottom:7px;width:5px;height:5px;border-radius:3px;background:var(--lake)}
-.days button:hover i{background:var(--lake-soft)}
-.days button[aria-pressed=true] i{background:var(--lake);color:#fff}
-.days button[aria-pressed=true]::after{background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips li{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 12px;border-radius:20px;background:var(--surface);font-size:15px;line-height:20px;font-weight:600}
 .chips .k-i{color:var(--lake)}
@@ -67,7 +53,7 @@ html .cover .map-credit{top:6px!important;bottom:auto;justify-content:center}
 <aside><div class="card">
   <div class="pad">
     <div role="status"><sc-if value="{{ status }}"><p class="done"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-check"/></svg>{{ status }}</p></sc-if></div>
-    <sc-if value="{{ out }}"><button type="button" class="btn main press" onClick="{{ apply }}">Подати заявку</button></sc-if>
+    <sc-if value="{{ out }}"><button type="button" class="btn main press" onClick="{{ apply }}">Приєднатись до клубу</button></sc-if>
     <sc-if value="{{ asked }}"><div class="pair" style="margin-top: 4px"><button type="button" class="act" onClick="{{ askRecall }}">Відкликати заявку</button></div></sc-if>
     <sc-if value="{{ member }}"><div class="flip" style="margin-top: 8px"><span id="bell-sw">Сповіщення клубу</span><button type="button" role="switch" class="sw" aria-checked="{{ news }}" aria-labelledby="bell-sw" onClick="{{ flipNews }}"></button></div><button type="button" class="act red" onClick="{{ askLeave }}">Покинути клуб</button></sc-if>
     <sc-if value="{{ own }}"><div class="pop wide" style="margin-top: 8px"><button type="button" class="btn soft" data-pop aria-expanded="false">Керування<svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-caret-down"/></svg></button><div class="menu" hidden><sc-for list="{{ manage }}" as="m"><a href="#">{{ m }}</a></sc-for><hr><a href="#" class="red">Деактивувати клуб</a><button type="button" class="red" onClick="{{ askLeave }}">Покинути клуб</button></div></div></sc-if>
@@ -82,8 +68,8 @@ html .cover .map-credit{top:6px!important;bottom:auto;justify-content:center}
 <sc-if value="{{ on.plan }}"><sc-if value="{{ own }}"><p style="margin-bottom: 12px"><a href="#" class="btn soft fit" style="display: inline-flex">Створити захід</a></p></sc-if>
   <sc-if value="{{ noPlan }}"><div class="card empty"><p class="sub">У клубі поки немає запланованих тренувань</p><sc-if value="{{ own }}"><p class="sub">Створіть перше тренування, щоб учасники могли записатися</p></sc-if></div></sc-if>
   <sc-if value="{{ plan }}"><div class="plan">
-    <div class="card cal"><header><button type="button" class="round" aria-label="Попередній місяць" onClick="{{ prev }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-left"/></svg></button><b aria-live="polite">{{ month }}</b><button type="button" class="round" aria-label="Наступний місяць" onClick="{{ next }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-right"/></svg></button></header><div class="days"><sc-for list="{{ week }}" as="w"><small>{{ w }}</small></sc-for><sc-for list="{{ cells }}" as="d"><sc-if value="{{ d.has }}"><button type="button" class="{{ d.cls }}" aria-pressed="{{ d.on }}" aria-label="{{ d.name }}" onClick="{{ d.pick }}"><i>{{ d.n }}</i></button></sc-if><sc-if value="{{ d.none }}"><span class="{{ d.cls }}"><i>{{ d.n }}</i></span></sc-if></sc-for></div></div>
-    <div class="list"><div class="card"><sc-for list="{{ events }}" as="v"><div class="item"><p class="small">{{ v.when }}</p><a href="{{ v.href }}" class="t">{{ v.title }}</a><p class="sub" style="grid-column: 1/-1">{{ v.info }}</p><sc-if value="{{ v.tags.length }}"><p class="tags"><sc-for list="{{ v.tags }}" as="t"><span class="{{ t.cls }}">{{ t.name }}</span></sc-for></p></sc-if><sc-if value="{{ v.shut }}"><button type="button" class="btn soft fit press" onClick="{{ apply }}">Подати заявку в клуб</button></sc-if></div></sc-for></div>
+    <div class="card cal"><header><button type="button" class="round" aria-label="Попередній місяць" onClick="{{ prev }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-left"/></svg></button><b aria-live="polite">{{ month }}</b><button type="button" class="round" aria-label="Наступний місяць" onClick="{{ next }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-right"/></svg></button></header><div class="days"><sc-for list="{{ week }}" as="w"><small>{{ w }}</small></sc-for><sc-for list="{{ cells }}" as="d"><sc-if value="{{ d.has }}"><button type="button" class="{{ d.cls }} has" aria-pressed="{{ d.on }}" aria-label="{{ d.name }}" onClick="{{ d.pick }}"><i>{{ d.n }}</i></button></sc-if><sc-if value="{{ d.none }}"><span class="{{ d.cls }}"><i>{{ d.n }}</i></span></sc-if></sc-for></div></div>
+    <div class="list"><div class="card"><sc-for list="{{ events }}" as="v"><div class="item"><p class="small">{{ v.when }}</p><a href="{{ v.href }}" class="t">{{ v.title }}</a><p class="sub" style="grid-column: 1/-1">{{ v.info }}</p><sc-if value="{{ v.tags.length }}"><p class="tags"><sc-for list="{{ v.tags }}" as="t"><span class="{{ t.cls }}">{{ t.name }}</span></sc-for></p></sc-if><sc-if value="{{ v.shut }}"><button type="button" class="btn soft fit press" onClick="{{ apply }}">Приєднатись до клубу</button></sc-if></div></sc-for></div>
     <sc-if value="{{ hasPast }}"><button type="button" class="btn press" style="margin-top: 8px" aria-expanded="{{ past }}" onClick="{{ flipPast }}">{{ pastLabel }}</button></sc-if></div>
   </div></sc-if></sc-if>
 <sc-if value="{{ on.acts }}"><sc-if value="{{ acts.length }}"><ul class="chips"><sc-for list="{{ acts }}" as="a"><li><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-person-simple-walk"/></svg>{{ a }}</li></sc-for></ul></sc-if><sc-if value="{{ noActs }}"><div class="card empty"><p class="sub">Тренер ще не вказав активності клубу</p><sc-if value="{{ own }}"><a href="#" class="btn soft fit">Вказати активності</a></sc-if></div></sc-if></sc-if>
@@ -96,7 +82,7 @@ html .cover .map-credit{top:6px!important;bottom:auto;justify-content:center}
   <div class="people"><sc-if value="{{ meIn }}"><a href="#" class="person"><img class="dot" src="img/ap-avatar.jpg" alt="" width="34" height="34"><span>Миша Онищук</span></a></sc-if><sc-for list="{{ list }}" as="p"><a href="#" class="person"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-user"/></svg></span><span>{{ p }}</span></a></sc-for></div>
   <sc-if value="{{ more }}"><button type="button" class="btn press" style="margin-top: 8px" onClick="{{ showAll }}">Показати ще</button></sc-if>
 </sc-if>
-<sc-if value="{{ on.about }}"><sc-if value="{{ text.length }}"><div class="card pad" style="display: grid; gap: 12px; margin-bottom: 12px"><sc-if value="{{ c.slogan }}"><p class="h2">{{ c.slogan }}</p></sc-if><sc-for list="{{ text }}" as="p"><p class="read">{{ p }}</p></sc-for></div></sc-if><sc-if value="{{ out }}"><div class="card empty"><p class="sub">Щоб записуватися на тренування лише для учасників, подайте заявку в клуб</p><button type="button" class="btn soft fit press" onClick="{{ apply }}">Подати заявку</button></div></sc-if></sc-if>
+<sc-if value="{{ on.about }}"><sc-if value="{{ text.length }}"><div class="card pad" style="display: grid; gap: 12px; margin-bottom: 12px"><sc-if value="{{ c.slogan }}"><p class="h2">{{ c.slogan }}</p></sc-if><sc-for list="{{ text }}" as="p"><p class="read">{{ p }}</p></sc-for></div></sc-if><sc-if value="{{ out }}"><div class="card empty"><p class="sub">Щоб записуватися на тренування лише для учасників, приєднайтесь до клубу</p><button type="button" class="btn soft fit press" onClick="{{ apply }}">Приєднатись до клубу</button></div></sc-if></sc-if>
 </div></section>
 </div></div>
 <dialog class="win" aria-labelledby="win-t"><div><sc-if value="{{ is.login }}"><h2 id="win-t" tabindex="-1">Щоб продовжити, увійдіть або зареєструйтеся</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ login }}">Увійти</button><a href="#" class="btn soft press">Зареєструватися</a><button type="button" class="btn press" onClick="{{ close }}">Скасувати</button></div></sc-if><sc-if value="{{ is.asked }}"><h2 id="win-t" tabindex="-1">Заявку подано</h2><p class="sub">Тренер клубу розгляне її найближчим часом</p><div class="btns"><button type="button" class="btn main press" onClick="{{ close }}">Зрозуміло</button></div></sc-if>
@@ -135,11 +121,8 @@ class Component extends DCLogic {
     const past = !!s.past, picked = s.day || '';
     const shown = all.filter((e) => (picked ? e.day === picked : past || !e.over));
     const coming = all.find((e) => !e.over), start = web.day((coming ? coming.day : web.TODAY).slice(0, 8) + '01');
-    const m = new Date(start.getFullYear(), start.getMonth() + (s.month || 0), 1, 12), days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
-    const cells = Array.from({ length: (m.getDay() + 6) % 7 }, () => ({ none: true, n: '' })).concat(Array.from({ length: days }, (_, i) => {
-      const day = web.iso(new Date(m.getFullYear(), m.getMonth(), i + 1, 12)), has = all.some((e) => e.day === day);
-      return { n: i + 1, has, none: !has, on: day === picked, cls: day === web.TODAY ? 'now' : '', name: web.short(day), pick: () => this.setState({ day: day === picked ? '' : day }) };
-    }));
+    const m = new Date(start.getFullYear(), start.getMonth() + (s.month || 0), 1, 12);
+    const cal = web.month(web.iso(start), s.month || 0, { has: (d) => all.some((e) => e.day === d), day: picked, pick: (d) => this.setState({ day: d === picked ? '' : d }) });
     const meIn = member || (own && !lypa);
     const others = Array.from({ length: Math.max(0, size - (meIn ? 1 : 0)) }, (_, i) => `park.user${i + 1}`), some = s.all ? others : others.slice(0, meIn ? 8 : 9);
     const mute = kit.load('ap-web-mute') || [], news = !mute.includes(c.name);
@@ -165,7 +148,7 @@ class Component extends DCLogic {
         };
       }),
       hasPast: !picked && all.some((e) => e.over), past, pastLabel: past ? 'Сховати минулі' : 'Показати минулі', flipPast: () => this.setState({ past: !past }),
-      month: m.toLocaleDateString('uk', { month: 'long' }) + ' ' + m.getFullYear(), week: ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'нд'], cells, prev: () => this.setState({ month: (s.month || 0) - 1 }), next: () => this.setState({ month: (s.month || 0) + 1 }),
+      month: m.toLocaleDateString('uk', { month: 'long' }) + ' ' + m.getFullYear(), week: cal.week, cells: cal.cells, prev: () => this.setState({ month: (s.month || 0) - 1 }), next: () => this.setState({ month: (s.month || 0) + 1 }),
       acts: lypa && !empty ? ['Скандинавська ходьба'] : [], noActs: !lypa || empty,
       size, peopleTitle: `Учасники (${size})`, hidden: !own && !member, meIn, list: own || member ? some : [], more: (own || member) && some.length < others.length, showAll: () => this.setState({ all: true }),
       text: lypa ? ['Ходимо 5–7 км алеями Гідропарку. Палиці видаємо на перших заняттях, темп підбираємо під групу.', 'Коли: пн, ср, пт о 08:00', 'Де: Гідропарк, головний вхід', 'Для кого: дорослі, ветерани й ветеранки'] : [c.about || c.type].filter(Boolean),

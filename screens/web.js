@@ -5,10 +5,12 @@
    ?who=guest — nobody is signed in, ?who=owner — the person runs this page, ?state=loading|empty|error. */
 window.web = (() => {
   'use strict';
-  // Two icons kit.js does not have
+  // Icons kit.js does not have
   document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true">'
     + '<symbol id="k-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>'
-    + '<symbol id="k-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol></svg>');
+    + '<symbol id="k-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>'
+    + '<symbol id="k-search" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>'
+    + '<symbol id="k-sliders" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></symbol></svg>');
   const icon = (name, size) => `<svg class="k-i" viewBox="0 0 256 256" width="${size || 20}" height="${size || 20}" aria-hidden="true"><use href="#k-${name}"/></svg>`;
   const root = document.getElementById('dc-root');
   const who = kit.param('who') || '', guest = who === 'guest', state = kit.param('state') || '';
@@ -23,7 +25,8 @@ window.web = (() => {
     const q = p.toString();
     return location.pathname + (q ? '?' + q : '');
   }
-  const keep = (change) => history.replaceState(null, '', here(change));
+  // The panel of the demo repeats the address of the page in its own
+  const keep = (change) => { history.replaceState(null, '', here(change)); if (parent !== window) parent.postMessage({ web: true }, '*'); };
   // «Увійти»: its page is not drawn yet, so the same page opens for a signed-in person;
   // what the person was doing (?do=…) goes on by itself
   const login = (act) => { location.href = here({ who: null, do: act || null }); };
@@ -32,6 +35,7 @@ window.web = (() => {
 
   // ── Dates: the one place that writes them
   const MONTHS = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+  const NAMES = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
   const DAYS = ['Неділя', 'Понеділок', 'Вівторок', 'Середа', 'Четвер', 'П’ятниця', 'Субота'];
   const TODAY = window.apEvents ? apEvents.today : '';
   const day = (iso) => new Date(iso + 'T12:00:00');
@@ -41,6 +45,20 @@ window.web = (() => {
   function when(e) {
     const left = Math.round((day(e.day) - day(TODAY)) / 864e5);
     return `${left === 0 ? 'Сьогодні' : left === 1 ? 'Завтра' : DAYS[day(e.day).getDay()]}, ${short(e.day)}, ${e.from}\u2060–\u2060${e.to}`;
+  }
+  // «Вівторок, 1 грудня» and «вт, 1 грудня»
+  const full = (at) => `${DAYS[day(at).getDay()]}, ${short(at)}`;
+  const brief = (at) => `${['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][day(at).getDay()]}, ${short(at)}`;
+  // A month of a calendar, `move` months from the date `at`; o: has(day), day — the picked one, pick(day)
+  function month(at, move, o) {
+    const m = new Date(day(at).getFullYear(), day(at).getMonth() + move, 1, 12), days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    return {
+      title: `${NAMES[m.getMonth()]} ${m.getFullYear()}`, week: ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'нд'],
+      cells: Array.from({ length: (m.getDay() + 6) % 7 }, () => ({ none: true, n: '' })).concat(Array.from({ length: days }, (_, i) => {
+        const d = iso(new Date(m.getFullYear(), m.getMonth(), i + 1, 12)), has = o.has(d);
+        return { n: i + 1, has, none: !has, on: d === o.day, cls: d === TODAY ? 'now' : '', name: short(d), pick: () => o.pick(d) };
+      })),
+    };
   }
   // 1 місце, 2 місця, 5 місць
   const many = (n, one, few, lot) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : lot}`;
@@ -63,12 +81,15 @@ window.web = (() => {
   // ── Header
   const NAV = [['map', 'Мапа'], ['clubs', 'Клуби'], ['events', 'Заходи'], ['routes', 'Маршрути'], ['video', 'Відео'], ['blog', 'Блог'], ['kb', 'База знань']];
   const section = document.body.dataset.section;
-  const nav = NAV.map(([id, name]) => `<a href="#"${id === section ? ' aria-current="true"' : ''}>${name}</a>`).join('');
+  // The lists that are drawn; a coach (?who=owner) stays a coach there
+  const LISTS = { clubs: 'web-clubs.html', events: 'web-events.html' };
+  const lists = (id, query) => (LISTS[id] ? to(LISTS[id], [query, who === 'owner' ? 'who=owner' : ''].filter(Boolean).join('&')) : '#');
+  const nav = NAV.map(([id, name]) => `<a href="${lists(id)}"${id === section ? ' aria-current="true"' : ''}>${name}</a>`).join('');
   const read = kit.load('ap-read') || [];
   const NEWS = [['Вас прийнято в клуб', '5 хв тому', 'web-club.html?in=1'], ['Завтра: Скандинавська ходьба', 'о 08:00', 'web-event.html'], ['Зміни в заході «Бокс»', 'о 18:05', 'web-event.html?e=box'], ['Пароль змінено', 'о 14:20'], ['Реєстрація на забіг відкрита', 'о 12:00']]
     .map(([title, time, href], i) => ({ title, time, href: href || '#', i, fresh: i < 3 && !read.includes(i) }));
   const fresh = NEWS.filter((n) => n.fresh).length;
-  const links = (names) => names.map((n) => `<a href="#">${n}</a>`).join('');
+  const links = (names) => names.map((n) => `<a href="${n === 'Мої клуби' ? lists('clubs', 'tab=mine') : '#'}">${n}</a>`).join('');
   const bell = `<div class="pop"><button type="button" class="round" data-pop aria-expanded="false" aria-label="Сповіщення${fresh ? `, непрочитаних: ${fresh}` : ''}">${icon('bell', 24)}${fresh ? `<span class="count" aria-hidden="true">${fresh}</span>` : ''}</button>
 <div class="menu news" hidden>${NEWS.map((n) => `<a href="${n.href}" data-news="${n.i}"${n.fresh ? ' class="new"' : ''}><span>${n.title}</span><time>${n.time}</time></a>`).join('')}<hr><a href="#" class="all">Усі сповіщення</a></div></div>`;
   const me = `<div class="pop"><button type="button" class="round" data-pop aria-expanded="false" aria-label="Меню профілю"><img src="img/ap-avatar.jpg" alt=""></button>
@@ -164,9 +185,10 @@ window.web = (() => {
   }
 
   // Tabs: the chosen one is in the address, arrows move between them
-  function tabs(c, names) {
+  // guard(id) is true when the tab may not be opened
+  function tabs(c, names, guard) {
     const ids = Object.keys(names), asked = (c.state || {}).tab || kit.param('tab'), cur = ids.includes(asked) ? asked : ids[0];
-    const pick = (id, el) => { keep({ tab: id === ids[0] ? null : id }); c.setState({ tab: id }); if (el) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: kit.calm() ? 'auto' : 'smooth' }); };
+    const pick = (id, el) => { if (guard && guard(id)) return; keep({ tab: id === ids[0] ? null : id }); c.setState({ tab: id }); if (el) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: kit.calm() ? 'auto' : 'smooth' }); };
     return {
       cur,
       list: ids.map((id, i) => ({
@@ -182,8 +204,152 @@ window.web = (() => {
       })),
     };
   }
+  // ── A page with a list («Календар заходів», «Клуби»): search, filter, sorting, place of the person.
+  // What is chosen is in the address, but never the place. The markup of these parts is here too:
+  // the page puts <i data-part="search">, "filter", "open" (the button of a narrow screen) and "place" in its template.
+  const PARTS = {
+    search: `<div class="find"><span class="field">${icon('search')}<input type="search" aria-label="{{ cat.ask }}" placeholder="{{ cat.ask }}" value="{{ cat.text }}" autocomplete="off" enterkeyhint="search" aria-describedby="find-hint" onInput="{{ cat.type }}"><sc-if value="{{ cat.text }}"><button type="button" class="round" aria-label="Очистити пошук" onClick="{{ cat.clear }}">${icon('x')}</button></sc-if></span><p class="note" id="find-hint" role="status">{{ cat.hint }}</p></div>`,
+    open: `<button type="button" class="btn fit press narrow" onClick="{{ cat.open }}">${icon('sliders')}{{ cat.button }}</button>`,
+    place: `<sc-if value="{{ cat.asks }}"><div class="card place" role="status"><span>{{ cat.why }}</span><sc-if value="{{ cat.canAsk }}"><button type="button" class="btn soft fit press" onClick="{{ cat.allow }}">Дозволити</button></sc-if></div></sc-if>`,
+    filter: `<dialog class="filter" aria-label="{{ cat.title }}"><div class="narrow filter-top"><h2 class="h2">{{ cat.title }}</h2><button type="button" class="round" aria-label="Закрити" onClick="{{ cat.drop }}">${icon('x')}</button></div>
+<div class="filter-sum"><span role="status">Обрано: {{ cat.count }}</span><sc-if value="{{ cat.count }}"><button type="button" class="act" onClick="{{ cat.reset }}">Скинути фільтр</button></sc-if></div>
+<div class="filter-in"><sc-for list="{{ cat.groups }}" as="g"><div class="fg" role="{{ g.role }}" aria-label="{{ g.title }}"><sc-if value="{{ g.title }}"><h3>{{ g.title }}</h3></sc-if>
+<sc-if value="{{ g.one }}"><div class="picks"><sc-for list="{{ g.one }}" as="o"><button type="button" class="chip" role="radio" aria-checked="{{ o.on }}" disabled="{{ g.off }}" onClick="{{ o.flip }}">{{ o.name }}</button></sc-for></div></sc-if>
+<sc-if value="{{ g.off }}"><p class="note">{{ cat.why }}</p><sc-if value="{{ cat.canAsk }}"><button type="button" class="act" onClick="{{ g.allow }}">Дозволити</button></sc-if></sc-if>
+<sc-if value="{{ g.from }}"><div class="dates"><label><span class="cap">від</span><input type="date" class="field" value="{{ g.from.v }}" max="{{ g.to.v }}" onChange="{{ g.from.set }}"></label><label><span class="cap">до</span><input type="date" class="field" value="{{ g.to.v }}" min="{{ g.from.v }}" onChange="{{ g.to.set }}"></label></div></sc-if>
+<sc-if value="{{ g.find }}"><span class="field low">${icon('search', 16)}<input type="search" aria-label="{{ g.find.ask }}" placeholder="{{ g.find.ask }}" value="{{ g.find.text }}" autocomplete="off" onInput="{{ g.find.type }}"></span></sc-if>
+<sc-for list="{{ g.many }}" as="o"><button type="button" class="opt" role="checkbox" aria-checked="{{ o.on }}" onClick="{{ o.flip }}"><span class="tick">${icon('check', 14)}</span><span>{{ o.name }}</span></button></sc-for>
+<sc-if value="{{ g.more }}"><button type="button" class="act" onClick="{{ g.all }}">{{ g.more }}</button></sc-if>
+<sc-if value="{{ g.flip }}"><div class="flip"><span id="fg-{{ g.id }}">{{ g.name }}</span><button type="button" class="sw" role="switch" aria-checked="{{ g.on }}" aria-labelledby="fg-{{ g.id }}" onClick="{{ g.flip }}"></button></div></sc-if>
+<sc-for list="{{ g.selects }}" as="x"><label class="sel"><span class="cap">{{ x.name }}</span><select class="field" data-own data-v="{{ x.v }}" data-list="{{ x.list }}" disabled="{{ x.off }}" onChange="{{ x.set }}"></select>${icon('caret-down', 16)}</label></sc-for>
+</div></sc-for></div>
+<div class="narrow filter-foot"><button type="button" class="btn main press" onClick="{{ cat.apply }}">Застосувати фільтр</button></div></dialog>`,
+  };
+  const tpl = document.getElementById('dc-tpl');
+  if (tpl) for (const el of tpl.content.querySelectorAll('[data-part]')) el.outerHTML = PARTS[el.dataset.part];
+
+  // Case and the kind of the apostrophe do not matter
+  const plain = (text) => (text || '').toLowerCase().replace(/[’ʼ`´]/g, '\'');
+  // o: keys — the groups of the filter, each a list of values; ask, title, button — texts;
+  // sort — the first way of sorting; changed() — before what is chosen goes to the address
+  function catalog(c, o) {
+    const param = (k) => (kit.param(k) || '').split(',').filter(Boolean);
+    const q = (kit.param('q') || '').trim(), none = () => Object.fromEntries(o.keys.map((k) => [k, []]));
+    const me = {
+      q: q.length > 2 ? q : '', text: q, short: false, at: null, asks: '', barred: false,
+      f: Object.fromEntries(o.keys.map((k) => [k, param(k)])), draft: null, sort: kit.param('sort') || o.sort,
+    };
+    const look = {}, whole = {}; // what is typed inside a group, the groups shown whole
+    let timer = 0, then = null;
+    const cur = () => me.draft || me.f;
+    const put = () => {
+      if (o.changed) o.changed();
+      const p = { q: me.q || null, sort: me.sort === o.sort ? null : me.sort };
+      for (const k of o.keys) p[k] = me.f[k].join(',') || null;
+      keep(p);
+      c.forceUpdate();
+    };
+    const set = (k, v) => { cur()[k] = v; if (me.draft) c.forceUpdate(); else put(); };
+    const count = (f) => o.keys.reduce((n, k) => n + (k === 'from' || k === 'to' || (f[k][0] === 'period' && !f.from[0] && !f.to[0]) ? 0 : f[k].length), 0);
+
+    // What the browser already knows: allowed — yes() runs; forbidden — asking again shows nothing, so the button goes
+    const allowed = (yes) => { if (navigator.permissions) navigator.permissions.query({ name: 'geolocation' }).then((p) => { me.barred = p.state === 'denied'; if (p.state === 'granted') yes(); else c.forceUpdate(); }).catch(() => {}); };
+    // The place of the person: the browser asks, the answer stays on this page
+    const locate = (next, where) => {
+      if (me.at) { next(); return; }
+      then = next;
+      const no = () => { me.asks = where || 'list'; c.forceUpdate(); allowed(() => {}); };
+      if (!navigator.geolocation) no();
+      else navigator.geolocation.getCurrentPosition((p) => { me.at = [p.coords.longitude, p.coords.latitude]; me.asks = ''; then(); c.forceUpdate(); }, no, { timeout: 10000, maximumAge: 6e5 });
+    };
+    // Kilometres in a straight line; no place — null
+    const far = (at) => {
+      if (!me.at || !at) return null;
+      const r = Math.PI / 180, [x1, y1] = me.at, [x2, y2] = at;
+      return 12742 * Math.asin(Math.sqrt(Math.sin((y2 - y1) * r / 2) ** 2 + Math.cos(y1 * r) * Math.cos(y2 * r) * Math.sin((x2 - x1) * r / 2) ** 2));
+    };
+    // An address with a distance opened by a person whose place is not known
+    if (me.sort === 'dist' || (me.f.near || []).length) {
+      const near = me.f.near, sort = me.sort;
+      if (near) me.f.near = [];
+      me.sort = o.sort;
+      then = () => { if (near) me.f.near = near; me.sort = sort; put(); };
+      me.asks = 'list';
+    }
+    // The place was allowed before: no question then
+    allowed(() => locate(then || (() => {}), me.asks));
+
+    const panel = () => document.querySelector('.filter');
+    const drop = () => { me.draft = null; if (panel().open) panel().close(); c.forceUpdate(); };
+    matchMedia('(min-width:1024px)').addEventListener('change', () => { if (panel().open) drop(); });
+    const clear = () => { clearTimeout(timer); me.text = me.q = ''; me.short = false; };
+
+    Object.assign(me, {
+      put, set, count, locate, far, has: (text) => !me.q || plain(text).includes(plain(me.q)),
+      active: () => !!me.q || count(me.f) > 0,
+      by: (sort) => { const go = () => { me.sort = sort; me.asks = ''; put(); }; if (sort === 'dist') locate(go); else go(); },
+      reset: () => { clear(); me.f = none(); put(); },
+      // «3,2 км від вас»
+      away: (km) => (km == null ? '' : `${(km < 10 ? Math.max(0.1, km).toFixed(1).replace('.', ',') : Math.round(km))} км від вас`),
+      // Groups. One answer: pressed again, it is taken off
+      one: (id, title, names) => ({ title, role: 'radiogroup', one: Object.keys(names).map((v) => ({ name: names[v], on: cur()[id][0] === v, flip: () => set(id, cur()[id][0] === v ? [] : [v]) })) }),
+      many(id, title, names, ask) {
+        const on = cur()[id], text = look[id] || '', ids = Object.keys(names), found = ids.filter((v) => plain(names[v]).includes(plain(text.trim())));
+        const shown = !ask || text || whole[id] ? found : found.filter((v, i) => i < 8 || on.includes(v));
+        return {
+          title, role: 'group', many: shown.map((v) => ({ name: names[v], on: on.includes(v), flip: () => set(id, cur()[id].includes(v) ? cur()[id].filter((x) => x !== v) : cur()[id].concat(v)) })),
+          find: ask && { ask, text, type: (e) => { look[id] = e.target.value; c.forceUpdate(); } },
+          more: shown.length < found.length ? `Показати всі (${ids.length})` : '', all: () => { whole[id] = true; c.forceUpdate(); },
+        };
+      },
+      near: (title, names) => {
+        const g = me.one('near', title, names), ask = (v) => locate(() => set('near', v), 'near');
+        g.one = [...Object.keys(names).map((v) => ({ name: names[v], on: cur().near[0] === v, flip: () => ask([v]) })), { name: 'Будь-яка', on: !cur().near.length, flip: () => set('near', []) }];
+        return Object.assign(g, { off: me.asks === 'near', allow: () => locate(then, 'near') });
+      },
+      flag: (id, name) => ({ id, name, role: 'group', on: !!cur()[id].length, flip: () => set(id, cur()[id].length ? [] : ['1']) }),
+      // Область → Район → Громада: only the names the places of the list have
+      region(places, oblasts) {
+        const f = cur(), of = (k, over) => [...new Set(places.filter((x) => over.every((y) => x[y] === f[y][0])).map((x) => x[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'uk'));
+        const pick = (k, below) => (e) => { for (const x of below) cur()[x] = []; set(k, e.target.value ? [e.target.value] : []); };
+        const row = (name, k, list, below, off) => ({ name, v: f[k][0] || '', list: JSON.stringify(list), off: !!off, set: pick(k, below) });
+        return { title: 'Регіон пошуку', role: 'group', selects: [row('Область', 'oblast', oblasts, ['raion', 'hromada']), row('Район', 'raion', of('raion', ['oblast']), ['hromada'], !f.oblast[0]), row('Громада', 'hromada', of('hromada', ['oblast', 'raion']), [], !f.raion[0])] };
+      },
+      fits: (x) => ['oblast', 'raion', 'hromada'].every((k) => !me.f[k][0] || x[k] === me.f[k][0]),
+      view: (groups) => ({
+        ask: o.ask, title: o.title, groups, count: count(cur()), button: o.button + (count(me.f) ? ` (${count(me.f)})` : ''),
+        text: me.text, hint: me.short ? 'Введіть щонайменше 3 символи' : '',
+        type: (e) => {
+          me.text = e.target.value;
+          clearTimeout(timer);
+          timer = setTimeout(() => { const t = me.text.trim(), was = me.q; me.short = t.length > 0 && t.length < 3; me.q = t.length > 2 ? t : ''; if (me.q !== was) put(); else c.forceUpdate(); }, 400);
+          c.forceUpdate();
+        },
+        clear: () => { clear(); put(); document.querySelector('.find input').focus(); },
+        reset: () => { if (me.draft) { me.draft = none(); c.forceUpdate(); } else { me.f = none(); put(); } },
+        asks: me.asks === 'list', allow: () => locate(then), canAsk: !me.barred,
+        why: me.barred ? 'Доступ до місцезнаходження вимкнено. Увімкніть його в налаштуваннях браузера' : 'Щоб показати, що поруч, дозвольте доступ до місцезнаходження',
+        open: () => { me.draft = JSON.parse(JSON.stringify(me.f)); c.forceUpdate(); panel().showModal(); },
+        apply: () => { me.f = me.draft || me.f; drop(); put(); }, drop,
+      }),
+      // After every render: lists get their names and the chosen value; the panel closes with Esc and a press outside
+      after() {
+        for (const s of document.querySelectorAll('select[data-v]')) {
+          if (s.dataset.list !== undefined && s.__list !== s.dataset.list) { s.__list = s.dataset.list; s.replaceChildren(new Option('Усі', ''), ...JSON.parse(s.__list).map((n) => new Option(n, n))); }
+          if (s.value !== s.dataset.v) s.value = s.dataset.v;
+        }
+        const el = panel();
+        if (el.__on) return;
+        el.__on = true;
+        el.addEventListener('cancel', (e) => { e.preventDefault(); drop(); });
+        el.addEventListener('click', (e) => { if (e.target === el && el.open && e.clientX < el.getBoundingClientRect().left) drop(); });
+      },
+    });
+    return me;
+  }
+
   // Coordinates or an address in a map service, in a new tab
   const route = (place) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(place);
 
-  return { who, guest, state, act, to, here, keep, login, when, short, day, iso, TODAY, MONTHS, many, toast, copy, app, win, tabs, route, retry: () => { location.href = here({ state: null }); } };
+  return { who, guest, state, act, to, here, keep, login, when, short, full, brief, day, iso, month, TODAY, many, catalog, toast, copy, app, win, tabs, route, retry: () => { location.href = here({ state: null }); } };
 })();

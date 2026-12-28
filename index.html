@@ -270,9 +270,9 @@
     ['Профіль', [['L1Profile', 'Профіль'], ['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню'], ['L2Account', 'Видалення облікового запису']]],
   ];
   const WATCH = [['', [['Start', 'Початок'], ['Workout', 'Тренування'], ['Zones', 'Зони пульсу'], ['Route', 'Маршрут'], ['Controls', 'Керування'], ['Slow', 'Сповільніться'], ['Km', 'Кілометр'], ['OffRoute', 'Поверніться на маршрут']]]];
-  const WEB = [['Клуби й заходи', [['Event', 'Захід'], ['Club', 'Клуб'], ['ClubOwn', 'Клуб: власник']]], ['Маршрути', [['RouteEditor', 'Редактор маршруту'], ['RouteNew', 'Новий маршрут']]]];
+  const WEB = [['Клуби й заходи', [['Events', 'Календар заходів'], ['Event', 'Захід'], ['Clubs', 'Клуби'], ['Club', 'Клуб'], ['ClubOwn', 'Клуб: власник']]], ['Маршрути', [['RouteEditor', 'Редактор маршруту'], ['RouteNew', 'Новий маршрут']]]];
   // The page of each entry and the query that opens it; #web/Event?who=guest adds its own
-  const PAGES = { Event: ['web-event.html', ''], Club: ['web-club.html', ''], ClubOwn: ['web-club.html', 'club=new'], RouteEditor: ['web-route.html', ''], RouteNew: ['web-route.html', 'new'] };
+  const PAGES = { Events: ['web-events.html', ''], Clubs: ['web-clubs.html', ''], Event: ['web-event.html', ''], Club: ['web-club.html', ''], ClubOwn: ['web-club.html', 'club=new'], RouteEditor: ['web-route.html', ''], RouteNew: ['web-route.html', 'new'] };
   // «Скло» (напрям Ж): its screens as they were before the demo became «Течія» only
   const GLASS = [
     ['', [['Home', 'Головна'], ['Home2', 'Головна, варіант 2'], ['Blogs', 'Блоги та відео']]],
@@ -463,16 +463,22 @@
     if (mode !== 'web' || e.target.closest('select')) return;
     try { if (app.contentWindow.routeKey(e)) e.preventDefault(); } catch (err) {}
   });
-  app.addEventListener('load', () => {
-    let file = '';
-    try { file = app.contentWindow.location.pathname.split('/').pop(); } catch (e) { return; }
-    // The website: links lead from page to page; the address keeps what differs from the entry of the list
-    if (mode === 'web' && /^web-(event|club)\./.test(file)) {
-      const q = new URLSearchParams(app.contentWindow.location.search);
-      const at = file === 'web-event.html' ? 'Event' : q.get('club') === 'new' ? 'ClubOwn' : 'Club';
-      if (at === 'ClubOwn') q.delete('club');
-      screen = at; extra = q.toString(); sync();
+  // The website: links lead from page to page, a filter changes the address of its page;
+  // the address here keeps what differs from the entry of the list
+  function follow() {
+    let at = null;
+    try { at = app.contentWindow.location; } catch (e) { return ''; }
+    const file = at.pathname.split('/').pop(), page = { 'web-events.html': 'Events', 'web-event.html': 'Event', 'web-clubs.html': 'Clubs', 'web-club.html': 'Club' }[file];
+    if (mode === 'web' && page) {
+      const q = new URLSearchParams(at.search), own = page === 'Club' && q.get('club') === 'new';
+      if (own) q.delete('club');
+      screen = own ? 'ClubOwn' : page; extra = q.toString(); sync();
     }
+    return file;
+  }
+  addEventListener('message', (e) => { if (e.source === app.contentWindow && e.data && e.data.web) follow(); });
+  app.addEventListener('load', () => {
+    const file = follow();
     const m = file.match(/^(FLOW|GLASS)-(\w+)\.dc\.html$/);
     if (!m || mode !== (m[1] === 'GLASS' ? 'glass' : 'flow')) { device.classList.remove('on-dark', 'photo-top'); return; }
     const at = mode === 'flow' ? stateOf(m[2], app.contentWindow.location.search) : m[2];

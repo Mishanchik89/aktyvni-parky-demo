@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Календар заходів — Активні парки</title>
+<link rel="stylesheet" href="web.css">
+<style>
+/* What only the calendar of events has; the rest is in web.css */
+.lists.three{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+.lists>.cal{grid-column:3;grid-row:1;position:sticky;top:calc(var(--head) + 16px)}
+.lists>.filter{grid-column:1;grid-row:1}
+.lists>section{grid-column:2;grid-row:1}
+.cal .now i{box-shadow:none;background:var(--lake-soft)}
+.cal .act{display:flex;justify-content:center;width:100%}
+.ev{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:12px;transition:background-color 180ms ease}
+.ev+.ev{margin-top:12px}
+.day+.day{margin-top:24px}
+.ev img{width:100%;aspect-ratio:16/9;border-radius:14px;object-fit:cover}
+.ev>div{align-self:center;display:grid;gap:4px;font-size:15px;line-height:20px;letter-spacing:0;color:var(--muted);overflow-wrap:anywhere}
+.ev h3{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em;color:var(--ink)}
+.ev h3 a{color:inherit;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev h3 a::after{content:"";position:absolute;inset:0;border-radius:22px}
+.ev:hover h3 a{text-decoration:underline;text-underline-offset:3px}
+.ev h3 a:focus-visible{outline:none}
+.ev h3 a:focus-visible::after{outline:2px solid var(--lake);outline-offset:-2px}
+.ev .date{color:var(--ink)}
+.ev .org{display:flex;align-items:center;gap:8px}
+.ev .org i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--lake);color:#fff;font-size:13px;line-height:20px;font-weight:600;font-style:normal}
+.ev .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ev.live{box-shadow:inset 0 0 0 2px var(--lake)}
+.ev.live .tag:first-child{background:var(--lake);color:#fff}
+.ev.over img{opacity:0.5}
+.ev.over h3,.ev.over .date{color:var(--muted)}
+@media (max-width:1180px){.lists.three{gap:16px;grid-template-columns:232px minmax(0,1fr) 264px}.lists>.cal{padding:8px}.ev{grid-template-columns:120px minmax(0,1fr);gap:12px}.ev img{aspect-ratio:4/3}}
+@media (max-width:1023px){.lists.three{grid-template-columns:minmax(0,1fr);gap:12px}.lists>*{grid-column:1!important;grid-row:auto!important;position:static!important}.lists>.filter{position:fixed!important}.cal .days,.cal header{max-width:480px;margin:0 auto}.ev{grid-template-columns:200px minmax(0,1fr);gap:16px}.ev img{aspect-ratio:16/9}}
+@media (max-width:767px){.ev{grid-template-columns:96px minmax(0,1fr);gap:12px}.ev img{aspect-ratio:1}.ev>div{align-self:start}.bar-top .seg{display:grid;width:100%}.bar-top .seg button{padding:0 4px}}
+</style>
+</head>
+<body data-section="events">
+<main id="dc-root"></main>
+<template id="dc-tpl"><div class="wrap">
+<div class="top"><h1>Календар заходів</h1></div>
+<i data-part="search"></i>
+<div class="lists three">
+<div class="card cal"><header><button type="button" class="round" aria-label="Попередній місяць" disabled="{{ first }}" onClick="{{ prev }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-left"/></svg></button><b aria-live="polite">{{ month.title }}</b><button type="button" class="round" aria-label="Наступний місяць" onClick="{{ next }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-right"/></svg></button></header><div class="days"><sc-for list="{{ month.week }}" as="w"><small>{{ w }}</small></sc-for><sc-for list="{{ month.cells }}" as="d"><sc-if value="{{ d.pick }}"><button type="button" class="{{ d.look }}" aria-pressed="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.pick }}"><i>{{ d.n }}</i></button></sc-if><sc-if value="{{ d.blank }}"><span></span></sc-if></sc-for></div><sc-if value="{{ moved }}"><button type="button" class="act" onClick="{{ toToday }}">Сьогодні</button></sc-if></div>
+<i data-part="filter"></i>
+<section aria-labelledby="list-t"><i data-part="open"></i>
+<div class="bar-top"><h2 class="h2" id="list-t" role="status">{{ heading }}</h2><div class="seg fit" role="group" aria-label="Сортування"><sc-for list="{{ sorts }}" as="s"><button type="button" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.name }}</button></sc-for></div></div>
+<i data-part="place"></i>
+<sc-if value="{{ loading }}"><div role="status" aria-label="Завантаження"><div class="bone" style="height: 137px"></div><div class="bone" style="height: 137px; margin-top: 12px"></div><div class="bone" style="height: 137px; margin-top: 12px"></div></div></sc-if>
+<sc-if value="{{ error }}"><div class="card none" role="alert"><p class="read">Щось пішло не так. Спробуйте пізніше або напишіть у підтримку</p><button type="button" class="btn main press" onClick="{{ retry }}">Спробувати ще раз</button></div></sc-if>
+<sc-if value="{{ nothing }}"><div class="card none"><p class="read">{{ nothing }}</p><sc-if value="{{ narrowed }}"><button type="button" class="btn soft press" onClick="{{ reset }}">Скинути фільтр</button></sc-if></div></sc-if>
+<sc-for list="{{ days }}" as="g"><div class="day"><sc-if value="{{ g.title }}"><h3 class="sub group">{{ g.title }}</h3></sc-if><sc-for list="{{ g.items }}" as="e"><article class="{{ e.cls }}"><img src="{{ e.img }}" alt="" style="object-position: {{ e.pos }}"><div><h3><a href="{{ e.href }}">{{ e.title }}</a></h3><p class="date">{{ e.date }}</p><sc-if value="{{ e.where }}"><p>{{ e.where }}</p></sc-if><sc-if value="{{ e.club }}"><p class="org"><i aria-hidden="true">{{ e.letter }}</i>{{ e.club }}</p></sc-if><sc-if value="{{ e.seat }}"><p>{{ e.seat }}</p></sc-if><sc-if value="{{ e.tags.length }}"><p class="tags"><sc-for list="{{ e.tags }}" as="t"><span class="{{ t.cls }}">{{ t.name }}</span></sc-for></p></sc-if></div></article></sc-for></div></sc-for>
+<sc-if value="{{ more }}"><button type="button" class="btn soft press" style="margin-top: 16px" onClick="{{ showMore }}">Показати ще</button></sc-if>
+</section></div></div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+const PAGE = 20, NOW = kit.param('now') || apEvents.now; // ?now=08:30 — another time of the same day
+class Component extends DCLogic {
+  constructor() {
+    super();
+    this.day = kit.param('day') || '';
+    this.cat = web.catalog(this, {
+      keys: ['date', 'from', 'to', 'near', 'cat', 'form', 'by', 'free', 'oblast', 'raion', 'hromada'], sort: 'time',
+      ask: 'Пошук заходів', title: 'Фільтр заходів', button: 'Фільтр',
+      // A day of the calendar and «Дата» answer the same question: the last one chosen stays
+      changed: () => { if (this.cat.f.date.length) this.day = ''; if (this.cat.f.date[0] !== 'period') this.cat.f.from = this.cat.f.to = []; web.keep({ day: this.day || null }); },
+    });
+    // The month of the day in the address
+    const a = web.day(web.TODAY), b = web.day(this.day || web.TODAY);
+    this.state = { move: (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(), size: PAGE };
+  }
+  componentDidMount() { web.app('L2Events'); this.cat.after(); }
+  componentDidUpdate() { this.cat.after(); }
+  pickDay(d) {
+    this.day = this.day === d ? '' : d;
+    if (this.day) this.cat.f.date = [];
+    this.cat.put();
+  }
+  // Events for members of a club are shown to its members only
+  all() {
+    if (web.state) return [];
+    const at = web.TODAY + NOW, list = apEvents.list;
+    return Object.keys(list).filter((k) => !list[k].clubOnly || (!web.guest && apClubs.standing(apClubs.total) === 'in')).map((k) => {
+      const e = list[k], goes = web.guest ? 0 : apEvents.goes(k).length + (apEvents.joined(k) ? 1 : 0);
+      const over = !!e.over || e.day + e.to <= at, live = !over && e.day + e.from <= at;
+      return Object.assign({}, e, { k, over, live, goes, n: (e.taken || 0) + goes, km: this.cat.far(e.at) });
+    }).sort((a, b) => (a.day + a.from).localeCompare(b.day + b.from));
+  }
+  // The days «Дата» means
+  span() {
+    const f = this.cat.f, now = web.day(web.TODAY), on = (n) => { const d = new Date(now); d.setDate(d.getDate() + n); return web.iso(d); }, end = 6 - (now.getDay() + 6) % 7;
+    const span = { today: [on(0), on(0)], tomorrow: [on(1), on(1)], weekend: [on(end - 1), on(end)], week: [on(end - 6), on(end)], period: [f.from[0] || '', f.to[0] || '9999'] }[f.date[0]];
+    return span && span[0] > span[1] ? [span[1], span[0]] : span;
+  }
+  renderVals() {
+    const s = this.state, cat = this.cat, f = cat.f, day = this.day, all = this.all(), span = this.span();
+    const found = all.filter((e) => cat.has(e.title) || cat.has(e.about)).filter((e) => cat.fits(e) && (!span || (e.day >= span[0] && e.day <= span[1]))
+      && (!f.near[0] || (e.km != null && e.km <= +f.near[0])) && (!f.cat.length || f.cat.includes(e.kind))
+      && (!f.form.length || f.form.includes(e.route ? 'route' : 'plain')) && (!f.by.length || (f.by.includes('clubs') && !!e.club))
+      && (!f.free.length || !e.seats || e.n < e.seats));
+    // The list starts from now; what is over is shown for a day or a period that was asked for
+    const back = f.date[0] === 'period' && !!(f.from[0] || f.to[0]);
+    let list = found.filter((e) => (day ? e.day === day : back || !e.over));
+    const soon = (e) => e.live || (!e.over && e.day === web.TODAY && web.day(e.day).setHours(...e.from.split(':')) - web.day(e.day).setHours(...NOW.split(':')) <= 72e5);
+    if (cat.sort === 'dist') list = list.slice().sort((a, b) => (a.km == null ? 1e9 : a.km) - (b.km == null ? 1e9 : b.km));
+    if (cat.sort === 'now') list = list.filter(soon).concat(list.filter((e) => !soon(e)));
+    const shown = list.slice(0, s.size), days = [];
+    for (const e of shown) {
+      const title = day || cat.sort === 'dist' ? '' : web.full(e.day), last = days[days.length - 1];
+      const others = e.club ? all.filter((x) => x !== e && !x.over && x.title === e.title && x.club === e.club).length : 0;
+      const item = {
+        cls: 'card ev' + (e.live ? ' live' : e.over ? ' over' : ''), img: e.img, pos: e.pos, title: e.title, href: web.to('web-event.html', e.k === 'nordic' ? '' : 'e=' + e.k),
+        date: `${web.brief(e.day)}, ${e.from}\u2060–\u2060${e.to}`, where: [e.place, cat.away(e.km)].filter(Boolean).join(' · '), club: e.club, letter: e.club ? (e.club.replace('Клуб ', '').match(/[\p{L}\d]/u) || [''])[0] : '',
+        seat: e.seats ? `Записано ${e.n} із ${e.seats}` : '',
+        tags: [e.live && ['Іде зараз'], e.over && ['Завершено', 1], e.goes && !e.over && ['Ви записані'], e.seats && e.n >= e.seats && !e.over && ['Немає місць', 1], e.clubOnly && ['Для учасників клубу', 1], others && ['Повторюваний', 1], others && [`Ще ${web.many(others, 'дата', 'дати', 'дат')}`, 1]].filter(Boolean).map(([name, grey]) => ({ name, cls: 'tag' + (grey ? ' grey' : '') })),
+      };
+      if (last && last.title === title) last.items.push(item); else days.push({ title, items: [item] });
+    }
+    const narrowed = cat.active(), ready = !web.state || web.state === 'empty';
+    const month = web.month(web.TODAY, s.move, { has: (d) => found.some((e) => e.day === d), day, pick: (d) => this.pickDay(d) });
+    for (const d of month.cells) { d.blank = !d.pick; d.look = [d.cls, d.has && 'has'].filter(Boolean).join(' '); d.label = d.name + (d.has ? ', є заходи' : ''); }
+    const names = (list) => Object.fromEntries(list.map((x) => [x, x]));
+    const cur = cat.draft || f, date = cat.one('date', 'Дата', { today: 'Сьогодні', tomorrow: 'Завтра', weekend: 'Ці вихідні', week: 'Цей тиждень', period: 'Вибрати період' });
+    if (cur.date[0] === 'period') for (const k of ['from', 'to']) date[k] = { v: cur[k][0] || '', set: (e) => cat.set(k, e.target.value ? [e.target.value] : []) };
+    return {
+      cat: cat.view([
+        date, cat.near('Відстань', { 1: 'До 1 км', 3: 'До 3 км', 10: 'До 10 км' }), cat.many('cat', 'Категорія', names(apClubs.ACTS), 'Пошук категорії'),
+        cat.many('form', 'Вид', { plain: 'Звичайний', route: 'З маршрутом' }), cat.many('by', 'Хто проводить', { agency: 'Агенція масового спорту', clubs: 'Клуби' }),
+        cat.flag('free', 'Лише з вільними місцями'), cat.region(Object.values(apEvents.list), apClubs.OBLASTS),
+      ]),
+      month, first: s.move <= -12, prev: () => this.setState({ move: s.move - 1 }), next: () => this.setState({ move: s.move + 1 }), moved: s.move !== 0, toToday: () => this.setState({ move: 0 }),
+      heading: day ? web.full(day) : narrowed && ready ? `Знайдено: ${list.length}` : 'Найближчі заходи',
+      sorts: Object.entries({ dist: 'За відстанню', time: 'За часом', now: 'Актуальне' }).map(([id, name]) => ({ name, on: cat.sort === id, pick: () => cat.by(id) })),
+      loading: web.state === 'loading', error: web.state === 'error', retry: web.retry, days,
+      narrowed, nothing: !ready || list.length ? '' : narrowed ? 'Нічого не знайдено. Змініть пошук чи фільтр' : 'Жодного запланованого заходу', reset: () => cat.reset(),
+      more: list.length > shown.length, showMore: () => this.setState({ size: s.size + PAGE }),
+    };
+  }
+}
+</script>
+<script src="events.js"></script>
+<script src="clubs.js"></script>
+<script src="kit.js"></script>
+<script src="web.js"></script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

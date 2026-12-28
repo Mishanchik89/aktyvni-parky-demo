@@ -34,7 +34,7 @@
   </div>
   <div class="fl-scroll club" inert="{{ busy }}" style="padding: 20px 16px 116px">
     <div style="display: flex; align-items: center; gap: 14px; padding: 0 4px"><span aria-hidden="true" class="logo">{{ letter }}</span><div style="min-width: 0"><h1 class="name">{{ title }}</h1><sc-if value="{{ sub }}"><p class="k-sub">{{ sub }}</p></sc-if></div></div>
-    <sc-if value="{{ out }}"><button type="button" class="k-btn main fl-press" style="margin-top: 16px" onClick="{{ apply }}">Подати заявку</button></sc-if>
+    <sc-if value="{{ out }}"><button type="button" class="k-btn main fl-press" style="margin-top: 16px" onClick="{{ apply }}">Приєднатись до клубу</button></sc-if>
     <sc-if value="{{ asked }}"><div class="state"><span role="status" class="pill"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-check"/></svg>Заявку подано</span><button type="button" class="k-link act" onClick="{{ recall }}">Відкликати заявку</button></div></sc-if>
     <sc-if value="{{ own }}"><div class="state"><span role="status" class="pill"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-check"/></svg>Ви власник клубу</span></div></sc-if>
     <sc-if value="{{ member }}"><div class="state"><span role="status" class="pill"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-check"/></svg>Ви учасник</span><button type="button" class="k-link act" style="color: #c4312a" onClick="{{ askLeave }}">Покинути клуб</button></div></sc-if>
