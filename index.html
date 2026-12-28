@@ -59,7 +59,10 @@
   }
   .switch button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 3px 8px rgba(15, 28, 34, .12); }
 
-  body.on-watch .styles { display: none; }
+  .switch.dev { grid-template-columns: auto auto auto; }
+  .switch.dev button { padding: 0 6px; }
+
+  body:is(.on-watch, .on-web) .styles { display: none; }
 
   .screens { margin-left: -10px; }
   .group + .group { margin-top: 16px; }
@@ -122,6 +125,16 @@
   .watch .screen { width: 208px; height: 248px; border-radius: 0; background: #000; clip-path:path("M65.38 0 L142.62 0 C165.35 0 173.6 2.37 181.91 6.81 C190.22 11.26 196.74 17.78 201.19 26.09 C205.63 34.4 208 42.65 208 65.38 L208 182.62 C208 205.35 205.63 213.6 201.19 221.91 C196.74 230.22 190.22 236.74 181.91 241.19 C173.6 245.63 165.35 248 142.62 248 L65.38 248 C42.65 248 34.4 245.63 26.09 241.19 C17.78 236.74 11.26 230.22 6.81 221.91 C2.37 213.6 0 205.35 0 182.62 L0 65.38 C0 42.65 2.37 34.4 6.81 26.09 C11.26 17.78 17.78 11.26 26.09 6.81 C34.4 2.37 42.65 0 65.38 0 Z"); }
   .watch iframe { width: 208px; height: 248px; }
   .watch .status, .watch .cam, .watch .home { display: none; }
+
+  /* A plain browser window: it takes the whole place and is never scaled */
+  .chrome { display: none; }
+  .browser { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(15, 28, 34, .12), 0 18px 44px rgba(18, 28, 38, .18); }
+  .browser::before, .browser::after { content: none; }
+  .browser .chrome { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; background: #f6f8f9; border-bottom: 1px solid var(--line); }
+  .browser .chrome i { width: 11px; height: 11px; border-radius: 6px; background: #c9d0d4; }
+  .browser .screen { position: absolute; inset: 37px 0 0; width: auto; height: auto; border-radius: 0; }
+  .browser iframe { width: 100%; height: 100%; }
+  .browser .status, .browser .cam, .browser .home { display: none; }
   .stage { display: grid; justify-items: center; gap: 28px; }
   #pages { position: relative; z-index: 1; grid-template-columns: none; grid-auto-flow: column; background: #d8dee1; visibility: hidden; }
   #pages button { padding: 0 16px; }
@@ -142,13 +155,14 @@
       top: 0;
       z-index: 5;
       display: grid;
-      grid-template-columns: 198px minmax(0, 1fr);
+      grid-template-columns: 218px minmax(0, 1fr);
       gap: 8px;
       padding: 8px 12px;
       background: var(--bg);
       border-bottom: 1px solid var(--line);
     }
     .mbar .switch button { height: 34px; font-size: 13px; }
+    .mbar .dev button { padding: 0 4px; }
     .mbar .styles { grid-column: 1 / -1; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 0 10px; }
     .mbar .styles .label { margin: 0; }
     .mbar select {
@@ -166,6 +180,9 @@
     .iphone { width: auto; height: auto; padding: 0; border-radius: 0; box-shadow: none; background: none; }
     .iphone::before, .iphone::after, .status, .cam, .home { display: none; }
     .iphone .screen { border-radius: 0; }
+    .browser { border-radius: 0; box-shadow: none; }
+    .browser .chrome { display: none; }
+    .browser .screen { inset: 0; }
     .on-watch main { padding: 32px 0; }
     #pages button { padding: 0 8px; font-size: 12px; }
   }
@@ -177,9 +194,10 @@
     <a class="brand" href="./"><img src="screens/img/ap-logo.svg" alt="Активні парки" width="126" height="44"></a>
     <p class="sub">Клікабельний прототип застосунку</p>
   </div>
-  <div class="switch" role="group" aria-label="Пристрій">
+  <div class="switch dev" role="group" aria-label="Пристрій">
     <button type="button" data-mode="flow">Телефон</button>
     <button type="button" data-mode="watch">Apple Watch</button>
+    <button type="button" data-mode="web">Веб</button>
   </div>
   <div class="styles">
     <h2 class="label">Стиль</h2>
@@ -195,9 +213,10 @@
 </aside>
 
 <div class="mbar">
-  <div class="switch" role="group" aria-label="Пристрій">
+  <div class="switch dev" role="group" aria-label="Пристрій">
     <button type="button" data-mode="flow">Телефон</button>
     <button type="button" data-mode="watch">Apple Watch</button>
+    <button type="button" data-mode="web">Веб</button>
   </div>
   <label><span class="vh">Екран</span><select id="mscr"></select></label>
   <div class="styles">
@@ -213,6 +232,7 @@
   <div class="stage">
   <div class="fit" id="fit">
     <div class="device iphone" id="device">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="screen">
         <iframe id="app" title="Екран застосунку"></iframe>
         <div class="cam"></div>
@@ -250,6 +270,7 @@
     ['Профіль', [['L1Profile', 'Профіль'], ['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню'], ['L2Account', 'Видалення облікового запису']]],
   ];
   const WATCH = [['', [['Start', 'Початок'], ['Workout', 'Тренування'], ['Zones', 'Зони пульсу'], ['Route', 'Маршрут'], ['Controls', 'Керування'], ['Slow', 'Сповільніться'], ['Km', 'Кілометр'], ['OffRoute', 'Поверніться на маршрут']]]];
+  const WEB = [['', [['RouteEditor', 'Редактор маршруту'], ['RouteNew', 'Новий маршрут']]]];
   // «Скло» (напрям Ж): its screens as they were before the demo became «Течія» only
   const GLASS = [
     ['', [['Home', 'Головна'], ['Home2', 'Головна, варіант 2'], ['Blogs', 'Блоги та відео']]],
@@ -264,7 +285,7 @@
     ['Рівень 2: тренування', [['L2ActivityType', 'Вибір активності'], ['L2HeartZones', 'Зони пульсу'], ['L2HeartMonitor', 'Пульсометр'], ['L2Countdown', 'Відлік']]],
     ['Рівень 2: профіль', [['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню']]],
   ];
-  const MODES = { flow: { groups: PHONE, first: 'L1Home', p: 'FLOW' }, glass: { groups: GLASS, first: 'L1Home', p: 'GLASS' }, watch: { groups: WATCH, first: 'Start' } };
+  const MODES = { flow: { groups: PHONE, first: 'L1Home', p: 'FLOW' }, glass: { groups: GLASS, first: 'L1Home', p: 'GLASS' }, watch: { groups: WATCH, first: 'Start' }, web: { groups: WEB, first: 'RouteEditor' } };
 
   // Entries of the list that are another state of a screen: [screen, the query that opens it]
   const STATES = {
@@ -293,10 +314,16 @@
   const phone = matchMedia('(max-width: 700px)');
   let mode = '';
   let screen = '';
-  const last = { flow: 'L1Home', glass: 'L1Home', watch: 'Start' };
+  const last = { flow: 'L1Home', glass: 'L1Home', watch: 'Start', web: 'RouteEditor' };
   let style = 'flow'; // the phone's style: «Течія» or «Скло»
 
   const has = (m, s) => MODES[m].groups.some(([, items]) => items.some(([id]) => id === s));
+
+  // A new route that was saved is finished: the next «Новий маршрут» starts from an empty map
+  function pick(id) {
+    try { if (id === 'RouteNew' && !JSON.parse(sessionStorage.getItem('ap-web-route-new')).dirty) sessionStorage.removeItem('ap-web-route-new'); } catch (e) {}
+    go(mode, id);
+  }
 
   // The list of screens of the chosen device
   function list() {
@@ -313,21 +340,21 @@
         b.className = 'scr';
         b.dataset.scr = id;
         b.textContent = name;
-        b.onclick = () => go(mode, id);
+        b.onclick = () => pick(id);
         box.append(b);
         opts.append(new Option(name, id));
       }
       $('#screens').append(box);
     }
   }
-  for (const b of all('[data-mode]')) b.onclick = () => { const m = b.dataset.mode === 'watch' ? 'watch' : style; go(m, last[m]); };
+  for (const b of all('[data-mode]')) b.onclick = () => { const m = b.dataset.mode === 'flow' ? style : b.dataset.mode; go(m, last[m]); };
   for (const b of all('[data-style]')) b.onclick = () => go(b.dataset.style, screen);
   for (const b of all('[data-page]')) b.onclick = () => go('watch', b.dataset.page);
-  mscr.onchange = () => go(mode, mscr.value);
+  mscr.onchange = () => pick(mscr.value);
 
   function sync() {
     last[mode] = screen;
-    for (const b of all('[data-mode]')) b.setAttribute('aria-pressed', String((b.dataset.mode === 'watch') === (mode === 'watch')));
+    for (const b of all('[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === (mode === 'glass' ? 'flow' : mode)));
     for (const b of all('[data-style]')) b.setAttribute('aria-pressed', String(b.dataset.style === style));
     for (const b of all('[data-page]')) b.setAttribute('aria-pressed', String(b.dataset.page === screen));
     $('#pages').classList.toggle('on', mode === 'watch' && screen !== 'Start');
@@ -343,6 +370,16 @@
   }
 
   function layout() {
+    if (mode === 'web') {
+      // Real size, as much of it as there is
+      const gap = phone.matches ? 0 : 40;
+      const w = $('main').clientWidth - gap;
+      const h = phone.matches ? innerHeight - $('.mbar').offsetHeight : $('main').clientHeight - gap;
+      for (const el of [fit, device]) { el.style.width = `${w}px`; el.style.height = `${h}px`; }
+      device.style.transform = '';
+      return;
+    }
+    device.style.width = device.style.height = '';
     const watch = mode === 'watch';
     const w = watch ? 240 : phone.matches ? 390 : 414;
     const h = watch ? 284 : phone.matches ? 844 : 868;
@@ -361,15 +398,16 @@
     if (!has(m, scr)) scr = MODES[m].first;
     const other = m !== mode;
     mode = m;
-    if (mode !== 'watch') style = mode;
+    if (mode === 'flow' || mode === 'glass') style = mode;
     screen = scr;
     if (other) {
       document.body.classList.toggle('on-watch', mode === 'watch');
-      device.className = `device ${mode === 'watch' ? 'watch' : 'iphone'}`;
+      document.body.classList.toggle('on-web', mode === 'web');
+      device.className = `device ${{ watch: 'watch', web: 'browser' }[mode] || 'iphone'}`;
       list();
     }
     const [name, query] = (mode === 'flow' && STATES[screen]) || [screen];
-    app.src = mode === 'watch' ? `screens/watch.html#${screen}` : `screens/${MODES[mode].p}-${name}.dc.html${query ? '?' + query : ''}`;
+    app.src = mode === 'web' ? `screens/web-route.html${screen === 'RouteNew' ? '?new' : ''}` : mode === 'watch' ? `screens/watch.html#${screen}` : `screens/${MODES[mode].p}-${name}.dc.html${query ? '?' + query : ''}`;
     sync();
     layout();
   }
@@ -414,6 +452,11 @@
     const c = crown();
     if (!c || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('select')) return;
     if (c.key(e.key)) e.preventDefault();
+  });
+  // The keys of the web screen work before the first click on it, too
+  addEventListener('keydown', (e) => {
+    if (mode !== 'web' || e.target.closest('select')) return;
+    try { if (app.contentWindow.routeKey(e)) e.preventDefault(); } catch (err) {}
   });
   app.addEventListener('load', () => {
     let file = '';
