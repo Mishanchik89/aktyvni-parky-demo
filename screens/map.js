@@ -131,8 +131,8 @@ window.apMap = (() => {
   function camera() {
     const R = rivne;
     const small = 'small' in box.dataset; // a map in a card, not behind a sheet
-    if (mode === 'park') return { center: R.park().at, zoom: small ? 13.4 : 14.2 };
-    if (mode === 'route') return { bounds: around(R.loop), fitBoundsOptions: { padding: small ? 34 : { top: 120, bottom: 420, left: 36, right: 36 } } };
+    if (mode === 'park') return { center: R.park().at, zoom: 13.4 };
+    if (mode === 'route') return { bounds: around(R.loop), fitBoundsOptions: { padding: 34 } };
     if (mode === 'track') return { bounds: around(R.walked(+box.dataset.m)), fitBoundsOptions: { padding: 44, maxZoom: 17 } };
     if (mode === 'club' && small) return { center: [26.2406, 50.6120], zoom: 12.6 };
     if (mode === 'club') return { center: [26.2435, 50.6072], zoom: 12.1 };
@@ -174,6 +174,7 @@ window.apMap = (() => {
   function ready() {
     const R = rivne;
     const font = ['Noto Sans Bold'];
+    const to = (url) => ('small' in box.dataset ? '' : url); // the map in a card is one link itself
     if (mode === 'parks' || mode === 'park') {
       const chosen = mode === 'park' ? R.park().id : '';
       map.addSource('parks', { type: 'geojson', data: { type: 'FeatureCollection', features: R.parks.map((p) => ({ type: 'Feature', properties: { name: p.name }, geometry: { type: 'Point', coordinates: p.at } })) } });
@@ -183,14 +184,14 @@ window.apMap = (() => {
         paint: { 'text-color': '#2c4a33', 'text-halo-color': 'rgba(255,255,255,0.85)', 'text-halo-width': 1.4 },
       });
       for (const p of R.parks) {
-        marker(el('fl-pin' + (p.id === chosen ? ' map-pin-on' : ''), '<span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span>', `FLOW-L2ParkSheet.dc.html?park=${p.id}`, p.name), p.at, 'bottom', [0, 6]);
+        marker(el('fl-pin' + (p.id === chosen ? ' map-pin-on' : ''), '<span class="fl-pin-tail"></span><span class="fl-pin-head"><span class="fl-i-tree"></span></span>', to(`FLOW-L3Park.dc.html?park=${p.id}`), p.name), p.at, 'bottom', [0, 6]);
       }
     }
     if (mode === 'parks' || mode === 'park' || mode === 'route') marker(el('map-me', '', '', 'Ви тут'), R.here);
     if (mode === 'parks' || mode === 'route') {
       map.addSource('route', { type: 'geojson', data: line(R.loop) });
       map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': LAKE, 'line-width': 4, 'line-dasharray': [0.4, 2] } });
-      marker(el('fl-rpin', '<svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg>', 'FLOW-L2RouteSheet.dc.html', 'Активний маршрут'), R.loop[0]);
+      marker(el('fl-rpin', '<svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg>', to('FLOW-L3Route.dc.html'), 'Активний маршрут'), R.loop[0]);
       const show = () => {
         if (map.getLayer('parks')) map.setLayoutProperty('parks', 'visibility', box.dataset.parks === 'false' ? 'none' : 'visible');
         map.setLayoutProperty('route', 'visibility', box.dataset.routes === 'false' ? 'none' : 'visible');

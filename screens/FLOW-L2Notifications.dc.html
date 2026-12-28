@@ -146,9 +146,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state || {}, gone = s.gone || [], more = s.more || [];
     const read = s.read || kit.load('ap-read') || [];
-    const KIND = { info: ['Інформаційне', 'k-dot', '#k-info'], bell: ['Нагадування', 'k-dot', '#k-bell'], good: ['Успіх', 'k-dot success', '#k-check-circle'], warn: ['Попередження', 'k-dot warn', '#k-warning'], stop: ['Важливе', 'k-dot stop', '#k-warning-circle'], logo: ['Від Агенції', 'k-dot logo', ''] };
+    const KIND = { info: ['Інформаційне', 'k-dot', '#k-info'], bell: ['Нагадування', 'k-dot', '#k-bell'], good: ['Успіх', 'k-dot success', '#k-check-circle'], warn: ['Попередження', 'k-dot warn', '#k-warning'], stop: ['Важливе', 'k-dot stop', '#k-warning-circle'], logo: ['Від організатора', 'k-dot logo', ''] };
     const all = (this._notes || (this._notes = this.notes())).map((n, id) => Object.assign({ id, unread: !!n.fresh && !read.includes(id) }, n)).filter((n) => !gone.includes(n.id));
-    const FILTERS = ['Усі', 'Непрочитані', 'Нагадування', 'Успіх', 'Попередження', 'Важливе', 'Від Агенції', 'Інформаційне'];
+    const FILTERS = ['Усі', 'Непрочитані', 'Нагадування', 'Успіх', 'Попередження', 'Важливе', 'Від організатора', 'Інформаційне'];
     const by = s.by || 'Усі';
     const keep = (ids) => { const r = read.concat(ids.filter((i) => !read.includes(i))); kit.save('ap-read', r); return r; };
     const shown = all.filter((n) => by === 'Усі' || (by === 'Непрочитані' ? n.unread : KIND[n.type][0] === by));
