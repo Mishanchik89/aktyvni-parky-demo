@@ -270,7 +270,9 @@
     ['Профіль', [['L1Profile', 'Профіль'], ['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню'], ['L2Account', 'Видалення облікового запису']]],
   ];
   const WATCH = [['', [['Start', 'Початок'], ['Workout', 'Тренування'], ['Zones', 'Зони пульсу'], ['Route', 'Маршрут'], ['Controls', 'Керування'], ['Slow', 'Сповільніться'], ['Km', 'Кілометр'], ['OffRoute', 'Поверніться на маршрут']]]];
-  const WEB = [['', [['RouteEditor', 'Редактор маршруту'], ['RouteNew', 'Новий маршрут']]]];
+  const WEB = [['Клуби й заходи', [['Event', 'Захід'], ['Club', 'Клуб'], ['ClubOwn', 'Клуб: власник']]], ['Маршрути', [['RouteEditor', 'Редактор маршруту'], ['RouteNew', 'Новий маршрут']]]];
+  // The page of each entry and the query that opens it; #web/Event?who=guest adds its own
+  const PAGES = { Event: ['web-event.html', ''], Club: ['web-club.html', ''], ClubOwn: ['web-club.html', 'club=new'], RouteEditor: ['web-route.html', ''], RouteNew: ['web-route.html', 'new'] };
   // «Скло» (напрям Ж): its screens as they were before the demo became «Течія» only
   const GLASS = [
     ['', [['Home', 'Головна'], ['Home2', 'Головна, варіант 2'], ['Blogs', 'Блоги та відео']]],
@@ -314,6 +316,7 @@
   const phone = matchMedia('(max-width: 700px)');
   let mode = '';
   let screen = '';
+  let extra = ''; // the query of a website page, as it is in the address
   const last = { flow: 'L1Home', glass: 'L1Home', watch: 'Start', web: 'RouteEditor' };
   let style = 'flow'; // the phone's style: «Течія» or «Скло»
 
@@ -366,7 +369,7 @@
       } else b.removeAttribute('aria-current');
     }
     mscr.value = screen;
-    history.replaceState(null, '', `#${mode}/${screen}`);
+    history.replaceState(null, '', `#${mode}/${screen}${extra ? '?' + extra : ''}`);
   }
 
   function layout() {
@@ -392,7 +395,7 @@
     device.style.transform = `scale(${s})`;
   }
 
-  function go(m, scr) {
+  function go(m, scr, query) {
     if (!MODES[m]) m = 'flow';
     if (m === 'flow' && MOVED[scr]) scr = MOVED[scr];
     if (!has(m, scr)) scr = MODES[m].first;
@@ -400,14 +403,16 @@
     mode = m;
     if (mode === 'flow' || mode === 'glass') style = mode;
     screen = scr;
+    extra = (mode === 'web' && query) || '';
     if (other) {
       document.body.classList.toggle('on-watch', mode === 'watch');
       document.body.classList.toggle('on-web', mode === 'web');
       device.className = `device ${{ watch: 'watch', web: 'browser' }[mode] || 'iphone'}`;
       list();
     }
-    const [name, query] = (mode === 'flow' && STATES[screen]) || [screen];
-    app.src = mode === 'web' ? `screens/web-route.html${screen === 'RouteNew' ? '?new' : ''}` : mode === 'watch' ? `screens/watch.html#${screen}` : `screens/${MODES[mode].p}-${name}.dc.html${query ? '?' + query : ''}`;
+    const [name, state] = (mode === 'web' && PAGES[screen]) || (mode === 'flow' && STATES[screen]) || [screen];
+    const ask = [state, extra].filter(Boolean).join('&');
+    app.src = mode === 'web' ? `screens/${name}${ask ? '?' + ask : ''}` : mode === 'watch' ? `screens/watch.html#${screen}` : `screens/${MODES[mode].p}-${name}.dc.html${ask ? '?' + ask : ''}`;
     sync();
     layout();
   }
@@ -461,6 +466,13 @@
   app.addEventListener('load', () => {
     let file = '';
     try { file = app.contentWindow.location.pathname.split('/').pop(); } catch (e) { return; }
+    // The website: links lead from page to page; the address keeps what differs from the entry of the list
+    if (mode === 'web' && /^web-(event|club)\./.test(file)) {
+      const q = new URLSearchParams(app.contentWindow.location.search);
+      const at = file === 'web-event.html' ? 'Event' : q.get('club') === 'new' ? 'ClubOwn' : 'Club';
+      if (at === 'ClubOwn') q.delete('club');
+      screen = at; extra = q.toString(); sync();
+    }
     const m = file.match(/^(FLOW|GLASS)-(\w+)\.dc\.html$/);
     if (!m || mode !== (m[1] === 'GLASS' ? 'glass' : 'flow')) { device.classList.remove('on-dark', 'photo-top'); return; }
     const at = mode === 'flow' ? stateOf(m[2], app.contentWindow.location.search) : m[2];
@@ -479,8 +491,9 @@
   addEventListener('resize', layout);
   phone.addEventListener('change', layout);
   const open = () => {
-    const [m, s] = location.hash.slice(1).split('/');
-    if (m !== mode || s !== screen) go(m, s);
+    const [path, query = ''] = location.hash.slice(1).split('?');
+    const [m, s] = path.split('/');
+    if (m !== mode || s !== screen || query !== extra) go(m, s, query);
   };
   addEventListener('hashchange', open);
   open();
