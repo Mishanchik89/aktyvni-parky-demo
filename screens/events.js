@@ -11,10 +11,17 @@ window.apEvents = (() => {
   };
   const id = new URLSearchParams(location.search).get('e');
   const key = list[id] ? id : 'nordic';
-  const load = () => { try { return JSON.parse(sessionStorage.getItem('ap-joined')) || {}; } catch (e) { return {}; } };
+  const read = (k, none) => { try { return JSON.parse(sessionStorage.getItem(k)) || none; } catch (e) { return none; } };
+  const save = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const load = () => read('ap-joined', {});
   return {
     key, event: list[key],
     joined: () => !!load()[key],
-    join(on) { try { sessionStorage.setItem('ap-joined', JSON.stringify(Object.assign(load(), { [key]: on }))); } catch (e) {} },
+    // goes: numbers of the children in the list below
+    join(on, goes) { save('ap-joined', Object.assign(load(), { [key]: on })); save('ap-kids-go', Object.assign(read('ap-kids-go', {}), { [key]: on ? goes || [] : [] })); },
+    goes: () => read('ap-kids-go', {})[key] || [],
+    // Children of the profile: a sample added on the event itself, kept till the end of the session
+    kids: () => read('ap-kids', []),
+    addKid(k) { const all = read('ap-kids', []); all.push(k); save('ap-kids', all); return all.length - 1; },
   };
 })();
