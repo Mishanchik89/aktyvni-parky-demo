@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Захід</title>
+<link rel="stylesheet" href="web.css">
+<style>
+/* What only the page of an event has; the rest is in web.css */
+.bar{height:6px;margin-top:8px;border-radius:3px;background:var(--fill);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--lake)}
+.seats{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:20px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.kid{margin-top:12px;padding:0 16px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--lake)}
+.kid .check{position:relative}
+.kid .check::before{content:"";position:absolute;left:0;right:-16px;top:0;border-top:0.5px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style>
+</head>
+<body data-section="events">
+<main id="dc-root"></main>
+<template id="dc-tpl">
+<sc-if value="{{ loading }}"><div class="wrap" role="status" aria-label="Завантаження"><div class="cover" style="background: rgba(15,28,34,0.07)"></div><div class="cols"><aside><div class="bone" style="height: 420px"></div></aside><section><div class="bone" style="height: 40px; max-width: 260px"></div><div class="bone line" style="margin-top: 28px"></div><div class="bone line" style="margin-top: 12px; width: 90%"></div><div class="bone line" style="margin-top: 12px; width: 60%"></div></section></div></div></sc-if>
+<sc-if value="{{ error }}"><div class="wrap"><div class="wrong" role="alert"><p class="read">Щось пішло не так. Спробуйте пізніше або напишіть у підтримку</p><button type="button" class="btn main press" onClick="{{ retry }}">Спробувати ще раз</button></div></div></sc-if>
+<sc-if value="{{ ready }}"><div class="wrap">
+<div class="cover"><img src="{{ e.img }}" alt="" style="object-position: {{ e.pos }}"><span class="shade" aria-hidden="true"></span><div class="foot"><sc-if value="{{ tags.length }}"><p class="tags"><sc-for list="{{ tags }}" as="t"><span class="tag">{{ t }}</span></sc-for></p></sc-if><h1>{{ e.title }}</h1></div></div>
+<div class="cols">
+<aside><div class="card">
+  <div style="padding: 8px 0 0">
+    <div class="row"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-calendar-blank"/></svg></span><span>{{ when }}</span></div>
+  </div>
+  <div class="pad" style="padding-top: 8px">
+    <sc-if value="{{ seats }}"><div class="seats"><span>{{ taken }}</span><span style="color: var(--muted)">{{ left }}</span></div><div class="bar" aria-hidden="true"><i style="width: {{ part }}%"></i></div></sc-if>
+    <div style="margin-top: 16px" role="status"><sc-if value="{{ status }}"><p class="done"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-check"/></svg>{{ status }}</p></sc-if></div>
+    <sc-if value="{{ free }}"><button type="button" class="btn main press" onClick="{{ enrol }}">Записатися</button><sc-if value="{{ hasKids }}"><button type="button" class="btn soft press" style="margin-top: 8px" onClick="{{ openKids }}">Записати дитину</button></sc-if></sc-if>
+    <sc-if value="{{ over }}"><button type="button" class="btn" disabled>Захід завершено</button></sc-if>
+    <sc-if value="{{ status }}"><div class="pair" style="margin-top: 4px"><button type="button" class="act" onClick="{{ change }}">Змінити запис</button><button type="button" class="act red" onClick="{{ askOff }}">Скасувати запис</button></div></sc-if>
+    <sc-if value="{{ owner }}"><div class="pop wide" style="margin-top: 8px"><button type="button" class="btn soft" data-pop aria-expanded="false">Керування<svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-caret-down"/></svg></button><div class="menu" hidden><sc-for list="{{ manage }}" as="m"><a href="#" class="{{ m.cls }}">{{ m.name }}</a></sc-for><hr><a href="#">Повідомити про проблему</a></div></div></sc-if>
+  </div>
+  <div style="padding: 8px 0; border-top: 0.5px solid var(--line)">
+    <sc-if value="{{ e.place }}"><div class="row"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-map-pin"/></svg></span><span>{{ e.place }}<small>Місце проведення</small></span></div>
+    <div style="padding: 4px 20px 0"><sc-if value="{{ e.map }}"><div class="mini"><div class="map-drawn"><svg viewBox="0 0 390 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="390" height="260" fill="#e6e9e4"/><path d="M40 70C90 30 300 28 350 84C384 124 372 214 316 236C250 262 110 258 66 222C26 190 10 110 40 70Z" fill="#d3e5d2"/><path d="M140 92C180 64 262 72 282 110C300 146 270 182 220 188C170 194 130 170 126 138C124 118 128 102 140 92Z" fill="#b9d6e1"/><path d="M-10 150L60 148" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg></div><div data-map="club" data-own data-still data-small></div></div></sc-if><a href="{{ route }}" target="_blank" rel="noopener" class="act">Прокласти шлях</a></div></sc-if>
+    <sc-if value="{{ e.club }}"><a href="{{ clubHref }}" class="row"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-users-three"/></svg></span><span><span class="t">{{ e.club }}</span><small>Організовано клубом</small></span><span class="chev"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-caret-right"/></svg></span></a></sc-if>
+    <sc-if value="{{ coach }}"><a href="#" class="row"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-user"/></svg></span><span class="t">Тренер: {{ coach }}</span><span class="chev"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-caret-right"/></svg></span></a></sc-if>
+  </div>
+</div>
+<div class="pair" style="justify-content: flex-start; padding: 0 20px"><button type="button" class="act" onClick="{{ ics }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-calendar-blank"/></svg>Додати в календар (.ics)</button><button type="button" class="act" onClick="{{ copy }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-copy"/></svg>Копіювати посилання</button><sc-if value="{{ report }}"><a href="#" class="act"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-warning-circle"/></svg>Повідомити про проблему</a></sc-if></div>
+</aside>
+<section><div class="tabs" role="tablist" aria-label="Розділи"><sc-for list="{{ tabs.list }}" as="t"><button type="button" role="tab" id="{{ t.id }}" aria-selected="{{ t.on }}" aria-controls="panel" tabindex="{{ t.stop }}" onClick="{{ t.pick }}" onKeydown="{{ t.key }}">{{ t.label }}</button></sc-for></div><div id="panel" role="tabpanel" aria-labelledby="{{ tabId }}">
+<sc-if value="{{ about }}"><div class="card pad"><sc-if value="{{ text }}"><p class="read">{{ text }}</p></sc-if><sc-if value="{{ kind }}"><p style="margin-top: 16px"><span class="tag">{{ kind }}</span></p></sc-if></div></sc-if>
+<sc-if value="{{ people }}">
+  <sc-if value="{{ coach }}"><h2 class="h2 group">Організатори</h2><div class="card"><a href="#" class="row"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-user"/></svg></span><span class="t">{{ coach }}</span><span class="chev"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-caret-right"/></svg></span></a></div></sc-if>
+  <h2 class="h2 group">{{ peopleTitle }}</h2><sc-if value="{{ owner }}"><p style="margin-top: -10px"><a href="#" class="act">Керувати учасниками</a></p></sc-if>
+  <div class="card"><sc-if value="{{ nobody }}"><p class="empty sub">Поки ніхто не записався. Будьте першими</p></sc-if><sc-if value="{{ hidden }}"><p class="empty sub">Список учасників бачать лише учасники заходу</p></sc-if>
+  <sc-if value="{{ me }}"><a href="#" class="row"><img class="dot" src="img/ap-avatar.jpg" alt="" width="34" height="34"><span class="t">Миша Онищук</span><span class="sub">{{ withKids }}</span></a></sc-if><sc-for list="{{ list }}" as="p"><a href="#" class="row"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-user"/></svg></span><span class="t">{{ p }}</span></a></sc-for></div>
+  <sc-if value="{{ more }}"><button type="button" class="btn press" style="margin-top: 8px" onClick="{{ showAll }}">Показати ще</button></sc-if>
+</sc-if>
+</div></section>
+</div></div>
+<dialog class="win" aria-labelledby="win-t"><div><sc-if value="{{ is.login }}"><h2 id="win-t" tabindex="-1">Щоб продовжити, увійдіть або зареєструйтеся</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ login }}">Увійти</button><a href="#" class="btn soft press">Зареєструватися</a><button type="button" class="btn press" onClick="{{ close }}">Скасувати</button></div></sc-if><sc-if value="{{ is.asked }}"><h2 id="win-t" tabindex="-1">Заявку подано</h2><p class="sub">Тренер клубу розгляне її найближчим часом</p><div class="btns"><button type="button" class="btn main press" onClick="{{ close }}">Зрозуміло</button></div></sc-if>
+<sc-if value="{{ is.closed }}"><h2 id="win-t" tabindex="-1">Цей захід — для учасників клубу «{{ e.club }}»</h2><div class="btns"><sc-if value="{{ asked }}"><button type="button" class="btn" disabled>Заявку подано</button></sc-if><sc-if value="{{ notAsked }}"><button type="button" class="btn main press" onClick="{{ apply }}">Подати заявку в клуб</button></sc-if><button type="button" class="btn press" onClick="{{ close }}">Скасувати</button></div></sc-if>
+<sc-if value="{{ is.reg }}"><h2 id="win-t" tabindex="-1">{{ regTitle }}</h2><p class="sub">{{ where }}</p>
+  <button type="button" class="check" style="margin-top: 12px" role="checkbox" aria-checked="{{ go }}" disabled="{{ first }}" onClick="{{ flipGo }}"><img class="dot" src="img/ap-avatar.jpg" alt="" width="34" height="34"><span>Миша Онищук<small>{{ goText }}</small></span><span class="tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span></button>
+  <div class="kid"><div class="flip"><span id="kid-sw" style="font-weight: 600">Додати дитину до заходу</span><button type="button" role="switch" class="sw" aria-checked="{{ add }}" aria-labelledby="kid-sw" onClick="{{ flipAdd }}"></button></div><sc-for list="{{ regKids }}" as="k"><button type="button" class="check" role="checkbox" aria-checked="{{ k.on }}" onClick="{{ k.flip }}"><span class="dot">{{ k.first }}</span><span>{{ k.name }}<small>{{ k.age }}</small></span><span class="tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span></button></sc-for></div>
+  <sc-if value="{{ hint }}"><p class="note">{{ hint }}</p></sc-if><sc-if value="{{ tooMany }}"><p class="note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ tooMany }}</p></sc-if>
+  <div class="btns"><button type="button" class="btn main press" disabled="{{ regOff }}" onClick="{{ saveReg }}">{{ regLabel }}</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<sc-if value="{{ is.kids }}"><h2 id="win-t" tabindex="-1">Записати дитину на «{{ e.title }}»</h2><p class="sub">Ви записуєте лише дітей. Якщо теж ідете, натисніть «Записатися»</p>
+  <div style="margin-top: 12px"><sc-for list="{{ allKids }}" as="k"><button type="button" class="check" role="checkbox" aria-checked="{{ k.on }}" onClick="{{ k.flip }}"><span class="dot">{{ k.first }}</span><span>{{ k.name }}<small>{{ k.age }}</small></span><span class="tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span></button></sc-for></div>
+  <p class="note">{{ kidsHint }}</p><sc-if value="{{ kidsMany }}"><p class="note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ kidsMany }}</p></sc-if>
+  <div class="btns"><button type="button" class="btn main press" disabled="{{ kidsOff }}" onClick="{{ saveKids }}">Записати</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<sc-if value="{{ is.form }}"><h2 id="win-t" tabindex="-1">Дитина</h2><div class="two"><div class="lab"><span class="cap" id="l-kn">Ім’я</span><button type="button" class="{{ kn.cls }}" aria-labelledby="l-kn v-kn" onClick="{{ kn.tap }}"><span class="k-v" id="v-kn">{{ kn.text }}</span></button><sc-if value="{{ kn.err }}"><p class="note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ kn.err }}</p></sc-if></div><div class="lab"><span class="cap" id="l-kl">Прізвище</span><button type="button" class="{{ kl.cls }}" aria-labelledby="l-kl v-kl" onClick="{{ kl.tap }}"><span class="k-v" id="v-kl">{{ kl.text }}</span></button><sc-if value="{{ kl.err }}"><p class="note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ kl.err }}</p></sc-if></div></div><div class="lab"><span class="cap" id="l-kb">Дата народження</span><button type="button" class="{{ kb.cls }}" aria-labelledby="l-kb v-kb" onClick="{{ kb.tap }}"><span class="k-v" id="v-kb">{{ kb.text }}</span></button><sc-if value="{{ kb.err }}"><p class="note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ kb.err }}</p></sc-if></div>
+  <div class="lab"><span class="cap" id="l-ks">Стать</span><div class="seg" role="group" aria-labelledby="l-ks"><button type="button" aria-pressed="{{ boy }}" onClick="{{ setBoy }}">Хлопчик</button><button type="button" aria-pressed="{{ girl }}" onClick="{{ setGirl }}">Дівчинка</button></div></div>
+  <button type="button" class="check yes" role="checkbox" aria-checked="{{ yes }}" onClick="{{ flipYes }}"><span class="tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span><span>Я батько, мати або інший законний представник дитини й погоджуюся на обробку її даних</span></button>
+  <div class="btns"><button type="button" class="btn main press" disabled="{{ notReady }}" onClick="{{ saveKid }}">Зберегти</button><button type="button" class="btn press" onClick="{{ backToReg }}">Скасувати</button></div></sc-if>
+<sc-if value="{{ is.off }}"><h2 id="win-t" tabindex="-1">Скасувати запис на «{{ e.title }}»? Ваше місце отримає інша людина</h2>
+  <div><sc-for list="{{ offList }}" as="k"><button type="button" class="check" role="checkbox" aria-checked="{{ k.on }}" onClick="{{ k.flip }}"><span class="dot">{{ k.first }}</span><span>{{ k.name }}</span><span class="tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span></button></sc-for></div>
+  <div class="btns"><button type="button" class="btn stop press" disabled="{{ offNone }}" onClick="{{ takeOff }}">Скасувати запис</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<button type="button" class="round x" aria-label="Закрити" onClick="{{ close }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></div></dialog>
+</sc-if>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  componentDidMount() {
+    web.win(this);
+    if (apEvents.key === 'box') web.app('EventNotIn'); else web.app('Event');
+    const { closed, asked } = this.now();
+    if (!web.state && !web.guest) {
+      if (web.act === 'join') this.enrol();
+      else if (closed && !asked) this.setState({ win: 'closed' }); // Е-ЗАХ-04 over the page
+    }
+  }
+  componentDidUpdate() { web.win(this); }
+  // Who the person is to this event
+  now() {
+    const e = apEvents.event, club = e.clubHref && e.clubHref.includes('total') ? apClubs.total : apClubs.club;
+    const how = web.guest ? '' : apClubs.standing(club), owner = web.who === 'owner';
+    const joined = !web.guest && apEvents.joined(), goes = web.guest ? [] : apEvents.goes();
+    return { e, club, owner, asked: how === 'asked', closed: !!e.clubOnly && how !== 'in' && !owner, joined, goes, mine: (joined ? 1 : 0) + goes.length };
+  }
+  enrol() {
+    const { closed, joined, goes, mine } = this.now();
+    if (web.guest) this.setState({ win: 'login' });
+    else if (closed) this.setState({ win: 'closed' });
+    else this.setState({ win: 'reg', go: joined || !mine, picks: goes, add: goes.length > 0 });
+  }
+  renderVals() {
+    const s = this.state || {}, { e, club, owner, asked, closed, joined, goes, mine } = this.now();
+    const taken = web.state === 'empty' ? 0 : e.taken || 0, n = taken + mine, left = e.seats ? e.seats - n : Infinity, room = left + mine;
+    const kids = apEvents.kids(), picks = s.picks || [], go = !!s.go, first = !mine;
+    const tabs = web.tabs(this, { about: 'Про захід', people: 'Учасники' });
+    const over = !!e.over, sees = owner || mine > 0;
+    const date = web.when(e), full = (x) => `Вільних місць: ${x}. Зменште кількість учасників`;
+    const seat = `Кожна дитина займає окреме місце. Вільних місць: ${room}`;
+    const age = (d) => {
+      const [dd, mm, yy] = d.split('.').map(Number), now = new Date();
+      return web.many(now.getFullYear() - yy - (now < new Date(now.getFullYear(), mm - 1, dd) ? 1 : 0), 'рік', 'роки', 'років');
+    };
+    const flip = (i) => () => this.setState({ picks: picks.includes(i) ? picks.filter((x) => x !== i) : picks.concat(i) });
+    const kidRow = (k, i) => ({ first: k.name[0], name: k.name, age: age(k.born), on: picks.includes(i), flip: flip(i) });
+    const need = (go ? 1 : 0) + picks.length;
+    // The form of a child, the same samples as on the phone
+    const letters = 'Лише українські літери, апостроф і дефіс';
+    const kn = kit.field(this, 'kn', { good: 'Марко', bad: 'Marko', err: letters }), kl = kit.field(this, 'kl', { good: 'Зразок', bad: 'Zrazok', err: letters });
+    const kb = kit.field(this, 'kb', { good: '01.01.2019', bad: '01.01.2010', err: 'Дитина від 16 років може зареєструватися самостійно', ph: 'ДД.ММ.РРРР' });
+    const blank = { win: 'reg', focus: null, kn: null, kl: null, kb: null, sex: null, yes: false };
+    // Who is taken off: everyone is ticked at first
+    const off = s.off || [], offAll = [].concat(joined ? ['me'] : [], goes);
+    const offFlip = (id) => () => this.setState({ off: off.includes(id) ? off.filter((x) => x !== id) : off.concat(id) });
+    const win = s.win || '', close = () => this.setState({ win: '' });
+    const others = Array.from({ length: taken }, (_, i) => `park.user${i + 1}`), some = s.all ? others : others.slice(0, mine ? 5 : 6);
+    document.title = `${e.title} — ${web.short(e.day)} — Активні парки`;
+    return {
+      loading: web.state === 'loading', error: web.state === 'error', ready: web.state !== 'loading' && web.state !== 'error', retry: web.retry,
+      e, when: date, tags: [over && 'Завершено', e.clubOnly && 'Для учасників клубу'].filter(Boolean),
+      route: web.route(e.map ? '50.6130,26.2406' : e.place), clubHref: web.to('web-club.html', (e.clubHref || '').split('?')[1]),
+      // A person outside the club sees only the name, the date, the place and the club
+      coach: closed ? '' : e.coach, seats: !!e.seats && !closed, taken: `Записано ${n} із ${e.seats}`, left: left > 0 ? `Вільно ${web.many(left, 'місце', 'місця', 'місць')}` : 'Вільних місць немає', part: Math.min(100, n / e.seats * 100),
+      status: over || !mine ? '' : joined ? (goes.length ? `Ви записані разом із дітьми (${goes.length})` : 'Ви записані') : `Записано дітей: ${goes.length}`,
+      free: !over && !mine, over, hasKids: !web.guest && !closed && kids.length > 0, owner, report: !web.guest && !owner,
+      manage: ['Редагувати', 'QR-код заходу', 'Учасники', 'Розсилка учасникам', 'Змінити відповідального тренера', 'Скасувати захід', 'Видалити'].map((name, i) => ({ name, cls: i > 4 ? 'red' : '' })),
+      enrol: () => this.enrol(), change: () => this.enrol(), openKids: () => this.setState({ win: 'kids', picks: kids.length === 1 ? [0] : [] }), askOff: () => this.setState({ win: 'off', off: offAll }),
+      copy: web.copy, ics: () => this.ics(e),
+      tabs, tabId: 'tab-' + tabs.cur, about: tabs.cur === 'about', people: tabs.cur === 'people',
+      text: closed ? `Цей захід — для учасників клубу «${e.club}»` : e.about, kind: closed ? '' : e.kind,
+      peopleTitle: `Учасники (${n})`, nobody: !n, hidden: n > 0 && !sees, me: mine > 0, withKids: goes.length ? `+${goes.length} діт.` : '', list: sees ? some : [], more: sees && some.length < others.length, showAll: () => this.setState({ all: true }),
+
+      is: { [win]: true }, close, login: () => web.login('join'), asked, notAsked: !asked, apply: () => { apClubs.stand('asked', club); this.setState({ win: 'asked' }); },
+      regTitle: first ? `Запис на «${e.title}»` : `Змінити запис на «${e.title}»`, where: `${date}. ${e.place || ''}`, first, go, goText: first ? 'Ви' : 'Я іду', flipGo: () => this.setState({ go: !go }),
+      add: !!s.add, flipAdd: () => this.setState(s.add ? { add: false, picks: [] } : kids.length ? { add: true, picks: kids.length === 1 ? [0] : [] } : { win: 'form' }), regKids: s.add ? kids.map(kidRow) : [],
+      hint: s.add && e.seats && need <= room ? seat : '', tooMany: need > room ? full(room) : '', regOff: !need || need > room, regLabel: first ? 'Записатися' : 'Зберегти',
+      saveReg: () => {
+        apEvents.join(go, picks); close();
+        web.toast(!first ? 'Запис змінено' : picks.length ? `Ви записані разом із дітьми (${picks.length})` : `Ви записані на «${e.title}»`);
+      },
+      allKids: kids.map(kidRow), kidsHint: e.seats && picks.length <= room ? seat : '', kidsMany: picks.length > room ? full(room) : '', kidsOff: !picks.length || picks.length > room,
+      saveKids: () => { apEvents.join(false, picks); close(); web.toast(`Дітей записано на «${e.title}»: ${picks.length}`); },
+      kn, kl, kb, boy: s.sex === 0, girl: s.sex === 1, setBoy: () => this.setState({ sex: 0 }), setGirl: () => this.setState({ sex: 1 }), yes: !!s.yes, flipYes: () => this.setState({ yes: !s.yes }),
+      notReady: !(kn.ok && kl.ok && kb.ok && s.sex != null && s.yes), backToReg: () => this.setState(blank),
+      saveKid: () => { const i = apEvents.addKid({ name: kn.v, born: kb.v }); this.setState(Object.assign({}, blank, { add: true, picks: picks.concat(i) })); },
+      offList: goes.length ? offAll.map((id) => ({ first: id === 'me' ? 'Я' : kids[id].name[0], name: id === 'me' ? 'Я' : kids[id].name, on: off.includes(id), flip: offFlip(id) })) : [], offNone: !off.length,
+      takeOff: () => { apEvents.join(joined && !off.includes('me'), goes.filter((i) => !off.includes(i))); close(); web.toast('Запис скасовано'); },
+    };
+  }
+  // The file for a calendar: name, time in Kyiv, place and the address of the page
+  ics(e) {
+    const at = (t) => `${e.day}T${t}`.replace(/[-:]/g, '') + '00', safe = (t) => t.replace(/[\\;,]/g, '\\$&');
+    const rows = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Активні парки//UK', 'BEGIN:VEVENT', `UID:${apEvents.key}-${e.day}@demo`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;TZID=Europe/Kyiv:${at(e.from)}`, `DTEND;TZID=Europe/Kyiv:${at(e.to)}`, `SUMMARY:${safe(e.title)}`, e.place && `LOCATION:${safe(e.place)}`, `URL:${location.href}`, 'END:VEVENT', 'END:VCALENDAR'];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([rows.filter(Boolean).join('\r\n')], { type: 'text/calendar' }));
+    a.download = `${e.title}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+}
+</script>
+<script src="rivne.js"></script>
+<script src="events.js"></script>
+<script src="clubs.js"></script>
+<script src="kit.js"></script>
+<script src="web.js"></script>
+<script src="dc-lite.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

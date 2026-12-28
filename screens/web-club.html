@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Клуб</title>
+<link rel="stylesheet" href="web.css">
+<style>
+/* What only the page of a club has; the rest is in web.css */
+.id{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:16px;max-width:calc(100% - 48px);padding:16px 24px 16px 16px;border-radius:22px;background:#fff}
+.id h1{color:var(--ink);font-size:28px;line-height:34px;letter-spacing:-0.022em}
+.logo-c{width:64px;height:64px;flex:none;border-radius:20px;background:var(--lake);color:#fff;font-size:28px;line-height:34px;font-weight:700;display:grid;place-items:center}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:16px;align-items:start}
+.plan>.cal{grid-column:2;grid-row:1}
+.plan>.list{grid-column:1;grid-row:1;min-width:0}
+.item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 20px}
+.item+.item{border-top:0.5px solid var(--line)}
+.item p:first-child{grid-column:1/-1}
+.item .t{font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.item .t::after{content:"";position:absolute;inset:0;border-radius:22px}
+.item:hover .t{text-decoration:underline;text-underline-offset:3px}
+.item .t:focus-visible{outline:none}
+.item .t:focus-visible::after{outline:2px solid var(--lake);outline-offset:-3px}
+.item .tags{margin-top:4px;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.item .btn{position:relative;z-index:1;justify-self:start;grid-column:1/-1;margin-top:4px}
+.cal{padding:8px 12px 12px}
+.cal header{display:flex;align-items:center;justify-content:space-between}
+.cal header b{font-size:15px;line-height:20px;font-weight:600}
+.cal header .round{color:var(--lake)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}
+.days>small{height:28px;font-size:13px;line-height:28px;color:var(--muted)}
+.days>span,.days>button{position:relative;width:100%;max-width:44px;height:40px;display:grid;place-items:center;color:var(--muted)}
+.days i{width:34px;height:34px;border-radius:17px;display:grid;place-items:center;font-style:normal}
+.days .now i{box-shadow:inset 0 0 0 1.5px var(--lake)}
+.days button{color:var(--ink);font-weight:600}
+.days button::after{content:"";position:absolute;bottom:7px;width:5px;height:5px;border-radius:3px;background:var(--lake)}
+.days button:hover i{background:var(--lake-soft)}
+.days button[aria-pressed=true] i{background:var(--lake);color:#fff}
+.days button[aria-pressed=true]::after{background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 12px;border-radius:20px;background:var(--surface);font-size:15px;line-height:20px;font-weight:600}
+.chips .k-i{color:var(--lake)}
+.block{border-top:0.5px solid var(--line);padding:16px 20px}
+.block h2{font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.004em;margin-bottom:6px}
+.block .row{padding:8px 0}
+.block .row+.row::before{left:46px}
+html .cover .map-credit{top:auto!important;bottom:6px;justify-content:flex-end}
+@media (max-width:1180px){.plan{grid-template-columns:minmax(0,1fr)}.plan>.cal,.plan>.list{grid-column:1;grid-row:auto}}
+@media (max-width:767px){
+.id{left:16px;right:16px;bottom:16px;max-width:none;gap:12px;padding:12px}
+.id h1{font-size:22px;line-height:27px;letter-spacing:-0.018em}
+.logo-c{width:52px;height:52px;border-radius:16px;font-size:24px}
+html .cover .map-credit{top:6px!important;bottom:auto;justify-content:center}
+}
+</style>
+</head>
+<body data-section="clubs">
+<main id="dc-root"></main>
+<template id="dc-tpl">
+<sc-if value="{{ loading }}"><div class="wrap" role="status" aria-label="Завантаження"><div class="cover" style="background: rgba(15,28,34,0.07)"></div><div class="cols"><aside><div class="bone" style="height: 420px"></div></aside><section><div class="bone" style="height: 40px; max-width: 260px"></div><div class="bone line" style="margin-top: 28px"></div><div class="bone line" style="margin-top: 12px; width: 90%"></div><div class="bone line" style="margin-top: 12px; width: 60%"></div></section></div></div></sc-if>
+<sc-if value="{{ error }}"><div class="wrap"><div class="wrong" role="alert"><p class="read">Щось пішло не так. Спробуйте пізніше або напишіть у підтримку</p><button type="button" class="btn main press" onClick="{{ retry }}">Спробувати ще раз</button></div></div></sc-if>
+<sc-if value="{{ ready }}"><div class="wrap">
+<div class="cover"><sc-if value="{{ map }}"><div class="map-drawn"><svg viewBox="0 0 390 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="390" height="260" fill="#e6e9e4"/><path d="M40 70C90 30 300 28 350 84C384 124 372 214 316 236C250 262 110 258 66 222C26 190 10 110 40 70Z" fill="#d3e5d2"/><path d="M140 92C180 64 262 72 282 110C300 146 270 182 220 188C170 194 130 170 126 138C124 118 128 102 140 92Z" fill="#b9d6e1"/><path d="M-10 150L60 148" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg></div><div data-map="club" data-own data-still></div></sc-if><sc-if value="{{ photo }}"><img src="{{ c.img }}" alt="" style="object-position: {{ c.pos }}"></sc-if>
+  <div class="id"><span class="logo-c" aria-hidden="true">{{ letter }}</span><div style="min-width: 0"><h1>{{ title }}</h1><sc-if value="{{ sub }}"><p class="sub">{{ sub }}</p></sc-if></div></div></div>
+<div class="cols">
+<aside><div class="card">
+  <div class="pad">
+    <div role="status"><sc-if value="{{ status }}"><p class="done"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-check"/></svg>{{ status }}</p></sc-if></div>
+    <sc-if value="{{ out }}"><button type="button" class="btn main press" onClick="{{ apply }}">Подати заявку</button></sc-if>
+    <sc-if value="{{ asked }}"><div class="pair" style="margin-top: 4px"><button type="button" class="act" onClick="{{ askRecall }}">Відкликати заявку</button></div></sc-if>
+    <sc-if value="{{ member }}"><div class="flip" style="margin-top: 8px"><span id="bell-sw">Сповіщення клубу</span><button type="button" role="switch" class="sw" aria-checked="{{ news }}" aria-labelledby="bell-sw" onClick="{{ flipNews }}"></button></div><button type="button" class="act red" onClick="{{ askLeave }}">Покинути клуб</button></sc-if>
+    <sc-if value="{{ own }}"><div class="pop wide" style="margin-top: 8px"><button type="button" class="btn soft" data-pop aria-expanded="false">Керування<svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-caret-down"/></svg></button><div class="menu" hidden><sc-for list="{{ manage }}" as="m"><a href="#">{{ m }}</a></sc-for><hr><a href="#" class="red">Деактивувати клуб</a><button type="button" class="red" onClick="{{ askLeave }}">Покинути клуб</button></div></div></sc-if>
+  </div>
+  <sc-if value="{{ addr }}"><div class="block"><h2>Адреса</h2><p class="sub">{{ addr }}</p><sc-if value="{{ map }}"><div class="mini" style="margin-top: 10px"><div class="map-drawn"><svg viewBox="0 0 390 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="390" height="260" fill="#e6e9e4"/><path d="M40 70C90 30 300 28 350 84C384 124 372 214 316 236C250 262 110 258 66 222C26 190 10 110 40 70Z" fill="#d3e5d2"/><path d="M140 92C180 64 262 72 282 110C300 146 270 182 220 188C170 194 130 170 126 138C124 118 128 102 140 92Z" fill="#b9d6e1"/><path d="M-10 150L60 148" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg></div><div data-map-near data-own></div></div></sc-if><a href="{{ route }}" target="_blank" rel="noopener" class="act">Прокласти шлях</a></div></sc-if>
+  <sc-if value="{{ phone }}"><div class="block"><h2>Контакти</h2><sc-if value="{{ guest }}"><button type="button" class="act" onClick="{{ signIn }}">Увійдіть, щоб побачити телефон</button></sc-if><sc-if value="{{ signed }}"><a href="#" class="act">+380 67 000 00 00</a></sc-if></div></sc-if>
+  <sc-if value="{{ coaches.length }}"><div class="block"><h2>Тренери</h2><sc-for list="{{ coaches }}" as="p"><a href="#" class="row"><sc-if value="{{ p.me }}"><img class="dot" src="img/ap-avatar.jpg" alt="" width="34" height="34"></sc-if><sc-if value="{{ p.other }}"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-user"/></svg></span></sc-if><span><span class="t">{{ p.name }}</span><sc-if value="{{ p.owner }}"><small>Власник</small></sc-if></span><span class="chev"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-caret-right"/></svg></span></a></sc-for></div></sc-if>
+</div>
+<div class="pair" style="justify-content: flex-start; padding: 0 20px"><button type="button" class="act" onClick="{{ copy }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-copy"/></svg>Копіювати посилання</button><sc-if value="{{ signed }}"><a href="#" class="act"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-warning-circle"/></svg>Повідомити про проблему</a></sc-if></div>
+</aside>
+<section><div class="tabs" role="tablist" aria-label="Розділи"><sc-for list="{{ tabs.list }}" as="t"><button type="button" role="tab" id="{{ t.id }}" aria-selected="{{ t.on }}" aria-controls="panel" tabindex="{{ t.stop }}" onClick="{{ t.pick }}" onKeydown="{{ t.key }}">{{ t.label }}</button></sc-for></div><div id="panel" role="tabpanel" aria-labelledby="{{ tabId }}">
+<sc-if value="{{ on.plan }}"><sc-if value="{{ own }}"><p style="margin-bottom: 12px"><a href="#" class="btn soft fit" style="display: inline-flex">Створити захід</a></p></sc-if>
+  <sc-if value="{{ noPlan }}"><div class="card empty"><p class="sub">У клубі поки немає запланованих тренувань</p><sc-if value="{{ own }}"><p class="sub">Створіть перше тренування, щоб учасники могли записатися</p></sc-if></div></sc-if>
+  <sc-if value="{{ plan }}"><div class="plan">
+    <div class="card cal"><header><button type="button" class="round" aria-label="Попередній місяць" onClick="{{ prev }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-left"/></svg></button><b aria-live="polite">{{ month }}</b><button type="button" class="round" aria-label="Наступний місяць" onClick="{{ next }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-right"/></svg></button></header><div class="days"><sc-for list="{{ week }}" as="w"><small>{{ w }}</small></sc-for><sc-for list="{{ cells }}" as="d"><sc-if value="{{ d.has }}"><button type="button" class="{{ d.cls }}" aria-pressed="{{ d.on }}" aria-label="{{ d.name }}" onClick="{{ d.pick }}"><i>{{ d.n }}</i></button></sc-if><sc-if value="{{ d.none }}"><span class="{{ d.cls }}"><i>{{ d.n }}</i></span></sc-if></sc-for></div></div>
+    <div class="list"><div class="card"><sc-for list="{{ events }}" as="v"><div class="item"><p class="small">{{ v.when }}</p><a href="{{ v.href }}" class="t">{{ v.title }}</a><p class="sub" style="grid-column: 1/-1">{{ v.info }}</p><sc-if value="{{ v.tags.length }}"><p class="tags"><sc-for list="{{ v.tags }}" as="t"><span class="{{ t.cls }}">{{ t.name }}</span></sc-for></p></sc-if><sc-if value="{{ v.shut }}"><button type="button" class="btn soft fit press" onClick="{{ apply }}">Подати заявку в клуб</button></sc-if></div></sc-for></div>
+    <sc-if value="{{ hasPast }}"><button type="button" class="btn press" style="margin-top: 8px" aria-expanded="{{ past }}" onClick="{{ flipPast }}">{{ pastLabel }}</button></sc-if></div>
+  </div></sc-if></sc-if>
+<sc-if value="{{ on.acts }}"><sc-if value="{{ acts.length }}"><ul class="chips"><sc-for list="{{ acts }}" as="a"><li><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-person-simple-walk"/></svg>{{ a }}</li></sc-for></ul></sc-if><sc-if value="{{ noActs }}"><div class="card empty"><p class="sub">Тренер ще не вказав активності клубу</p><sc-if value="{{ own }}"><a href="#" class="btn soft fit">Вказати активності</a></sc-if></div></sc-if></sc-if>
+<sc-if value="{{ on.blog }}"><div class="card empty"><p class="sub">У блозі клубу ще немає записів</p><sc-if value="{{ own }}"><p class="sub">Розкажіть учасникам про новини клубу</p><a href="#" class="btn soft fit">Новий запис</a></sc-if></div></sc-if>
+<sc-if value="{{ on.people }}">
+  <sc-if value="{{ own }}"><div class="card" style="margin-bottom: 24px"><a href="#" class="row"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-bell"/></svg></span><span class="t">Заявки (0)</span><span class="chev"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-caret-right"/></svg></span></a><a href="#" class="row"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-gear-six"/></svg></span><span class="t">Керувати учасниками</span><span class="chev"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-caret-right"/></svg></span></a></div></sc-if>
+  <sc-if value="{{ coaches.length }}"><h2 class="h2 group">Тренери</h2><div class="people"><sc-for list="{{ coaches }}" as="p"><a href="#" class="person"><sc-if value="{{ p.me }}"><img class="dot" src="img/ap-avatar.jpg" alt="" width="34" height="34"></sc-if><sc-if value="{{ p.other }}"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-user"/></svg></span></sc-if><span>{{ p.name }}</span></a></sc-for></div></sc-if>
+  <sc-if value="{{ size }}"><h2 class="h2 group">{{ peopleTitle }}</h2></sc-if>
+  <sc-if value="{{ hidden }}"><div class="card empty"><p class="sub">Список учасників бачать лише учасники клубу</p></div></sc-if>
+  <div class="people"><sc-if value="{{ meIn }}"><a href="#" class="person"><img class="dot" src="img/ap-avatar.jpg" alt="" width="34" height="34"><span>Миша Онищук</span></a></sc-if><sc-for list="{{ list }}" as="p"><a href="#" class="person"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-user"/></svg></span><span>{{ p }}</span></a></sc-for></div>
+  <sc-if value="{{ more }}"><button type="button" class="btn press" style="margin-top: 8px" onClick="{{ showAll }}">Показати ще</button></sc-if>
+</sc-if>
+<sc-if value="{{ on.about }}"><sc-if value="{{ text.length }}"><div class="card pad" style="display: grid; gap: 12px; margin-bottom: 12px"><sc-if value="{{ c.slogan }}"><p class="h2">{{ c.slogan }}</p></sc-if><sc-for list="{{ text }}" as="p"><p class="read">{{ p }}</p></sc-for></div></sc-if><sc-if value="{{ out }}"><div class="card empty"><p class="sub">Щоб записуватися на тренування лише для учасників, подайте заявку в клуб</p><button type="button" class="btn soft fit press" onClick="{{ apply }}">Подати заявку</button></div></sc-if></sc-if>
+</div></section>
+</div></div>
+<dialog class="win" aria-labelledby="win-t"><div><sc-if value="{{ is.login }}"><h2 id="win-t" tabindex="-1">Щоб продовжити, увійдіть або зареєструйтеся</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ login }}">Увійти</button><a href="#" class="btn soft press">Зареєструватися</a><button type="button" class="btn press" onClick="{{ close }}">Скасувати</button></div></sc-if><sc-if value="{{ is.asked }}"><h2 id="win-t" tabindex="-1">Заявку подано</h2><p class="sub">Тренер клубу розгляне її найближчим часом</p><div class="btns"><button type="button" class="btn main press" onClick="{{ close }}">Зрозуміло</button></div></sc-if>
+<sc-if value="{{ is.recall }}"><h2 id="win-t" tabindex="-1">Відкликати заявку в клуб «{{ c.name }}»?</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ recall }}">Відкликати</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<sc-if value="{{ is.leave }}"><h2 id="win-t" tabindex="-1">Покинути клуб «{{ c.name }}»?</h2><p class="sub">{{ leaveText }}</p><sc-if value="{{ leaveMore }}"><p class="sub" style="margin-top: 8px">{{ leaveMore }}</p></sc-if><div class="btns"><button type="button" class="btn stop press" onClick="{{ leave }}">Покинути</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<sc-if value="{{ is.left }}"><h2 id="win-t" tabindex="-1">Ви покинули клуб «{{ c.name }}»</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ close }}">Зрозуміло</button></div></sc-if>
+<button type="button" class="round x" aria-label="Закрити" onClick="{{ close }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></div></dialog>
+</sc-if>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  componentDidMount() {
+    web.win(this);
+    web.app(apClubs.club.own ? 'ClubOwn' : 'Club');
+    if (kit.param('in')) { apClubs.stand('in'); web.keep({ in: null }); this.forceUpdate(); }
+    if (web.act === 'apply' && !web.guest && !apClubs.standing()) this.apply();
+  }
+  componentDidUpdate() { web.win(this); }
+  apply() {
+    if (web.guest) { this.setState({ win: 'login', act: 'apply' }); return; }
+    apClubs.stand('asked');
+    this.setState({ win: 'asked' });
+  }
+  renderVals() {
+    const s = this.state || {}, c = apClubs.club, empty = web.state === 'empty', lypa = !!c.sample;
+    const own = !web.guest && !s.gone && (web.who === 'owner' || !!c.own), how = web.guest || own ? '' : apClubs.standing(), member = how === 'in';
+    const tabs = web.tabs(this, { plan: 'Розклад', acts: 'Активності', blog: 'Блог', people: 'Учасники', about: 'Про клуб' });
+    const win = s.win || '', close = () => this.setState({ win: '' });
+    const me = { name: 'Миша Онищук', me: true, owner: true }, iryna = { name: 'Ірина Мельник', other: true, owner: !own };
+    const coaches = lypa ? (own ? [me, iryna] : [iryna]) : own ? [me] : [];
+    const size = (lypa ? 34 : c.members || 0) + (member ? 1 : 0), people = web.many(size, 'учасник', 'учасники', 'учасників');
+
+    // «Розклад»: the walks of «Липа» or the event of Total Combat; other clubs have nothing planned
+    const keys = empty ? [] : lypa ? Object.keys(apEvents.list).filter((k) => k.startsWith('nordic')) : c === apClubs.total ? ['box'] : [];
+    const all = keys.map((k) => Object.assign({ k }, apEvents.list[k])).sort((a, b) => a.day.localeCompare(b.day));
+    const past = !!s.past, picked = s.day || '';
+    const shown = all.filter((e) => (picked ? e.day === picked : past || !e.over));
+    const coming = all.find((e) => !e.over), start = web.day((coming ? coming.day : web.TODAY).slice(0, 8) + '01');
+    const m = new Date(start.getFullYear(), start.getMonth() + (s.month || 0), 1, 12), days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    const cells = Array.from({ length: (m.getDay() + 6) % 7 }, () => ({ none: true, n: '' })).concat(Array.from({ length: days }, (_, i) => {
+      const day = web.iso(new Date(m.getFullYear(), m.getMonth(), i + 1, 12)), has = all.some((e) => e.day === day);
+      return { n: i + 1, has, none: !has, on: day === picked, cls: day === web.TODAY ? 'now' : '', name: web.short(day), pick: () => this.setState({ day: day === picked ? '' : day }) };
+    }));
+    const meIn = member || (own && !lypa);
+    const others = Array.from({ length: Math.max(0, size - (meIn ? 1 : 0)) }, (_, i) => `park.user${i + 1}`), some = s.all ? others : others.slice(0, meIn ? 8 : 9);
+    const mute = kit.load('ap-web-mute') || [], news = !mute.includes(c.name);
+    const closedOnes = all.filter((e) => e.clubOnly && !e.over && apEvents.joined(e.k));
+    document.title = `${c.name} — клуб — Активні парки`;
+    return {
+      loading: web.state === 'loading', error: web.state === 'error', ready: web.state !== 'loading' && web.state !== 'error', retry: web.retry,
+      c, title: lypa ? 'Клуб «Липа»' : c.name, letter: (c.name.match(/[\p{L}\d]/u) || [''])[0].toUpperCase(), sub: [lypa ? 'Скандинавська ходьба' : c.type, size ? people : ''].filter(Boolean).join(', '),
+      map: lypa || !!c.own, photo: !lypa && !c.own, guest: web.guest, signed: !web.guest, own, member, asked: how === 'asked', out: !own && !how,
+      status: own ? 'Ви власник клубу' : member ? 'Ви учасник клубу' : how === 'asked' ? 'Заявку подано' : '',
+      apply: () => this.apply(), askRecall: () => this.setState({ win: 'recall' }), recall: () => { apClubs.stand(''); close(); web.toast('Заявку відкликано'); },
+      news, flipNews: () => { kit.save('ap-web-mute', news ? mute.concat(c.name) : mute.filter((x) => x !== c.name)); web.toast(news ? 'Сповіщення клубу вимкнено' : 'Сповіщення клубу ввімкнено'); this.forceUpdate(); },
+      manage: ['Редагувати клуб', 'QR-код і посилання для вступу', 'Створити захід', 'Новий запис у блозі', 'Керувати учасниками', 'Розсилка учасникам', 'Статистика клубу', 'Тренери'],
+      addr: lypa ? 'Гідропарк, головний вхід' : c.addr, route: web.route(lypa || c.own ? '50.6130,26.2406' : c.addr || ''), phone: lypa, coaches, copy: web.copy, signIn: () => web.login(),
+
+      tabs, tabId: 'tab-' + tabs.cur, on: { [tabs.cur]: true },
+      plan: all.length > 0, noPlan: !all.length, events: shown.map((e) => {
+        const goes = web.guest ? [] : apEvents.goes(e.k), joined = !web.guest && apEvents.joined(e.k), free = e.seats - e.taken - goes.length - (joined ? 1 : 0);
+        const seats = `ільно ${web.many(free, 'місце', 'місця', 'місць')}`;
+        return {
+          when: web.when(e), title: e.title, href: web.to('web-event.html', e.k === 'nordic' ? '' : 'e=' + e.k), info: e.kind === e.title ? 'В' + seats : `${e.kind}, в${seats}`,
+          tags: [(joined || goes.length) && !e.over && { name: 'Ви записані', cls: 'tag' }, e.clubOnly && { name: 'Для учасників клубу', cls: 'tag grey' }, e.over && { name: 'Завершено', cls: 'tag grey' }].filter(Boolean), shut: e.clubOnly && !own && !how,
+        };
+      }),
+      hasPast: !picked && all.some((e) => e.over), past, pastLabel: past ? 'Сховати минулі' : 'Показати минулі', flipPast: () => this.setState({ past: !past }),
+      month: m.toLocaleDateString('uk', { month: 'long' }) + ' ' + m.getFullYear(), week: ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'нд'], cells, prev: () => this.setState({ month: (s.month || 0) - 1 }), next: () => this.setState({ month: (s.month || 0) + 1 }),
+      acts: lypa && !empty ? ['Скандинавська ходьба'] : [], noActs: !lypa || empty,
+      size, peopleTitle: `Учасники (${size})`, hidden: !own && !member, meIn, list: own || member ? some : [], more: (own || member) && some.length < others.length, showAll: () => this.setState({ all: true }),
+      text: lypa ? ['Ходимо 5–7 км алеями Гідропарку. Палиці видаємо на перших заняттях, темп підбираємо під групу.', 'Коли: пн, ср, пт о 08:00', 'Де: Гідропарк, головний вхід', 'Для кого: дорослі, ветерани й ветеранки'] : [c.about || c.type].filter(Boolean),
+
+      is: { [win]: true }, close, login: () => web.login(s.act),
+      askLeave: () => this.setState({ win: 'leave' }),
+      leaveText: !own ? 'Ви не зможете записуватися на тренування лише для учасників клубу' : lypa ? 'Власником стане Ірина Мельник — тренер, якого призначили найраніше' : 'Інших тренерів у клубі немає: клуб перейде до «Агенції масового спорту»',
+      leaveMore: !own && closedOnes.length ? `Вас також буде виписано з майбутніх тренувань лише для учасників: ${closedOnes.length}` : '',
+      leave: () => { closedOnes.forEach((e) => apEvents.join(false, [], e.k)); apClubs.stand(''); if (own) web.keep({ who: null }); this.setState({ win: 'left', gone: own }); },
+    };
+  }
+}
+</script>
+<script src="rivne.js"></script>
+<script src="events.js"></script>
+<script src="clubs.js"></script>
+<script src="kit.js"></script>
+<script src="web.js"></script>
+<script src="dc-lite.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

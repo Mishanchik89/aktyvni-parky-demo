@@ -167,6 +167,8 @@ window.apMap = (() => {
     const credit = el('map-credit', '<span><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></span>');
     credit.style.top = box.dataset.credit;
     box.append(credit);
+    const near = document.querySelector('[data-map-near]');
+    if (near) near.append(credit.cloneNode(true));
     if (!live) credit.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
   }).catch(fail);
 
@@ -202,6 +204,12 @@ window.apMap = (() => {
     }
     if (mode === 'here') marker(el('map-me', '', '', 'Ви тут'), R.loop[0]);
     if (mode === 'club') marker(el('map-dot'), CLUB);
+    // The web page of a club has a second, closer map of the same place
+    const near = document.querySelector('[data-map-near]');
+    if (near) {
+      const m = new maplibregl.Map({ container: near, style: map.getStyle(), center: CLUB, zoom: 14.4, interactive: false, attributionControl: false, fadeDuration: 0 });
+      new maplibregl.Marker({ element: el('map-dot') }).setLngLat(CLUB).addTo(m);
+    }
     if (mode === 'run') ready.run();
     if (mode === 'track') {
       const way = R.walked(+box.dataset.m);
