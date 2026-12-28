@@ -6,7 +6,7 @@ window.apMap = (() => {
   const box = document.querySelector('[data-map]');
   const none = { run() {} };
   if (!box) return none;
-  const mode = box.dataset.map; // parks | park | route | here | run | club | track
+  const mode = box.dataset.map; // parks | park | route | here | run | club | track | edit
   const root = document.documentElement;
   const LAKE = '#0b627c';
   const BOUNDS = [[26.08, 50.55], [26.42, 50.69]];
@@ -130,6 +130,7 @@ window.apMap = (() => {
   // Where the map of parks was left, so that the sheets open over the same place
   function camera() {
     const R = rivne;
+    if (mode === 'edit') return box.camera(); // the web editor of routes frames its own line
     const small = 'small' in box.dataset; // a map in a card, not behind a sheet
     if (mode === 'park') return { center: R.park().at, zoom: 13.4 };
     if (mode === 'route') return { bounds: around(R.loop), fitBoundsOptions: { padding: 34 } };
@@ -209,6 +210,7 @@ window.apMap = (() => {
       map.addLayer({ id: 'track', type: 'line', source: 'track', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': LAKE, 'line-width': 5 } });
       marker(el('map-dot'), way[way.length - 1]);
     }
+    if (mode === 'edit') box.dispatchEvent(new CustomEvent('map', { detail: map }));
     if (mode === 'parks') {
       map.on('moveend', () => { const c = map.getCenter(); try { sessionStorage.setItem('ap-map', JSON.stringify({ center: [c.lng, c.lat], zoom: map.getZoom() })); } catch (e) {} });
     }
