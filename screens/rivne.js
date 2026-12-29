@@ -24,6 +24,14 @@ window.rivne = (() => {
     { name: 'Краєзнавчий музей, 19, вулиця Драгоманова, Басів Кут, Рівне, Рівненська область, 33028, Україна', at: [26.2478, 50.6154] },
     { name: 'Парк Шевченка, Басів Кут, Рівне, Рівненська область, Україна', at: [26.2592, 50.6159] },
   ];
+  // What the screens of a park and of the walk say; the facts are the same sample for every park, there are no others yet.
+  // week — hours by the day of the week, Sunday is 0
+  const facts = {
+    type: 'Інше', city: 'Рівне', addr: 'Рівне, Рівненська область', room: 'Більше 40 осіб одночасно', light: 'Відсутнє', access: 'Безкоштовний', owner: 'Державна',
+    week: { 1: ['19:00', '20:00'], 3: ['19:00', '20:00'] }, shut: 'Реконструкція',
+  };
+  const pics = { lebedynka: ['group', '50% 35%'], shevchenka: ['trainer', '50% 30%'], dity: ['listen', '40% 40%'], hidropark: ['group', '12% 50%'], palatsovyi: ['trainer', '88% 40%'], dobrovoltsiv: ['listen', '75% 30%'], peremohy: ['group', '88% 45%'], khimikiv: ['trainer', '30% 30%'] };
+  const walk = { id: 'walk', name: 'Парк Шевченка', act: 'Ходьба', acts: ['Ходьба', 'Біг'], level: 'Легкий' };
   const here = [26.2513, 50.6196]; // «Ви тут»: майдан Незалежності, a sample
 
   const rad = Math.PI / 180;
@@ -47,7 +55,7 @@ window.rivne = (() => {
   return {
     // Directions open in the maps of the viewer's phone
     way: (at) => `https://www.google.com/maps/dir/?api=1&destination=${at[1]},${at[0]}`,
-    parks, loop: ring, length, places, here, walked, km,
+    parks, loop: ring, length, places, here, walked, km, facts, pics, walk,
     park: () => parks.find((p) => p.id === new URLSearchParams(location.search).get('park')) || parks[0],
     near: () => parks.map((p) => Object.assign({ km: km(metres(here, p.at), 2), m: metres(here, p.at) }, p)).sort((a, b) => a.m - b.m),
   };
