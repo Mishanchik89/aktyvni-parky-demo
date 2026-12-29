@@ -13,18 +13,9 @@
 .cover .see img{width:100%;height:100%;object-fit:cover}
 .cover .see:focus-visible{outline-offset:-6px;outline-color:#fff}
 .cover .shade,.cover .foot{pointer-events:none}
-.strip{display:flex;gap:12px;margin-top:12px}
-.strip button{width:120px;height:80px;border-radius:16px;overflow:hidden;cursor:zoom-in}
-.strip img{width:100%;height:100%;object-fit:cover}
-.blocks{display:grid;gap:24px}
-.blocks h2{margin-bottom:10px}
-.blocks .act{display:flex;width:fit-content}
-.act2{display:grid;grid-template-columns:1fr;gap:8px}
 .mini>a{position:absolute;inset:0;z-index:1;border-radius:16px}
 .mini>a:focus-visible{outline-offset:-4px}
 .mini .map-drawn{display:grid;place-items:center;color:var(--lake)}
-.kv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:8px 0;border-top:0.5px solid var(--line);font-size:15px;line-height:20px;letter-spacing:0;overflow-wrap:anywhere}
-.kv dt{color:var(--muted)}
 .kv.all{grid-template-columns:minmax(0,1fr) auto;border-bottom:0}
 .kv .pop{margin:-12px 0}
 .kv .pop>button{min-height:44px;padding:12px 0;color:var(--lake);font-weight:600;letter-spacing:-0.004em;text-align:left}
@@ -36,21 +27,8 @@
 .near .t:focus-visible{outline:none}
 .near .t:focus-visible::after{outline:2px solid var(--lake);outline-offset:-2px;border-radius:22px}
 .count-of{margin-left:auto}
-/* A photo on the whole screen */
-.show{width:100%;height:100%;max-width:none;max-height:none;background:#0b1418;color:#fff}
-.show[open]{animation:win 320ms var(--ease)}
-.show img{position:absolute;left:0;right:0;top:72px;bottom:72px;width:100%;height:calc(100% - 144px);object-fit:contain}
-.show .round{position:absolute;z-index:1;background:rgba(255,255,255,0.16)}
-.show .round:hover{background:rgba(255,255,255,0.28)}
-.show :focus-visible{outline-color:#fff}
-.show .x{right:16px;top:14px}
-.show .prev,.show .next{top:calc(50% - 22px)}
-.show .prev{left:16px}
-.show .next{right:16px}
-.show p{position:absolute;left:0;right:0;top:26px;text-align:center;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}
 @media (max-width:1023px){.cover{height:340px}.cols>aside{top:auto!important}}
-@media (max-width:767px){.cover{height:260px}.strip{gap:8px}.strip button{flex:1;min-width:0;height:72px}.show .prev,.show .next{top:auto;bottom:14px}}
-@media (prefers-reduced-motion:reduce){.show[open]{animation:none}}
+@media (max-width:767px){.cover{height:260px}}
 </style>
 </head>
 <body data-section="map">
@@ -88,7 +66,7 @@
 <sc-if value="{{ noEvents }}"><p class="sub">Найближчим часом заходів тут не заплановано</p></sc-if></div>
 <div><button type="button" class="act" onClick="{{ how }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-info"/></svg>Щось пошкоджено? Як повідомити</button><button type="button" class="act" onClick="{{ wrong }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-warning-circle"/></svg>Помилка в даних локації</button></div>
 </section></div></div>
-<dialog class="show" aria-label="Галерея"><sc-if value="{{ shot }}"><p role="status">{{ shot.n }}</p><img src="{{ shot.img }}" alt=""><button type="button" class="round prev" aria-label="Попереднє фото" onClick="{{ shot.prev }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-left"/></svg></button><button type="button" class="round next" aria-label="Наступне фото" onClick="{{ shot.next }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-right"/></svg></button><button type="button" class="round x" aria-label="Закрити" onClick="{{ shot.close }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></sc-if></dialog>
+<i data-part="show"></i>
 <dialog class="win" aria-labelledby="win-t"><div><sc-if value="{{ is.login }}"><h2 id="win-t" tabindex="-1">Щоб продовжити, увійдіть або зареєструйтеся</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ login }}">Увійти</button><a href="#" class="btn soft press">Зареєструватися</a><button type="button" class="btn press" onClick="{{ close }}">Скасувати</button></div></sc-if>
 <sc-if value="{{ is.how }}"><h2 id="win-t" tabindex="-1">Щось пошкоджено? Як повідомити</h2><div class="read" style="display: grid; gap: 12px; margin-top: 12px; font-size: 15px; line-height: 22px"><p>Обладнання цього парку не на балансі Агенції масового спорту. Про пошкодження повідомте відповідальну особу вашої громади</p><p>Агенція не ремонтує обладнання й не приймає повідомлень про пошкодження</p><p>Як знайти контакт: сайт вашої громади, центр надання адміністративних послуг (ЦНАП) або гаряча лінія громади</p><p>Що вказати в повідомленні: назву й адресу парку, що саме пошкоджено, фото</p></div>
   <div class="btns"><button type="button" class="btn soft press" onClick="{{ copyName }}">Скопіювати назву й адресу парку</button><button type="button" class="btn main press" onClick="{{ close }}">Зрозуміло</button></div></sc-if>
@@ -115,16 +93,7 @@ class Component extends DCLogic {
   constructor() {
     super();
     this.state = { mine: web.who === 'owner', shot: -1 };
-    // The card is higher than the window: it goes up until its end is seen, then stays
-    this.aside = (el) => {
-      if (this.size) this.size.disconnect();
-      if (!el) return;
-      const fit = () => { el.style.top = Math.min(88, innerHeight - el.offsetHeight - 16) + 'px'; };
-      this.size = new ResizeObserver(fit);
-      this.size.observe(el);
-      this.size.observe(document.documentElement);
-      addEventListener('resize', fit);
-    };
+    this.aside = web.stick();
   }
   componentDidMount() {
     web.win(this);
@@ -136,19 +105,8 @@ class Component extends DCLogic {
   }
   componentDidUpdate() {
     web.win(this);
-    const el = document.querySelector('.show');
-    if (!el) return;
-    if (!el.__show) {
-      el.__show = true;
-      el.addEventListener('close', () => this.setState({ shot: -1 }));
-      el.addEventListener('keydown', (e) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (by) { e.preventDefault(); this.turn(by); } });
-      let x = null;
-      el.addEventListener('touchstart', (e) => { x = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-      el.addEventListener('touchend', (e) => { const by = x == null ? 0 : x - e.changedTouches[0].clientX; if (Math.abs(by) > 40) this.turn(by > 0 ? 1 : -1); });
-    }
-    if (this.state.shot >= 0 && !el.open) el.showModal();
+    if (this.album) this.album.after();
   }
-  turn(by) { this.setState({ shot: (this.state.shot + by + 3) % 3 }); }
   // The whole week from Monday; today with «Відкрито зараз» or «Зачинено зараз»
   hours(shut) {
     const week = rivne.facts.week, now = web.day(web.TODAY).getDay(), today = week[now], open = !shut && !!today && NOW >= today[0] && NOW < today[1];
@@ -162,17 +120,16 @@ class Component extends DCLogic {
     document.title = `${p.name} — ${F.city} — Активні парки`;
     const shut = web.state === 'closed', at = `${p.at[1].toFixed(5)}, ${p.at[0].toFixed(5)}`, say = (text, done) => () => { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {}); web.toast(done); };
     // The cover is the same photo as in the list of the map
-    const [first, pos] = rivne.pics[p.id], files = ['group', 'trainer', 'listen'], photos = [first, ...files.filter((x) => x !== first)].map((x, i) => ({ img: `img/ap-${x}.jpg`, name: `Фото ${i + 1} з 3`, see: () => this.setState({ shot: i }) }));
+    const [first, pos] = rivne.pics[p.id], files = ['group', 'trainer', 'listen'], album = this.album = web.album(this, 'Галерея', [first, ...files.filter((x) => x !== first)]);
     const clock = web.TODAY + NOW, here = Object.keys(apEvents.list).map((k) => Object.assign({ k }, apEvents.list[k])).filter((e) => e.park === p.id).sort((a, b) => (a.day + a.from).localeCompare(b.day + b.from));
     const events = web.state === 'empty' ? [] : here.filter((e) => !e.over && e.day + e.to > clock).slice(0, 5), club = (e) => web.to('web-club.html', e.clubHref.split('?')[1]);
     const coaches = web.state === 'empty' ? [] : here.filter((e, i) => here.findIndex((x) => x.coach === e.coach) === i).map((e) => ({ name: e.coach, letter: e.coach[0], club: e.club, href: club(e) }));
     const coach = web.coach && !s.mine, sent = coach && has('ap-attach'), win = s.win || '', close = () => this.setState({ win: '', focus: null });
     // Sample fields: a press types the example of the hint
     const area = (key, sample) => { const f = kit.field(this, key, { good: sample, ph: 'Наприклад: ' + sample[0].toLowerCase() + sample.slice(1) }); return Object.assign(f, { cls: f.cls + ' tall', count: `${f.v.length} / 500` }); };
-    const note = area('note', 'Майданчик перенесли на 100 м ближче до школи'), why = area('why', 'Проводжу тут тренування клубу щосуботи'), shot = photos[s.shot];
-    return Object.assign(base, {
-      p, facts: F, cover: { img: photos[0].img, pos }, photos, see: photos[0].see, tags: [F.type, shut && `Тимчасово закрита: ${F.shut}`].filter(Boolean),
-      shot: shot && { img: shot.img, n: `${s.shot + 1} / ${photos.length}`, prev: () => this.turn(-1), next: () => this.turn(1), close: () => document.querySelector('.show').close() },
+    const note = area('note', 'Майданчик перенесли на 100 м ближче до школи'), why = area('why', 'Проводжу тут тренування клубу щосуботи');
+    return Object.assign(base, album, {
+      p, facts: F, cover: { img: album.photos[0].img, pos }, see: album.photos[0].see, tags: [F.type, shut && `Тимчасово закрита: ${F.shut}`].filter(Boolean),
       aside: this.aside, way: web.route(p.at.slice().reverse().join()), copy: web.copy, away: s.km == null ? '' : web.dist(s.km) + ' від вас', onMap: web.to('web-map.html', [`at=${p.at}`, 'z=15', 'pick=' + p.id, web.coach ? 'who=' + web.who : ''].filter(Boolean).join('&')),
       at, copyAt: say(at, 'Координати скопійовано'), other: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(at),
       info: [['Місткість', F.room], ['Освітлення', F.light], ['Тип доступу', F.access], ['Вид майданчика', F.type], ['Форма власності', F.owner]].map(([name, v]) => ({ name, v })), hours: this.hours(shut),

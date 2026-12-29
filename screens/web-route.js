@@ -1,12 +1,13 @@
 /* The web editor of a route. One rule instead of modes: a point is dragged, the line takes a new point,
-   the chosen finish goes on with every click on the map. A loop is closed by a click on its start. ?new opens an empty map, otherwise it is a walk
-   recorded by GPS. Nothing is sent: the state lives in sessionStorage of the tab. */
+   the chosen finish goes on with every click on the map. A loop is closed by a click on its start. ?new opens an empty map, ?route the route of its page
+   (web-route-page.html; from=form: opened from web-route-form.html), otherwise it is a walk recorded by GPS. Nothing is sent: the state lives in sessionStorage of the tab. */
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
   const box = $('map');
-  const fresh = new URLSearchParams(location.search).has('new');
-  const KEY = fresh ? 'ap-web-route-new' : 'ap-web-route';
+  const query = new URLSearchParams(location.search), fresh = query.has('new'), own = query.has('route');
+  const KEY = own ? 'ap-web-route-walk' : fresh ? 'ap-web-route-new' : 'ap-web-route';
+  const PAGE = (query.get('from') === 'form' ? 'web-route-form.html' : 'web-route-page.html') + '?who=owner' + (query.get('state') ? '&state=' + encodeURIComponent(query.get('state')) : '');
   const LAKE = '#0b627c';
   const DIRS = { left: 'Ліворуч', straight: 'Прямо', right: 'Праворуч' };
   const LEAST = 100; // metres
@@ -58,7 +59,7 @@
     return all.filter((_, i) => keep.has(i));
   }
   const point = (at, dir) => ({ at, dir: dir || 'straight' });
-  const origin = { pts: fresh ? [] : key(recording(), 5).map((at) => point(at)), loop: false, closed: false };
+  const origin = own ? { pts: rivne.loop.slice(0, -1).map((at) => point(at)), loop: true, closed: true } : { pts: fresh ? [] : key(recording(), 5).map((at) => point(at)), loop: false, closed: false };
 
   // ── State: the points, the kind of the route (a loop or one way), whether the loop is closed: then the last
   // point goes on to the start. With them two stacks of earlier and undone states and the state as saved
@@ -140,8 +141,17 @@
     if (length(pts) < LEAST) return say('Маршрут занадто короткий: щонайменше 100 м', true);
     saved = state();
     keep(); draw();
+    if (own) { try { sessionStorage.setItem('ap-web-route-said', 'true'); } catch (e) {} location.href = PAGE; return; }
     say(fresh ? 'Маршрут збережено' : 'Зміни збережено');
   }
+  // Back to the page of the route: what was not saved goes only after a question
+  $('back').onclick = () => { if (dirty()) { $('leave').returnValue = ''; $('leave').showModal(); } else location.href = PAGE; };
+  $('leave').addEventListener('close', () => {
+    if ($('leave').returnValue !== 'yes') return;
+    ({ pts, loop, closed } = saved); done = []; undone = [];
+    keep();
+    location.href = PAGE;
+  });
   $('ask').addEventListener('close', () => { if ($('ask').returnValue === 'yes') change(origin.pts, null, origin); });
 
   // ── Words and numbers
@@ -447,8 +457,9 @@
   $('b-undo').title = `Скасувати дію (${mod}Z)`;
   $('b-redo').title = `Повторити (${mac ? '⇧⌘' : 'Ctrl+Shift+'}Z)`;
   $('save').title = `Зберегти (${mod}S)`;
-  $('name').textContent = fresh ? 'Новий маршрут' : 'Парк Шевченка';
-  $('restore').hidden = fresh; // a drawn route has no recording
+  $('name').textContent = fresh ? 'Новий маршрут' : own ? rivne.walk.name : 'Парк Шевченка';
+  $('restore').hidden = fresh || own; // a drawn route has no recording
+  $('back').hidden = !own;
   document.querySelector('.top').classList.toggle('new', fresh);
   $('b-undo').onclick = undo;
   $('b-redo').onclick = redo;
@@ -470,7 +481,7 @@
   const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
   // True when the key did something here; the page around the frame passes its keys, too
   window.routeKey = (e) => {
-    if ($('ask').open || drag) return false;
+    if ($('ask').open || $('leave').open || drag) return false;
     // By the place of the key: with the Ukrainian layout «Z» types «я»
     if ((e.ctrlKey || e.metaKey) && !e.altKey) {
       if (e.code === 'KeyZ') { e.shiftKey ? redo() : undo(); return true; }

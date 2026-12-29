@@ -52,11 +52,10 @@
 .world .none{position:absolute;inset:0;align-content:center}
 .over{position:absolute;left:76px;right:76px;top:16px;z-index:4;display:grid;justify-items:center;gap:12px;pointer-events:none}
 .over>*{pointer-events:auto}
-.over .btn,.ctl button{background:var(--surface);box-shadow:var(--float)}
-.over .btn:hover,.ctl button:hover{background:var(--lake-soft)}
+.over .btn{background:var(--surface);box-shadow:var(--float)}
+.over .btn:hover{background:var(--lake-soft)}
 .say,.over .place{margin:0;padding:12px 16px;border-radius:22px;background:var(--surface);box-shadow:var(--float);font-size:15px;line-height:20px;letter-spacing:0;text-align:center}
 .over .place .btn{box-shadow:none;background:var(--lake-soft)}
-.ctl{position:absolute;right:16px;bottom:36px;z-index:4;display:grid;gap:8px;color:var(--lake)}
 .pin.route{border-radius:14px;background:#fff;color:var(--lake);border-color:var(--lake)}
 .pin.shut{background:#7d8b92}
 .pin.shut::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:#fff;box-shadow:0 0 0 1.5px #7d8b92;transform:rotate(-45deg)}
@@ -174,7 +173,7 @@ class Component extends DCLogic {
   // ── The map: map.js draws it, the places on it are links
   ready(map) {
     this.map = map;
-    map.addSource('walk', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: rivne.loop } } });
+    map.addSource('walk', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: rivne.route().line } } });
     map.addLayer({ id: 'walk', type: 'line', source: 'walk', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0b627c', 'line-width': 4, 'line-dasharray': [0.4, 2] } });
     // The person moved it: the list waits for the button. A search, a circle or «Моє місце»: it follows by itself
     map.on('moveend', (e) => {
@@ -247,21 +246,21 @@ class Component extends DCLogic {
   // ── Parks and routes
   all() {
     if (web.state && web.state !== 'closed' && web.state !== 'tiles') return [];
-    const F = rivne.facts, W = rivne.walk, km = rivne.length / 1000, coached = Object.values(apEvents.list).filter((e) => e.park && e.coach).map((e) => e.park);
+    const F = rivne.facts, W = rivne.walk, way = rivne.route(), km = way.m / 1000, coached = Object.values(apEvents.list).filter((e) => e.park && e.coach).map((e) => e.park);
     const go = (id) => () => { web.keep({ pick: id }); this.key = ''; this.setState({ pick: id }); };
     return rivne.parks.map((p) => {
       const shut = web.state === 'closed' && p.id === 'shevchenka';
       return { id: p.id, name: p.name, at: p.at, what: F.type, addr: F.city, img: `img/ap-${rivne.pics[p.id][0]}.jpg`, pos: rivne.pics[p.id][1], href: web.park(p.id, shut ? 'state=closed' : ''), go: go(p.id), shut, coach: coached.includes(p.id) };
-    }).concat({ id: W.id, route: true, name: W.name, at: rivne.loop[0], what: `${W.act} · ${web.dist(km)} · ${W.level}`, km, img: 'img/ap-trainer.jpg', pos: '50% 30%', href: '#', go: go(W.id) });
+    }).concat(kit.load('ap-web-route-off') ? [] : { id: W.id, route: true, name: W.name, at: way.line[0], what: `${W.act} · ${rivne.km(way.m, 2)} · ${W.level}`, km, img: web.pic(W.photo || W.photos[0] || 'group'), pos: '50% 30%', href: web.track(), go: go(W.id) });
   }
   fits(x) {
     const f = this.cat.f, F = rivne.facts, W = rivne.walk, some = (k, names, value) => !f[k].length || f[k].some((v) => [].concat(value).includes(names[v]));
     if (!x.route) return this.state.on.parks && some('kind', KINDS, F.type) && some('access', ACCESS, F.access) && (!f.light.length || F.light === 'Є') && (!f.open.length || !x.shut) && (!f.coach.length || x.coach);
     const len = x.km <= 3 ? 'short' : x.km <= 10 ? 'middle' : 'long';
-    return this.state.on.routes && some('act', ACTS, W.acts) && some('hard', HARD, W.level) && (!f.len.length || f.len.includes(len)) && !f.flat.length && (!f.fav.length || web.guest || !!kit.load('ap-route'));
+    return this.state.on.routes && some('act', ACTS, W.acts) && some('hard', HARD, W.level) && (!f.len.length || f.len.includes(len)) && (!f.flat.length || W.flat) && (!f.fav.length || web.guest || !!kit.load('ap-route'));
   }
 
-  // ── Search: places and addresses move the map, a park opens its page
+  // ── Search: places and addresses move the map, a park and a route open their pages
   look() {
     const q = this.state.query, has = (n) => web.plain(n).includes(web.plain(q)), at = this.cat.at || this.middle(), groups = [];
     if (q.length < 3) return groups;
@@ -273,7 +272,7 @@ class Component extends DCLogic {
     add('Населені пункти', [town].filter((p) => has(p.name)).map((p) => ({ name: short(p.name), pick: () => this.move(p.at, wide.matches ? 12.4 : 11.6) })));
     add('Адреси', rest.filter((p) => has(p.name) && !rivne.parks.some((x) => p.name.startsWith(x.name))).map((p) => ({ name: short(p.name), pick: () => this.move(p.at, 16, true) })));
     add('Парки', near(false).map((x) => ({ name: x.name, pick: () => { x.go(); location.href = x.href; } })));
-    add('Маршрути', near(true).map((x) => ({ name: x.name, pick: () => { x.go(); this.move(x.at, 15); } }))); // the page of a route is not drawn yet
+    add('Маршрути', near(true).map((x) => ({ name: x.name, pick: () => { x.go(); location.href = x.href; } })));
     return groups;
   }
   middle() { if (this.map) { const c = this.map.getCenter(); return [c.lng, c.lat]; } return this.view ? this.view.center : rivne.places[0].at; }
