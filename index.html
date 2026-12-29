@@ -234,7 +234,7 @@
     <div class="device iphone" id="device">
       <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="screen">
-        <iframe id="app" title="Екран застосунку"></iframe>
+        <iframe id="app" title="Екран застосунку" allow="fullscreen"></iframe>
         <div class="cam"></div>
         <div class="status" aria-hidden="true">
           <span>9:41</span>
@@ -270,9 +270,9 @@
     ['Профіль', [['L1Profile', 'Профіль'], ['L2WhoHint', 'Підказка про рухову активність'], ['L2ActivityFilter', 'Вибір виду активності'], ['L2MonthPicker', 'Вибір місяця'], ['L2Trainings', 'Усі тренування'], ['L2Details', 'Детальна інформація'], ['L2EditProfile', 'Редагування профілю'], ['L2Menu', 'Меню'], ['L2Account', 'Видалення облікового запису']]],
   ];
   const WATCH = [['', [['Start', 'Початок'], ['Workout', 'Тренування'], ['Zones', 'Зони пульсу'], ['Route', 'Маршрут'], ['Controls', 'Керування'], ['Slow', 'Сповільніться'], ['Km', 'Кілометр'], ['OffRoute', 'Поверніться на маршрут']]]];
-  const WEB = [['Мапа й парки', [['Map', 'Мапа'], ['Park', 'Парк']]], ['Клуби й заходи', [['Events', 'Календар заходів'], ['Event', 'Захід'], ['Clubs', 'Клуби'], ['Club', 'Клуб'], ['ClubOwn', 'Клуб: власник']]], ['Маршрути', [['Route', 'Маршрут'], ['RouteForm', 'Опис маршруту'], ['RouteEditor', 'Редактор маршруту'], ['RouteNew', 'Новий маршрут']]]];
+  const WEB = [['Мапа й парки', [['Map', 'Мапа'], ['Park', 'Парк']]], ['Клуби й заходи', [['Events', 'Календар заходів'], ['Event', 'Захід'], ['Clubs', 'Клуби'], ['Club', 'Клуб'], ['ClubOwn', 'Клуб: власник']]], ['Маршрути', [['Route', 'Маршрут'], ['RouteForm', 'Опис маршруту'], ['RouteEditor', 'Редактор маршруту'], ['RouteNew', 'Новий маршрут']]], ['Відео', [['Videos', 'Відеотренування'], ['Video', 'Відео']]]];
   // The page of each entry and the query that opens it; #web/Event?who=guest adds its own
-  const PAGES = { Map: ['web-map.html', ''], Park: ['web-park.html', ''], Events: ['web-events.html', ''], Clubs: ['web-clubs.html', ''], Event: ['web-event.html', ''], Club: ['web-club.html', ''], ClubOwn: ['web-club.html', 'club=new'], Route: ['web-route-page.html', ''], RouteForm: ['web-route-form.html', 'who=owner'], RouteEditor: ['web-route.html', ''], RouteNew: ['web-route.html', 'new'] };
+  const PAGES = { Map: ['web-map.html', ''], Park: ['web-park.html', ''], Events: ['web-events.html', ''], Clubs: ['web-clubs.html', ''], Event: ['web-event.html', ''], Club: ['web-club.html', ''], ClubOwn: ['web-club.html', 'club=new'], Route: ['web-route-page.html', ''], RouteForm: ['web-route-form.html', 'who=owner'], RouteEditor: ['web-route.html', ''], RouteNew: ['web-route.html', 'new'], Videos: ['web-videos.html', ''], Video: ['web-video.html', ''] };
   // «Скло» (напрям Ж): its screens as they were before the demo became «Течія» only
   const GLASS = [
     ['', [['Home', 'Головна'], ['Home2', 'Головна, варіант 2'], ['Blogs', 'Блоги та відео']]],
@@ -470,7 +470,7 @@
   function follow() {
     let at = null;
     try { at = app.contentWindow.location; } catch (e) { return ''; }
-    const file = at.pathname.split('/').pop(), page = { 'web-map.html': 'Map', 'web-park.html': 'Park', 'web-events.html': 'Events', 'web-event.html': 'Event', 'web-clubs.html': 'Clubs', 'web-club.html': 'Club', 'web-route-page.html': 'Route', 'web-route-form.html': 'RouteForm', 'web-route.html': 'RouteEditor' }[file];
+    const file = at.pathname.split('/').pop(), page = { 'web-map.html': 'Map', 'web-park.html': 'Park', 'web-events.html': 'Events', 'web-event.html': 'Event', 'web-clubs.html': 'Clubs', 'web-club.html': 'Club', 'web-route-page.html': 'Route', 'web-route-form.html': 'RouteForm', 'web-route.html': 'RouteEditor', 'web-videos.html': 'Videos', 'web-video.html': 'Video' }[file];
     if (mode === 'web' && page) {
       const q = new URLSearchParams(at.search), own = page === 'Club' && q.get('club') === 'new', fresh = page === 'RouteEditor' && q.has('new');
       if (own) q.delete('club');

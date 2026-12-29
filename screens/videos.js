@@ -33,5 +33,15 @@ window.apVideos = (() => {
       here: `?${v.query}&t=${t}`,
     };
   }
-  return { all, n, video: all[n], player, others: all.map((v, i) => Object.assign({ href: 'FLOW-L3Player.dc.html?' + v.query }, v)).filter((v, i) => i !== n), level: `FLOW-L2VideoLevel.dc.html?r=${r}` };
+  // ── The website: every video by itself. TRX and «Тонус» — titles and lengths from the live catalogue;
+  // where nothing is known the title is the rubric and the level, as above. gear — made for the equipment of a playground
+  const SETS = { warmup: 'Розминка', cooldown: 'Заминка', doctor: 'Поради лікаря' }, SUBS = { trx: 'TRX', bars: 'Бруси та турник' };
+  const MORE = {
+    '1-2': [['Тонус м’язів із Сергієм Конюшком', 183]],
+    '3-1-trx': [['TRX із Ольгою Атанасовою', 147], ['TRX із директором ВЦФЗН «Спорт для всіх» Андрієм Ребриною', 162]],
+  };
+  const shelf = [], put = (key, more, plain) => (KNOWN[key] || MORE[key] || [[plain, 0]]).filter(([title]) => title).forEach(([title, sec], i) => shelf.push(Object.assign({ id: `${key}-${i}`, title, sec, len: sec ? len(sec) : '', img: `img/ap-${['group', 'trainer', 'listen'][i % 3]}.jpg` }, more)));
+  RUBRICS.forEach((name, r) => LEVELS.forEach((level, l) => (r === 3 ? Object.keys(SUBS) : ['']).forEach((sub) => put(`${r}-${l}${sub && '-' + sub}`, { r, l, sub, gear: r === 0 || sub === 'bars' }, `${sub ? SUBS[sub] : name}, ${level.toLowerCase()}`))));
+  for (const set in SETS) put(set, { set }, '');
+  return { shelf, RUBRICS, LEVELS, SETS, SUBS, two, all, n, video: all[n], player, others: all.map((v, i) => Object.assign({ href: 'FLOW-L3Player.dc.html?' + v.query }, v)).filter((v, i) => i !== n), level: `FLOW-L2VideoLevel.dc.html?r=${r}` };
 })();

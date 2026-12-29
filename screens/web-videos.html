@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Відеотренування — Активні парки</title>
+<link rel="stylesheet" href="web.css">
+<style>
+/* What only the page with the petals has; the rest is in web.css */
+.top{display:block}
+.top .sub{margin-top:4px}
+.place{margin:20px 0 0}
+.place .flip{min-height:32px;gap:14px}
+.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center;margin-top:24px}
+/* The petals of the app: the same colours and icons, one drawing for every width */
+.wheel{--v0:#4b8238;--v1:#c2562e;--v2:#8163ad;--v3:#137f9c;--v4:#5b6b95;--v5:#a87412;max-width:480px;width:100%;margin:0 auto}
+.wheel svg{display:block;overflow:visible}
+.wheel>svg{width:100%;height:auto}
+.petal{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;transform-origin:179px 179px;transition:transform 240ms var(--ease),opacity 200ms ease}
+.petal .f{stroke-width:8;stroke-linejoin:round}
+.petal text{font-size:15px;font-weight:600;letter-spacing:0.01em;fill:var(--ink)}
+.petal.dim{opacity:0.38}
+.petal.none{opacity:0.38;filter:grayscale(1)}
+.petal:focus-visible .f{stroke:var(--ink)!important}
+@media (hover:hover){.petal:not(.none):hover{transform:scale(1.03);opacity:1}}
+.levels{min-height:344px;padding:28px;display:grid;align-content:center;scroll-margin:calc(var(--head) + 16px) 0 16px}
+.levels.wait{background:none}
+.levels .ask{justify-self:center;text-wrap:balance;max-width:300px;text-align:center;color:var(--muted)}
+.levels h2{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.022em}
+.levels .picks{margin-top:14px}
+.levels .sub{margin:14px 0 10px}
+.levels .btn{width:auto;justify-self:center;margin-top:16px}
+.level{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:72px;padding:12px 16px 12px 14px;border-radius:18px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600}
+.level+.level{margin-top:8px}
+a.level:hover{background:var(--lake-soft)}
+.level small{display:block;font-size:13px;line-height:18px;font-weight:400;letter-spacing:0.006em;color:var(--muted)}
+.level[aria-disabled]{color:var(--muted)}
+.bars{width:44px;height:44px;border-radius:22px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:13px;background:var(--c);color:#fff}
+.bars i{width:5px;height:8px;border-radius:2px;background:currentColor;opacity:0.4}
+.bars i:nth-child(2){height:13px}.bars i:nth-child(3){height:18px}
+.bars .on{opacity:1}
+.level[aria-disabled] .bars{background:var(--faint)}
+.three{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:32px;padding-bottom:64px}
+.three .person{min-height:72px;font-weight:600}
+.three button{color:var(--muted)}
+.three button .dot{background:var(--bg);color:var(--faint)}
+.three .person>span:nth-child(2){flex:1;font-size:17px;line-height:22px}
+@media (max-width:1023px){.levels{padding:20px}.halves{gap:16px}}
+@media (max-width:767px){
+.halves{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:16px}
+.wheel{max-width:358px}
+.levels{min-height:0;padding:20px}
+.levels .ask{padding:12px 0}
+.levels h2{font-size:22px;line-height:28px;letter-spacing:-0.018em}
+.three{grid-auto-flow:row;gap:8px;margin-top:20px;padding-bottom:40px}
+.place{align-items:stretch;padding:12px 16px 12px 20px}
+}
+@media (max-width:359px){.petal text{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.petal{transition:opacity 160ms ease}.petal:not(.none):hover{transform:none}}
+</style>
+</head>
+<body data-section="video">
+<main id="dc-root"></main>
+<template id="dc-tpl">
+<div class="wrap">
+<div class="top"><h1>Відеотренування</h1><p class="sub">Тренуйся з відомими українцями</p></div>
+<sc-if value="{{ place }}"><div class="card place"><b>{{ place }}</b><sc-if value="{{ byPark }}"><div class="flip"><span id="gear">Лише вправи для тренажерів цього майданчика</span><button type="button" class="sw" role="switch" aria-checked="{{ gear }}" aria-labelledby="gear" onClick="{{ flip }}"></button></div></sc-if></div></sc-if>
+<div class="halves">
+<div class="wheel" role="group" aria-label="Рубрики відео"><svg viewBox="0 0 358 358"><sc-for list="{{ petals }}" as="p"><g class="{{ p.cls }}" role="button" tabindex="0" aria-label="{{ p.name }}" aria-pressed="{{ p.on }}" aria-disabled="{{ p.none }}" onClick="{{ p.pick }}" onKeydown="{{ p.key }}">
+<path d="M93.87 29.55 A172 172 0 0 1 264.13 29.55 L199.13 142.14 A42 42 0 0 0 158.87 142.14 Z" transform="{{ p.turn }}" fill="transparent"/>
+<path class="f" d="M114.15 52.67 A142 142 0 0 1 243.85 52.67 L195.67 136.13 A46 46 0 0 0 162.33 136.13 Z" transform="{{ p.turn }}" style="{{ p.fill }}"/>
+<svg x="{{ p.x }}" y="{{ p.y }}" width="44" height="44" viewBox="0 0 256 256" fill="#ffffff"><path d="{{ p.icon }}"/></svg>
+<path id="{{ p.id }}" d="{{ p.arc }}" fill="none"/><text aria-hidden="true"><textPath href="{{ p.ref }}" startOffset="50%" text-anchor="middle">{{ p.name }}</textPath></text></g></sc-for></svg></div>
+<div class="{{ panel }}" id="levels" aria-live="polite">
+<sc-if value="{{ fail }}"><p class="ask" role="alert">{{ fail }}</p><button type="button" class="btn soft press" onClick="{{ retry }}">Спробувати ще раз</button></sc-if>
+<sc-if value="{{ idle }}"><p class="ask">Оберіть рубрику на квітці&nbsp;— тут з’являться рівні</p></sc-if>
+<sc-if value="{{ rubric }}"><h2>{{ rubric }}</h2>
+<sc-if value="{{ subs }}"><div class="picks" role="radiogroup" aria-label="Сила"><sc-for list="{{ subs }}" as="o"><button type="button" class="chip" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}">{{ o.name }}</button></sc-for></div></sc-if>
+<p class="sub">Оберіть рівень складності</p>
+<sc-for list="{{ levels }}" as="l"><sc-if value="{{ l.href }}"><a href="{{ l.href }}" class="level press"><span class="bars" style="{{ colour }}" aria-hidden="true"><i class="on"></i><i class="{{ l.b }}"></i><i class="{{ l.c }}"></i></span><span>{{ l.name }}<small>{{ l.count }}</small></span><svg class="k-i chev" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-caret-right"/></svg></a></sc-if><sc-if value="{{ l.none }}"><div class="level" aria-disabled="true"><span class="bars" aria-hidden="true"><i class="on"></i><i class="{{ l.b }}"></i><i class="{{ l.c }}"></i></span><span>{{ l.name }}<small>{{ l.count }}</small></span></div></sc-if></sc-for></sc-if>
+</div></div>
+<div class="three"><sc-for list="{{ sets }}" as="x"><sc-if value="{{ x.href }}"><a href="{{ x.href }}" class="person press"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path d="{{ x.icon }}"/></svg></span><span>{{ x.name }}</span><svg class="k-i chev" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-caret-right"/></svg></a></sc-if><sc-if value="{{ x.soon }}"><button type="button" class="person" aria-disabled="true" onClick="{{ x.soon }}"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path d="{{ x.icon }}"/></svg></span><span>{{ x.name }}</span></button></sc-if></sc-for></div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+// ?park=hidropark — from the page of a park, ?qr=rivne&r=0 — from the sign on a playground; r, s — the chosen rubric and group
+const V = apVideos, PARK = rivne.parks.find((p) => p.id === kit.param('park')), QR = kit.param('qr'), OBLAST = { rivne: 'Рівненська' }[QR];
+const ICONS = [
+  'M128,80A32,32,0,1,0,96,48,32,32,0,0,0,128,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,128,32Zm96,72a8,8,0,0,1-8,8H136v26.72l51.15,21.93A8,8,0,0,1,192,168v48a8,8,0,0,1-16,0V173.28l-46.45-19.91L53.35,222a8,8,0,1,1-10.7-11.9L120,140.44V112H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,104Z',
+  'M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.82c0,.06,0,.12,0,.18s0,.12,0,.18V192Zm32-24H208V88h16Z',
+  'M231.16,166.63l-28.63-14.31A47.74,47.74,0,0,1,176,109.39V80a8,8,0,0,0-8-8,48.05,48.05,0,0,1-48-48,8,8,0,0,0-12.83-6.37L30.13,76l-.2.16a16,16,0,0,0-1.24,23.75L142.4,213.66a8,8,0,0,0,5.66,2.34H224a16,16,0,0,0,16-16V180.94A15.92,15.92,0,0,0,231.16,166.63ZM224,200H151.37L40,88.63l12.87-9.76,38.79,38.79A8,8,0,0,0,103,106.34L65.74,69.11l40-30.31A64.15,64.15,0,0,0,160,87.5v21.89a63.65,63.65,0,0,0,35.38,57.24L224,180.94ZM70.8,184H32a8,8,0,0,1,0-16H70.8a8,8,0,1,1,0,16Zm40,24a8,8,0,0,1-8,8H48a8,8,0,0,1,0-16h54.8A8,8,0,0,1,110.8,208Z',
+  'M200,80H184V64a32,32,0,0,0-56-21.13A32,32,0,0,0,72.21,60.42,32,32,0,0,0,24,88v40a104,104,0,0,0,208,0V112A32,32,0,0,0,200,80ZM152,48a16,16,0,0,1,16,16V80H136V64A16,16,0,0,1,152,48ZM88,64a16,16,0,0,1,32,0v40a16,16,0,0,1-32,0ZM40,88a16,16,0,0,1,32,0v16a16,16,0,0,1-32,0Zm176,40a88,88,0,0,1-175.92,3.75A31.93,31.93,0,0,0,80,125.13a31.93,31.93,0,0,0,44.58,3.35,32.21,32.21,0,0,0,11.8,11.44A47.88,47.88,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,0-16H152a16,16,0,0,1-16-16V96h64a16,16,0,0,1,16,16Z',
+  'M72,144H32a8,8,0,0,1,0-16H67.72l13.62-20.44a8,8,0,0,1,13.32,0l25.34,38,9.34-14A8,8,0,0,1,136,128h24a8,8,0,0,1,0,16H140.28l-13.62,20.44a8,8,0,0,1-13.32,0L88,126.42l-9.34,14A8,8,0,0,1,72,144ZM178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,.75,0,1.5,0,2.25a8,8,0,1,0,16-.5c0-.58,0-1.17,0-1.75A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46c0,53.61-77.76,102.15-96,112.8-10.83-6.31-42.63-26-66.68-52.21a8,8,0,1,0-11.8,10.82c31.17,34,72.93,56.68,74.69,57.63a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z',
+  'M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,216ZM173.66,90.34a8,8,0,0,1,0,11.32l-40,40a8,8,0,0,1-11.32-11.32l40-40A8,8,0,0,1,173.66,90.34ZM96,16a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,16Z',
+];
+const ARCS = [
+  'M68.69 68.69 A156 156 0 0 1 289.31 68.69',
+  'M219.38 28.32 A156 156 0 0 1 329.68 219.38',
+  'M222.22 340.31 A167 167 0 0 0 340.31 135.78',
+  'M60.91 297.09 A167 167 0 0 0 297.09 297.09',
+  'M17.69 135.78 A167 167 0 0 0 135.78 340.31',
+  'M28.32 219.38 A156 156 0 0 1 138.62 28.32',
+];
+const AT = [[157, 61], [240.1, 109], [240.1, 205], [157, 253], [73.9, 205], [73.9, 109]];
+const SET = { warmup: 'M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z', cooldown: 'M184,184a32,32,0,0,1-32,32c-13.7,0-26.95-8.93-31.5-21.22a8,8,0,0,1,15-5.56C137.74,195.27,145,200,152,200a16,16,0,0,0,0-32H40a8,8,0,0,1,0-16H152A32,32,0,0,1,184,184Zm-64-80a32,32,0,0,0,0-64c-13.7,0-26.95,8.93-31.5,21.22a8,8,0,0,0,15,5.56C105.74,60.73,113,56,120,56a16,16,0,0,1,0,32H24a8,8,0,0,0,0,16Zm88-32c-13.7,0-26.95,8.93-31.5,21.22a8,8,0,0,0,15,5.56C193.74,92.73,201,88,208,88a16,16,0,0,1,0,32H32a8,8,0,0,0,0,16H208a32,32,0,0,0,0-64Z', doctor: 'M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,200H40V72H216V200Zm-56-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V144H104a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,136Z' };
+class Component extends DCLogic {
+  constructor() {
+    super();
+    const r = parseInt(kit.param('r'), 10);
+    this.state = { r: V.RUBRICS[r] && !(QR && !OBLAST) ? r : -1, sub: V.SUBS[kit.param('s')] ? kit.param('s') : '', gear: !!PARK && kit.param('gear') !== 'off' };
+  }
+  componentDidMount() {
+    web.app('L1Video');
+    if (QR && !OBLAST) web.toast('Не вдалося визначити розділ за цим QR-кодом. Оберіть рубрику самостійно');
+  }
+  // On a narrow screen the levels are under the petals: the page comes to them
+  componentDidUpdate() {
+    if (!this.go) return;
+    this.go = false;
+    if (innerWidth < 768) document.getElementById('levels').scrollIntoView({ block: 'nearest', behavior: kit.calm() ? 'auto' : 'smooth' });
+  }
+  list(r, l, sub, gear) { return V.shelf.filter((v) => v.r === r && (l == null || v.l === l) && (!sub || v.sub === sub) && (!gear || v.gear) && !(web.state === 'empty' && (r === 2 || v.l === 2))); }
+  renderVals() {
+    const s = this.state, wait = web.state === 'loading', fail = { error: 'Щось пішло не так. Спробуйте пізніше або напишіть у підтримку', offline: 'Немає з’єднання з інтернетом. Перевірте мережу й спробуйте ще раз' }[web.state];
+    const none = (r) => !wait && !fail && !this.list(r, null, '', s.gear).length, sub = s.r === 3 ? s.sub : '';
+    const pick = (r) => () => {
+      if (none(r)) { web.toast(s.gear ? 'Для тренажерів цього майданчика вправ у цій рубриці немає' : 'У цій рубриці відео скоро з’являться'); return; }
+      this.go = true;
+      web.keep({ r, s: null });
+      this.setState({ r, sub: '' });
+    };
+    const from = [PARK && 'park=' + PARK.id, PARK && !s.gear && 'gear=off', OBLAST && 'qr=' + QR].filter(Boolean), open = (v, more) => web.to('web-video.html', ['v=' + v.id, more, ...from].filter(Boolean).join('&'));
+    return {
+      place: PARK ? 'Майданчик: ' + PARK.name : OBLAST ? 'Область: ' + OBLAST : '', byPark: !!PARK, gear: s.gear,
+      flip: () => {
+        const gear = !s.gear, lost = gear && s.r >= 0 && !this.list(s.r, null, '', true).length;
+        web.keep(Object.assign({ gear: gear ? null : 'off' }, lost ? { r: null, s: null } : {}));
+        this.setState(Object.assign({ gear }, lost ? { r: -1, sub: '' } : {}));
+      },
+      petals: V.RUBRICS.map((name, r) => ({
+        name, on: s.r === r, none: none(r), id: 'arc-' + r, ref: '#arc-' + r, arc: ARCS[r], icon: ICONS[r], x: AT[r][0], y: AT[r][1], turn: `rotate(${r * 60} 179 179)`, fill: `fill:var(--v${r});stroke:var(--v${r})`,
+        cls: 'petal' + (none(r) ? ' none' : s.r >= 0 && s.r !== r ? ' dim' : ''), pick: pick(r), key: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r)(); } },
+      })),
+      fail, retry: web.retry, panel: 'card levels' + (s.r < 0 || fail ? ' wait' : ''), idle: !fail && s.r < 0, rubric: !fail && s.r >= 0 && V.RUBRICS[s.r], colour: `--c:${['#4b8238', '#c2562e', '#8163ad', '#137f9c', '#5b6b95', '#a87412'][s.r]}`,
+      subs: s.r === 3 && [['', 'Усі вправи'], ...Object.entries(V.SUBS)].map(([id, name]) => ({ name, on: s.sub === id, pick: () => { web.keep({ s: id || null }); this.setState({ sub: id }); } })),
+      levels: V.LEVELS.map((name, l) => {
+        const list = s.r < 0 || wait ? [] : this.list(s.r, l, sub, s.gear);
+        return { name, href: list.length && open(list[0], sub && 's=' + sub), none: !list.length, count: wait ? '' : list.length ? `${list.length} відео` : 'Поки немає відео', b: l > 0 ? 'on' : '', c: l > 1 ? 'on' : '' };
+      }),
+      sets: Object.keys(V.SETS).map((set) => ({ name: V.SETS[set], icon: SET[set], first: V.shelf.find((v) => v.set === set) })).map((x) => Object.assign(x, x.first ? { href: open(x.first) } : { soon: () => web.toast('Відео цього розділу скоро з’являться') })),
+    };
+  }
+}
+</script>
+<script src="rivne.js"></script>
+<script src="videos.js"></script>
+<script src="kit.js"></script>
+<script src="web.js"></script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
