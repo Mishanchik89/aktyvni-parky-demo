@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Маршрут — Активні парки</title>
+<link rel="stylesheet" href="web.css">
+<style>
+/* What only the page of a route has; the rest is in web.css */
+.cover{height:420px}
+/* The map is a dialog that is always open: on the whole screen it is the same map, not another one */
+.whole{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;background:#e6e9e4;isolation:isolate}
+.whole:modal{position:fixed}
+.whole::backdrop{background:#e6e9e4}
+.whole .maplibregl-canvas-container{isolation:isolate} /* names of the places stay under the buttons */
+.whole .map-credit{top:auto!important;left:auto;right:8px;bottom:6px}
+.whole .maplibregl-cooperative-gesture-screen{display:none} /* one finger scrolls the page, two move the map */
+.whole .none{position:absolute;inset:0;align-content:center}
+.whole>.wide{position:absolute;right:16px;top:16px;z-index:4;background:var(--surface);box-shadow:var(--float)}
+.whole>.wide:hover{background:var(--lake-soft)}
+.whole>.round.wide{color:var(--lake)}
+/* The name, the card, the rest: in this order on a narrow screen and for the keyboard */
+.cols>aside{z-index:1}
+@media (min-width:1024px){.cols{grid-template-rows:auto 1fr;row-gap:28px}.cols>aside{grid-row:1/3}.cols>section{grid-row:2}}
+.title h1{margin:10px 0 6px;font-size:34px;line-height:38px;font-weight:700;letter-spacing:-0.025em;overflow-wrap:anywhere;text-wrap:balance}
+.title .state{display:flex;gap:10px;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--surface);font-size:15px;line-height:20px;letter-spacing:0}
+.title .state .k-i{color:var(--muted)}
+.strip{margin-top:0}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip button{width:auto;height:148px}
+.own{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:8px}
+.own .round{width:50px;height:50px;border-radius:25px;background:var(--lake-soft);color:var(--lake)}
+.own .round:hover{background:#d3e5eb}
+.own .menu{top:auto;bottom:calc(100% + 8px)} /* the last row of the card: down there is no room */
+.say{white-space:pre-line}
+.say.five{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.only{padding:16px 20px;border-top:0.5px solid var(--line);font-size:15px;line-height:20px;letter-spacing:0}
+.only .act{display:flex;width:fit-content}
+@media (max-width:1023px){.cover{height:340px}.cols{row-gap:20px}.strip button{height:120px}}
+@media (max-width:767px){.cover{height:300px}.title h1{font-size:28px;line-height:34px;letter-spacing:-0.022em}.strip button{height:92px}}
+@media (max-width:359px){.whole .map-credit{left:8px}.whole .map-credit span{white-space:normal;text-align:center}.ctl{bottom:44px}}
+</style>
+</head>
+<body data-section="map">
+<main id="dc-root"></main>
+<template id="dc-tpl">
+<sc-if value="{{ loading }}"><div class="wrap" role="status" aria-label="Завантаження"><div class="cover" style="background: rgba(15,28,34,0.07)"></div><div class="cols"><div class="title"><div class="bone line" style="width: 130px"></div><div class="bone" style="height: 38px; max-width: 320px; margin-top: 14px"></div><div class="bone line" style="width: 170px; margin-top: 14px"></div></div><aside><div class="bone" style="height: 420px"></div></aside><section><div class="bone" style="height: 148px"></div><div class="bone line" style="margin-top: 28px; width: 60%"></div></section></div></div></sc-if>
+<sc-if value="{{ error }}"><div class="wrap"><div class="wrong" role="alert"><p class="read">Щось пішло не так. Спробуйте пізніше або напишіть у підтримку</p><button type="button" class="btn main press" onClick="{{ retry }}">Спробувати ще раз</button></div></div></sc-if>
+<sc-if value="{{ lost }}"><div class="wrap"><div class="wrong"><h1 class="h2">Цей маршрут більше недоступний</h1><a href="{{ toMap }}" class="btn main press">Перейти до мапи</a></div></div></sc-if>
+<sc-if value="{{ ready }}"><div class="wrap">
+<div class="cover"><dialog class="whole" open aria-label="Мапа маршруту"><sc-if value="{{ noMap }}"><div class="none" role="alert"><p class="read">Мапа тимчасово недоступна. Спробуйте за кілька хвилин</p></div></sc-if>
+<div data-map="edit" data-own></div>
+<sc-if value="{{ yesMap }}"><sc-if value="{{ small }}"><button type="button" id="grow" class="btn fit press wide" onClick="{{ grow }}"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-corners-out"/></svg>На весь екран</button></sc-if><sc-if value="{{ big }}"><button type="button" class="round wide" aria-label="Закрити" onClick="{{ shrink }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></sc-if>
+<div class="ctl"><button type="button" class="round" aria-label="Наблизити" onClick="{{ zoomIn }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-plus"/></svg></button><button type="button" class="round" aria-label="Віддалити" onClick="{{ zoomOut }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-minus"/></svg></button></div></sc-if></dialog></div>
+<div class="cols">
+<div class="title"><div class="picks"><span class="tag" style="background: var(--surface)">{{ r.level }} маршрут</span><sc-if value="{{ r.flat }}"><span class="tag" style="background: var(--surface)">Безбар’єрний</span></sc-if></div><h1>{{ r.name }}</h1><p class="sub">{{ r.act }} · {{ km }}</p><sc-if value="{{ banner }}"><p class="state"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-info"/></svg>{{ banner }}</p></sc-if></div>
+<aside ref="{{ aside }}"><div class="card">
+  <div style="padding: 20px 20px 8px"><h2 class="h2" style="margin-bottom: 8px">Інформаційний блок</h2>
+    <dl><sc-for list="{{ info }}" as="i"><div class="kv"><dt>{{ i.name }}</dt><dd>{{ i.v }}<sc-if value="{{ i.more }}"><br><span class="small">{{ i.more }}</span></sc-if></dd></div></sc-for></dl></div>
+  <div class="act2" style="padding: 4px 20px 20px">
+    <a href="{{ way }}" target="_blank" rel="noopener" class="btn main press"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-navigation-arrow"/></svg>Шлях до старту</a>
+    <button type="button" class="btn soft press" onClick="{{ mark }}"><sc-if value="{{ saved }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-bookmark-simple-fill"/></svg></sc-if><sc-if value="{{ unsaved }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-bookmark-simple"/></svg></sc-if>{{ markName }}</button>
+    <button type="button" class="btn soft press" onClick="{{ copy }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-export"/></svg>Поділитися</button>
+  </div>
+  <div class="only"><h2 class="h2" style="margin-bottom: 6px">Почати тренування</h2><p>Ця функція доступна лише в застосунку «Активні парки»</p><p class="sub" style="margin: 4px 0 6px">Завантажте застосунок і увійдіть з тим самим обліковим записом</p><sc-for list="{{ stores }}" as="s"><a href="{{ s.url }}" target="_blank" rel="noopener" class="act">{{ s.name }}</a></sc-for></div>
+  <sc-if value="{{ coach }}"><div class="act2" style="padding: 16px 20px 20px; border-top: 0.5px solid var(--line)">
+    <sc-if value="{{ mayCopy }}"><button type="button" class="btn soft press" onClick="{{ toTracks }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-copy"/></svg>Скопіювати в мої треки</button></sc-if>
+    <sc-if value="{{ mine }}"><div class="own"><a href="{{ edit }}" class="btn soft press">Редагувати</a><div class="pop"><button type="button" class="round" data-pop aria-expanded="false" aria-label="Інші дії"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-dots"/></svg></button><div class="menu" hidden><a href="{{ describe }}">Редагувати опис</a><sc-if value="{{ live }}"><button type="button" onClick="{{ askOff }}">Зняти з мапи</button><button type="button" onClick="{{ toTracks }}">Скопіювати в мої треки</button></sc-if><sc-if value="{{ off }}"><button type="button" onClick="{{ askOn }}">Опублікувати знову</button></sc-if><hr><button type="button" class="red" onClick="{{ askDrop }}">Видалити</button></div></div></div></sc-if>
+  </div></sc-if>
+</div></aside>
+<section class="blocks">
+<sc-if value="{{ seen }}"><div><h2 class="h2">Фото маршруту</h2><div class="strip"><sc-for list="{{ photos }}" as="f"><button type="button" aria-label="{{ f.name }}" onClick="{{ f.see }}"><img src="{{ f.img }}" alt=""></button></sc-for></div></div></sc-if>
+<sc-if value="{{ r.text }}"><div><h2 class="h2">Опис</h2><p id="say" class="{{ clamp }}">{{ r.text }}</p><sc-if value="{{ long }}"><button type="button" class="act" onClick="{{ unfold }}">Показати повністю</button></sc-if></div></sc-if>
+<div><h2 class="h2">Автор</h2><div class="card"><sc-if value="{{ mine }}"><div class="row"><img class="dot" src="img/ap-avatar.jpg" alt="" width="34" height="34"><span><a href="#" class="t">Миша Онищук</a></span></div></sc-if><sc-if value="{{ agency }}"><div class="row"><span class="dot" aria-hidden="true">А</span><span class="t">Агенція масового спорту</span></div></sc-if></div></div>
+</section></div></div>
+<i data-part="show"></i>
+<dialog class="win" aria-labelledby="win-t"><div><sc-if value="{{ is.login }}"><h2 id="win-t" tabindex="-1">Щоб продовжити, увійдіть або зареєструйтеся</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ login }}">Увійти</button><a href="#" class="btn soft press">Зареєструватися</a><button type="button" class="btn press" onClick="{{ close }}">Скасувати</button></div></sc-if>
+<sc-if value="{{ is.off }}"><h2 id="win-t" tabindex="-1">Зняти маршрут «{{ r.name }}» з мапи?</h2><p class="sub">Його не бачитимуть інші користувачі. Ви зможете повернути його будь-коли</p><div class="btns"><button type="button" class="btn main press" onClick="{{ takeOff }}">Зняти з мапи</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<sc-if value="{{ is.on }}"><h2 id="win-t" tabindex="-1">Повернути маршрут «{{ r.name }}» на мапу?</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ putOn }}">Опублікувати знову</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<sc-if value="{{ is.drop }}"><h2 id="win-t" tabindex="-1">Видалити маршрут «{{ r.name }}»?</h2><p class="sub">Його можна буде відновити протягом 30 днів через підтримку. Тренування користувачів на цьому маршруті лишаться в їхній історії</p><div class="btns"><button type="button" class="btn stop press" onClick="{{ drop }}">Видалити маршрут</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<button type="button" class="round x" aria-label="Закрити" onClick="{{ close }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></div></dialog>
+</sc-if>
+</template>
+<script type="text/x-dc" id="dc-logic">
+// ?kind=way — the first half of the same walk as a route one way: two marks instead of one
+const R = rivne.walk, OFF = 'ap-web-route-off', HALF = kit.param('kind') === 'way', WAY = HALF ? { line: rivne.walked(rivne.length / 2), m: rivne.length / 2 } : rivne.route(), LINE = WAY.line, M = WAY.m, mine = web.who === 'owner';
+class Component extends DCLogic {
+  constructor() {
+    super();
+    // draft, off, gone; the address goes first, then what the author did in this tab. A reason is given only by the staff
+    const asked = ['draft', 'off', 'gone'].includes(web.state) ? web.state : '';
+    this.state = { shot: -1, status: asked || kit.load(OFF) || '', why: asked === 'off' ? 'Неправильна лінія' : '', noMap: web.state === 'tiles' };
+    this.aside = web.stick();
+    if (web.act === 'save' && !web.guest) kit.save('ap-route', true);
+  }
+  lost() { return this.state.status === 'gone' || (!!this.state.status && !mine) || !['walk', null].includes(kit.param('route')); }
+  componentDidMount() {
+    web.win(this);
+    web.app('L3Route');
+    if (kit.load('ap-web-route-said')) { kit.save('ap-web-route-said', null); web.toast('Зміни збережено'); } // from the editor or the form
+    if (!document.querySelector('[data-map]')) return;
+    // The distance is shown only to a person who allowed the place before: this page does not ask
+    web.allowed(() => navigator.geolocation.getCurrentPosition((p) => this.setState({ away: web.far([p.coords.longitude, p.coords.latitude], LINE[0]) }), () => {}, { timeout: 10000, maximumAge: 6e5 }), () => {});
+    if (!this.state.noMap) web.world(this, Object.assign({ maxBounds: undefined, minZoom: 5, cooperativeGestures: true, locale: { 'Map.Title': 'Мапа маршруту' } }, { bounds: web.bounds(LINE), fitBoundsOptions: this.fit() }), (map) => { this.map = map; web.line(map, WAY); });
+    const say = document.getElementById('say');
+    if (say && say.scrollHeight > say.clientHeight + 2) this.setState({ long: true });
+    const el = document.querySelector('.whole');
+    el.addEventListener('cancel', (e) => { e.preventDefault(); this.whole(false); });
+    el.addEventListener('close', () => { if (!el.open) this.whole(false); });
+  }
+  componentDidUpdate() {
+    web.win(this);
+    this.album.after();
+  }
+
+  // ── The map
+  fit() { return { padding: innerWidth < 768 ? { top: 68, right: 68, bottom: 44, left: 40 } : { top: 72, right: 90, bottom: 52, left: 90 }, maxZoom: 17 }; }
+  // The same map on the whole screen and back
+  whole(big) {
+    const el = document.querySelector('.whole'), y = scrollY;
+    if (!el || !this.map) return;
+    if (el.open) el.close();
+    if (big) el.showModal(); else el.show();
+    this.map.cooperativeGestures[big ? 'disable' : 'enable']();
+    this.setState({ big });
+    this.map.resize();
+    this.map.fitBounds(web.bounds(LINE), Object.assign(this.fit(), { duration: 0 }));
+    if (!big) { scrollTo(0, y); setTimeout(() => { const b = document.getElementById('grow'); if (b) b.focus({ preventScroll: true }); }); }
+  }
+
+  renderVals() {
+    const s = this.state, lost = this.lost(), wait = ['loading', 'error'].includes(web.state), ready = !wait && !lost, album = this.album = web.album(this, 'Фото маршруту', [R.photo, ...R.photos].filter(Boolean));
+    const base = { loading: web.state === 'loading', error: web.state === 'error', retry: web.retry, ready, lost: lost && !wait, toMap: web.to('web-map.html', web.coach ? 'who=' + web.who : '') };
+    if (!ready) return base;
+    const km = rivne.km(M, 2), kcal = R.kcal == null ? rivne.kcal(M, R.act) : +R.kcal, saved = !web.guest && !!kit.load('ap-route'), live = !s.status, off = s.status === 'off', close = () => this.setState({ win: '' }), ask = (win) => () => this.setState({ win });
+    document.title = `${R.name} — маршрут ${km} — Активні парки`;
+    // What the author did stays in this tab; the map (web-map.html) looks at it too
+    const set = (status, text) => () => { kit.save(OFF, status || null); web.keep({ state: null }); this.setState({ win: '', status, why: '' }); web.toast(text); };
+    const zoom = (by) => () => { if (this.map) this.map.easeTo({ zoom: Math.round(this.map.getZoom() + by), duration: kit.calm() ? 0 : 300 }); };
+    return Object.assign(base, album, {
+      r: R, seen: album.photos.length > 0, long: s.long, clamp: s.whole ? 'read say' : 'read say five', unfold: () => this.setState({ whole: true, long: false }), km, aside: this.aside, noMap: s.noMap, yesMap: !s.noMap, small: !s.big, big: !!s.big, grow: () => this.whole(true), shrink: () => this.whole(false), zoomIn: zoom(1), zoomOut: zoom(-1),
+      banner: s.status === 'draft' ? 'Чернетка. На мапі не показується' : off ? `Деактивований${s.why ? ': ' + s.why : ''}. На мапі не показується` : '',
+      info: [['Довжина', km], ['Покриття', R.cover], ['Адреса старту', R.addr, s.away == null ? '' : web.dist(s.away) + ' від вас'], ['Рекомендовані активності', R.acts.join(', ')], ['Рекомендований час', R.time && R.time + ' хв'], ['Калорії', kcal && `≈ ${kcal} ккал`]].filter(([, v]) => v).map(([name, v, more]) => ({ name, v, more })),
+      way: web.route(LINE[0].slice().reverse().join()), copy: web.copy, stores: web.stores,
+      saved, unsaved: !saved, markName: saved ? 'В обраному' : 'Додати в обране', mark: () => { if (web.guest) { this.setState({ win: 'login' }); return; } kit.save('ap-route', saved ? null : true); this.forceUpdate(); },
+      edit: 'web-route.html?route' + (web.state ? '&state=' + web.state : ''), describe: 'web-route-form.html?who=owner' + (web.state ? '&state=' + web.state : ''),
+      mine, agency: !mine, live, off, coach: web.coach, mayCopy: web.coach && !mine, toTracks: () => web.toast(`Маршрут скопійовано в бібліотеку треків як «${R.name} (копія)»`),
+
+      is: { [s.win || '']: true }, close, login: () => web.login('save'), askOff: ask('off'), askOn: ask('on'), askDrop: ask('drop'),
+      takeOff: set('off', 'Маршрут знято з мапи'), putOn: set('', 'Маршрут знову на мапі'), drop: set('gone', 'Маршрут видалено'),
+    });
+  }
+}
+</script>
+<script src="rivne.js"></script>
+<script src="kit.js"></script>
+<script src="web.js"></script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

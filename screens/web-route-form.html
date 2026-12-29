@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Опис маршруту — Активні парки</title>
+<link rel="stylesheet" href="web.css">
+<style>
+/* What only the form of a route has; the rest is in web.css */
+.duo{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:24px;align-items:start;margin-top:24px;padding-bottom:32px}
+.duo>:first-child{position:sticky;top:calc(var(--head) + 16px)}
+.duo .cover{height:320px;margin:0;border-radius:22px 22px 0 0}
+.duo .map-credit{top:auto!important;left:auto;right:8px;bottom:6px}
+form>.lab:first-child{margin-top:0}
+h2.cap{font-weight:400}
+.lab>.field{background:var(--bg)}
+textarea.field{display:block;min-height:120px;padding:14px 16px;line-height:22px;resize:vertical;outline:none}
+.lab>input.field{outline:none;-webkit-appearance:none;appearance:none}
+.lab>.field:focus{box-shadow:inset 0 0 0 2px var(--lake)}
+.lab>.field[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--stop)}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.duo .flip{margin-top:12px}
+.miss{margin-bottom:16px;padding:12px 16px;border-radius:16px;background:var(--stop-soft);color:var(--stop);font-size:15px;line-height:20px;letter-spacing:0}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pic{position:relative;aspect-ratio:3/2}
+.pic>img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.pic .round{position:absolute;right:6px;top:6px;background:var(--surface);box-shadow:0 4px 10px rgba(15,28,34,0.22)}
+.pic .round:hover{background:var(--lake-soft)}
+.pic .menu{top:56px;right:6px;min-width:216px}
+.zone{display:grid;place-items:center;min-height:92px;padding:16px;border-radius:16px;border:1.5px dashed #7d8b92;color:var(--lake);font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.004em;text-align:center;text-wrap:balance;cursor:pointer}
+.zone:hover,.zone.over{background:var(--lake-soft);border-color:var(--lake)}
+.zone:focus-within{outline:2px solid var(--lake);outline-offset:2px}
+.pics+.zone{margin-top:12px}
+/* The two answers of the form are always at hand */
+.save{position:sticky;bottom:0;z-index:15;background:rgba(255,255,255,0.88);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 -0.5px 0 var(--line)}
+.save .wrap{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.save .btn{width:auto;min-width:200px}
+.save .btn:not(.main){min-width:0}
+@media (max-width:1023px){.duo{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}.duo>:first-child{position:static}.duo .cover{height:260px}}
+.zone .touch{display:none}
+@media (max-width:767px){.zone .touch{display:inline}.zone .mouse{display:none}.zone{min-height:60px}.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.pic:nth-child(odd) .menu{right:auto;left:0}.save .btn.main{flex:1;min-width:0}}
+@media (max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-transparency:reduce){.save{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body data-section="map">
+<main id="dc-root"></main>
+<template id="dc-tpl">
+<sc-if value="{{ loading }}"><div class="wrap" role="status" aria-label="Завантаження"><div class="bone" style="height: 38px; max-width: 420px; margin-top: 32px"></div><div class="duo"><div class="bone" style="height: 420px"></div><div class="bone" style="height: 720px"></div></div></div></sc-if>
+<sc-if value="{{ error }}"><div class="wrap"><div class="wrong" role="alert"><p class="read">Щось пішло не так. Спробуйте пізніше або напишіть у підтримку</p><button type="button" class="btn main press" onClick="{{ retry }}">Спробувати ще раз</button></div></div></sc-if>
+<sc-if value="{{ alien }}"><div class="wrap"><div class="wrong"><h1 class="h2">У вас немає доступу до цієї дії</h1></div></div></sc-if>
+<sc-if value="{{ ready }}"><div class="wrap">
+<div class="top"><h1>Опис маршруту</h1></div>
+<div class="duo">
+<div class="card"><div class="cover"><div class="map-drawn"></div><div data-map="edit" data-own data-still></div></div>
+  <div style="padding: 16px 20px 20px"><h2 class="h2" style="margin-bottom: 8px">Лінія</h2>
+  <dl><div class="kv"><dt>Довжина</dt><dd>{{ km }}</dd></div><div class="kv"><dt>Адреса старту</dt><dd>{{ addr }}</dd></div></dl>
+  <button type="button" class="btn soft press" style="margin-top: 8px" onClick="{{ toLine }}">Редагувати лінію маршруту</button></div></div>
+<form class="card pad" novalidate onSubmit="{{ save }}">
+  <sc-if value="{{ miss }}"><p class="miss" role="alert">Заповніть: {{ miss }}</p></sc-if>
+  <div class="lab"><label class="cap" for="f-name">Назва *</label><input class="field" id="f-name" value="{{ d.name }}" autocomplete="off" aria-invalid="{{ bad.name }}" aria-describedby="e-name" onInput="{{ setName }}"><p id="e-name" class="note err" hidden="{{ fine.name }}">Вкажіть назву маршруту</p></div>
+  <div class="lab"><label class="cap" for="f-text">Опис</label><textarea class="field" id="f-text" value="{{ d.text }}" onInput="{{ setText }}"></textarea></div>
+  <div class="lab"><span class="cap" id="l-acts">Рекомендовані активності *</span><div class="picks" role="group" aria-labelledby="l-acts" aria-describedby="e-acts"><sc-for list="{{ acts }}" as="a"><button type="button" class="chip" id="{{ a.id }}" role="checkbox" aria-checked="{{ a.on }}" onClick="{{ a.flip }}">{{ a.name }}</button></sc-for></div><p id="e-acts" class="note err" hidden="{{ fine.acts }}">Оберіть щонайменше одну активність</p></div>
+  <div class="lab"><span class="cap" id="l-level">Важкість *</span><div class="seg three" role="group" aria-labelledby="l-level"><sc-for list="{{ levels }}" as="l"><button type="button" aria-pressed="{{ l.on }}" onClick="{{ l.pick }}">{{ l.name }}</button></sc-for></div></div>
+  <div class="two">
+    <div class="lab"><label class="cap" for="f-time">Рекомендований час, хв *</label><input class="field" id="f-time" inputmode="numeric" maxlength="4" value="{{ d.time }}" autocomplete="off" aria-invalid="{{ bad.time }}" aria-describedby="e-time" onInput="{{ setTime }}"><p id="e-time" class="note err" hidden="{{ fine.time }}">Вкажіть рекомендований час у хвилинах</p></div>
+    <div class="lab"><label class="cap" for="f-kcal">Калорії, ккал</label><input class="field" id="f-kcal" inputmode="numeric" maxlength="5" value="{{ kcal }}" autocomplete="off" aria-describedby="h-kcal" onInput="{{ setKcal }}"><p id="h-kcal" class="note" hidden="{{ byHand }}">Розраховано автоматично за довжиною й активністю. Можна змінити</p><sc-if value="{{ byHand }}"><button type="button" class="act" onClick="{{ again }}">Розрахувати знову</button></sc-if></div>
+  </div>
+  <div class="lab"><label class="sel"><span class="cap">Покриття</span><select class="field" data-own style="background: var(--bg)" ref="{{ covers }}" onChange="{{ setCover }}"></select><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-caret-down"/></svg></label></div>
+  <div class="flip"><span><span id="l-flat" style="display: block">Безбар’єрність</span><span class="small" id="h-flat" style="display: block">Без сходів і високих бордюрів, придатний для візка й дитячої коляски</span></span><button type="button" class="sw" role="switch" aria-checked="{{ d.flat }}" aria-labelledby="l-flat" aria-describedby="h-flat" onClick="{{ setFlat }}"></button></div>
+  <div class="lab"><h2 class="cap">Обкладинка</h2><sc-if value="{{ cover }}"><div class="pics"><div class="pic pop"><img src="{{ cover.img }}" alt="Обкладинка"><button type="button" class="round" data-pop aria-expanded="false" aria-label="Дії з обкладинкою"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-dots"/></svg></button><div class="menu" hidden><button type="button" class="red" onClick="{{ cover.drop }}">Видалити</button></div></div></div></sc-if><sc-if value="{{ noCover }}"><label class="zone" data-zone="cover"><input type="file" class="vh" accept=".jpg,.jpeg,.png,.heic" onChange="{{ addCover }}"><span class="mouse">Перетягніть фото сюди або натисніть, щоб обрати</span><span class="touch">Додати фото</span></label></sc-if></div>
+  <div class="lab"><h2 class="cap">Додаткові фото</h2><sc-if value="{{ some }}"><div class="pics"><sc-for list="{{ more }}" as="f"><div class="pic pop"><img src="{{ f.img }}" alt="{{ f.name }}"><button type="button" class="round" data-pop aria-expanded="false" aria-label="{{ f.menu }}"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-dots"/></svg></button><div class="menu" hidden><button type="button" onClick="{{ f.first }}">Зробити обкладинкою</button><button type="button" class="red" onClick="{{ f.drop }}">Видалити</button></div></div></sc-for></div></sc-if><label class="zone" data-zone="more"><input type="file" class="vh" multiple accept=".jpg,.jpeg,.png,.heic" onChange="{{ addMore }}"><span class="mouse">Перетягніть фото сюди або натисніть, щоб обрати</span><span class="touch">Додати фото</span></label></div>
+  <sc-if value="{{ photoErr }}"><p class="note err" role="alert">{{ photoErr }}</p></sc-if>
+</form></div></div>
+<div class="save"><div class="wrap"><a href="{{ page }}" class="btn press">Скасувати</a><button type="button" class="btn main press" disabled="{{ same }}" onClick="{{ save }}">Зберегти зміни</button></div></div>
+<dialog class="win" aria-labelledby="win-t"><div><sc-if value="{{ is.leave }}"><h2 id="win-t" tabindex="-1">Вийти без збереження?</h2><p class="sub">Зміни буде втрачено</p><div class="btns"><button type="button" class="btn main press" onClick="{{ leave }}">Вийти</button><button type="button" class="btn press" onClick="{{ close }}">Залишитися</button></div></sc-if>
+<sc-if value="{{ is.photo }}"><h2 id="win-t" tabindex="-1">Видалити фото?</h2><div class="btns"><button type="button" class="btn stop press" onClick="{{ dropPhoto }}">Видалити</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<button type="button" class="round x" aria-label="Закрити" onClick="{{ close }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></div></dialog>
+</sc-if>
+</template>
+<script type="text/x-dc" id="dc-logic">
+// The description of the route its author changes. What is written stays in this tab ('ap-web-route-text', read by rivne.js), photos too: nothing is sent
+const W = rivne.walk, WAY = rivne.route(), DRAFT = 'ap-web-route-draft', KEYS = ['name', 'text', 'acts', 'level', 'time', 'kcal', 'cover', 'flat', 'photo', 'photos'];
+const PAGE = 'web-route-page.html?who=owner' + (web.state ? '&state=' + web.state : '');
+const NAMES = { name: 'Назва', acts: 'Рекомендовані активності', time: 'Рекомендований час, хв' }, FIRST = { name: 'f-name', acts: 'f-act-0', time: 'f-time' };
+const was = Object.fromEntries(KEYS.map((k) => [k, W[k]]));
+class Component extends DCLogic {
+  constructor() {
+    super();
+    // The draft waits here while the line is being edited
+    this.state = { d: kit.load(DRAFT) || was, asked: false, photoErr: '' };
+    this.covers = (el) => { if (el) { el.replaceChildren(...['', ...rivne.covers].map((n) => new Option(n || 'Не вказано', n))); el.value = this.state.d.cover; } };
+  }
+  set(change) { this.setState((s) => ({ d: Object.assign({}, s.d, change), photoErr: '' })); }
+  dirty() { return JSON.stringify(this.state.d) !== JSON.stringify(was); }
+  wrong() { const d = this.state.d; return { name: !d.name.trim(), acts: !d.acts.length, time: !+d.time }; }
+  componentDidMount() {
+    kit.save(DRAFT, null);
+    web.win(this);
+    if (kit.load('ap-web-route-said')) { kit.save('ap-web-route-said', null); web.toast('Зміни збережено'); } // the line, from the editor
+    if (!document.querySelector('[data-map]')) return;
+    web.world(this, { bounds: web.bounds(WAY.line), fitBoundsOptions: { padding: 48, maxZoom: 17 } }, (map) => web.line(map, WAY));
+    // Any link of the page leaves the form
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || a.target || !this.dirty() || this.gone) return;
+      e.preventDefault();
+      this.next = a.href;
+      this.setState({ win: 'leave' });
+    });
+    for (const t of ['dragover', 'dragleave', 'drop']) document.addEventListener(t, (e) => {
+      const z = e.target.closest && e.target.closest('.zone');
+      e.preventDefault(); // a photo dropped past the zone does not open instead of the page
+      for (const x of document.querySelectorAll('.zone')) x.classList.toggle('over', x === z && t === 'dragover');
+      if (t === 'drop' && z) this.take(e.dataTransfer.files, z.dataset.zone);
+    });
+  }
+  componentDidUpdate() { web.win(this); }
+
+  // Photos from the computer: made smaller, so the tab can keep them
+  async take(files, where) {
+    const list = [...files].slice(0, where === 'cover' ? 1 : undefined), fresh = [];
+    let bad = '';
+    for (const f of list) {
+      if (f.size > 1e7) { bad = 'Файл завеликий: максимум 10 МБ'; continue; }
+      try {
+        if (!/\.(jpe?g|png|heic)$/i.test(f.name)) throw 0;
+        const pic = await createImageBitmap(f), k = Math.min(1, 960 / Math.max(pic.width, pic.height)), c = document.createElement('canvas');
+        c.width = pic.width * k; c.height = pic.height * k;
+        c.getContext('2d').drawImage(pic, 0, 0, c.width, c.height);
+        fresh.push(c.toDataURL('image/jpeg', 0.75));
+      } catch (e) { bad = 'Цей формат не підтримується. Допустимі: jpg, jpeg, png'; }
+    }
+    const d = this.state.d, room = 10 - d.photos.length - (d.photo ? 1 : 0);
+    if (fresh.length > room) bad = 'Можна додати не більше 10 фото';
+    if (where === 'cover' && fresh.length && room) this.set({ photo: fresh[0] });
+    else if (fresh.length) this.set({ photos: d.photos.concat(fresh.slice(0, room)) });
+    this.setState({ photoErr: bad });
+  }
+
+  renderVals() {
+    const s = this.state, d = s.d, wait = ['loading', 'error'].includes(web.state), mine = web.who === 'owner', ready = !wait && mine;
+    const base = { loading: web.state === 'loading', error: web.state === 'error', retry: web.retry, alien: !wait && !mine, ready };
+    if (!ready) return base;
+    const wrong = this.wrong(), bad = Object.fromEntries(Object.keys(wrong).map((k) => [k, s.asked && wrong[k]])), close = () => this.setState({ win: '' });
+    const digits = (e) => (e.target.value = e.target.value.replace(/\D/g, '').replace(/^0+/, ''));
+    const drop = (photo) => () => { this.dropping = photo; this.setState({ win: 'photo' }); };
+    const files = (where) => (e) => { this.take(e.target.files, where).then(() => { e.target.value = ''; }); };
+    return Object.assign(base, {
+      d, bad, fine: Object.fromEntries(Object.keys(bad).map((k) => [k, !bad[k]])), miss: Object.keys(bad).filter((k) => bad[k]).map((k) => NAMES[k]).join(', '),
+      km: rivne.km(WAY.m, 2), addr: W.addr, covers: this.covers,
+      setName: (e) => this.set({ name: e.target.value }), setText: (e) => this.set({ text: e.target.value }), setTime: (e) => this.set({ time: digits(e) }),
+      setCover: (e) => this.set({ cover: e.target.value }), setFlat: () => this.set({ flat: !d.flat }),
+      // The first one chosen is the main one: the list keeps the order of the choice
+      acts: rivne.acts.map((name, i) => ({ id: 'f-act-' + i, name, on: d.acts.includes(name), flip: () => this.set({ acts: d.acts.includes(name) ? d.acts.filter((x) => x !== name) : d.acts.concat(name) }) })),
+      levels: ['Легкий', 'Середній', 'Складний'].map((name) => ({ name, on: d.level === name, pick: () => this.set({ level: name }) })),
+      kcal: d.kcal == null ? String(rivne.kcal(WAY.m, d.acts[0]) || '') : d.kcal, byHand: d.kcal != null, setKcal: (e) => this.set({ kcal: digits(e) }), again: () => this.set({ kcal: null }),
+      cover: d.photo && { img: web.pic(d.photo), drop: drop('') }, noCover: !d.photo, some: d.photos.length > 0, photoErr: s.photoErr,
+      more: d.photos.map((x, i) => ({ img: web.pic(x), name: `Фото ${i + 1}`, menu: `Дії з фото ${i + 1}`, drop: drop(x), first: () => this.set({ photo: x, photos: d.photos.map((y) => (y === x ? d.photo : y)).filter(Boolean) }) })),
+      addCover: files('cover'), addMore: files('more'),
+      toLine: () => { this.gone = true; if (this.dirty()) kit.save(DRAFT, d); location.href = 'web-route.html?route&from=form' + (web.state ? '&state=' + web.state : ''); },
+      page: PAGE, same: !this.dirty(),
+      save: (e) => {
+        e.preventDefault();
+        const first = Object.keys(wrong).find((k) => wrong[k]);
+        if (first) { this.setState({ asked: true }); setTimeout(() => document.getElementById(FIRST[first]).focus()); return; }
+        if (!this.dirty()) return;
+        this.gone = true;
+        kit.save('ap-web-route-text', Object.assign({}, d, { name: d.name.trim(), text: d.text.trim() }));
+        kit.save('ap-web-route-said', true);
+        location.href = PAGE;
+      },
+      is: { [s.win || '']: true }, close, leave: () => { this.gone = true; location.href = this.next; },
+      dropPhoto: () => { const x = this.dropping; this.set(x ? { photos: d.photos.filter((y) => y !== x) } : { photo: '' }); close(); },
+    });
+  }
+}
+</script>
+<script src="rivne.js"></script>
+<script src="kit.js"></script>
+<script src="web.js"></script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

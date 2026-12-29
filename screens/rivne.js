@@ -31,7 +31,15 @@ window.rivne = (() => {
     week: { 1: ['19:00', '20:00'], 3: ['19:00', '20:00'] }, shut: 'Реконструкція',
   };
   const pics = { lebedynka: ['group', '50% 35%'], shevchenka: ['trainer', '50% 30%'], dity: ['listen', '40% 40%'], hidropark: ['group', '12% 50%'], palatsovyi: ['trainer', '88% 40%'], dobrovoltsiv: ['listen', '75% 30%'], peremohy: ['group', '88% 45%'], khimikiv: ['trainer', '30% 30%'] };
-  const walk = { id: 'walk', name: 'Парк Шевченка', act: 'Ходьба', acts: ['Ходьба', 'Біг'], level: 'Легкий' };
+  const acts = ['Ходьба', 'Скандинавська ходьба', 'Біг', 'Велоспорт'], covers = ['Асфальт']; // other surfaces are not known yet
+  // kcal: null — counted by kcal(); photo — the cover, photos — the others
+  const walk = { id: 'walk', name: 'Парк Шевченка', text: '', acts: ['Ходьба', 'Біг'], level: 'Легкий', time: '', kcal: null, cover: 'Асфальт', flat: false, photo: 'trainer', photos: ['group', 'listen'], addr: 'Рівне' };
+  // What its author wrote in this tab (web-route-form.html). The first activity is the main one
+  try { Object.assign(walk, JSON.parse(sessionStorage.getItem('ap-web-route-text'))); } catch (e) {}
+  walk.act = walk.acts[0];
+  // MET × hours × kilograms, as in the knowledge base: [MET, km/h] are its values, 70 kg is the weight of its examples
+  const METS = { 'Ходьба': [5 / (3.5 * 70 / 200), 5], 'Скандинавська ходьба': [4.5, 5.5], 'Біг': [7, 8], 'Велоспорт': [6, 20] };
+  const kcal = (m, act) => (METS[act] ? Math.round(METS[act][0] * m / 1000 / METS[act][1] * 70) : 0);
   const here = [26.2513, 50.6196]; // «Ви тут»: майдан Незалежності, a sample
 
   const rad = Math.PI / 180;
@@ -51,11 +59,19 @@ window.rivne = (() => {
     line.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
     return line;
   }
+  // The route as its author saved it in the web editor (web-route.js) in this tab, else the walk itself
+  function route() {
+    try {
+      const { pts, closed } = JSON.parse(sessionStorage.getItem('ap-web-route-walk')).saved, line = pts.map((p) => p.at);
+      if (closed) line.push(line[0]);
+      return { line, closed, m: line.slice(1).reduce((s, p, i) => s + metres(line[i], p), 0) };
+    } catch (e) { return { line: ring, closed: true, m: length }; }
+  }
   const km = (m, digits) => (m / 1000).toFixed(digits).replace('.', ',') + '\u00a0км';
   return {
     // Directions open in the maps of the viewer's phone
     way: (at) => `https://www.google.com/maps/dir/?api=1&destination=${at[1]},${at[0]}`,
-    parks, loop: ring, length, places, here, walked, km, facts, pics, walk,
+    parks, loop: ring, length, route, places, here, walked, km, facts, pics, walk, acts, covers, kcal,
     park: () => parks.find((p) => p.id === new URLSearchParams(location.search).get('park')) || parks[0],
     near: () => parks.map((p) => Object.assign({ km: km(metres(here, p.at), 2), m: metres(here, p.at) }, p)).sort((a, b) => a.m - b.m),
   };

@@ -13,6 +13,7 @@ window.web = (() => {
     + '<symbol id="k-search" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>'
     + '<symbol id="k-sliders" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></symbol>'
     + '<symbol id="k-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>'
+    + '<symbol id="k-dots" viewBox="0 0 256 256"><path d="M140 128a12 12 0 1 1-12-12 12 12 0 0 1 12 12Zm56-12a12 12 0 1 0 12 12 12 12 0 0 0-12-12ZM60 116a12 12 0 1 0 12 12 12 12 0 0 0-12-12Z"/></symbol>'
     + '<symbol id="k-minus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></symbol>'
     + '<symbol id="k-tree" viewBox="0 0 256 256"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></symbol></svg>');
   const icon = (name, size) => `<svg class="k-i" viewBox="0 0 256 256" width="${size || 20}" height="${size || 20}" aria-hidden="true"><use href="#k-${name}"/></svg>`;
@@ -24,6 +25,8 @@ window.web = (() => {
   const to = (file, query) => { const q = [query, guest ? 'who=guest' : ''].filter(Boolean).join('&'); return file + (q ? '?' + q : ''); };
   // The page of a park; a coach stays a coach there
   const park = (id, query) => to('web-park.html', ['park=' + id, coach ? 'who=' + who : '', query].filter(Boolean).join('&'));
+  // The page of the route, the one the demo has
+  const track = () => to('web-route-page.html', coach ? 'who=' + who : '');
   // The address of this page with other parameters; null takes one away
   function here(change) {
     const p = new URLSearchParams(location.search);
@@ -179,7 +182,7 @@ window.web = (() => {
       el.addEventListener('pointerdown', (e) => { el.__out = e.target === el; });
       el.addEventListener('click', (e) => { if (e.target === el && el.__out) close(); });
     }
-    if (name && !el.open) { from = document.activeElement; el.showModal(); }
+    if (name && !el.open) { from = document.activeElement; const menu = from.closest('.menu'); if (menu) from = menu.previousElementSibling; el.showModal(); }
     if (name && el.__name !== name) { const h = el.querySelector('h2'); if (h) h.focus({ preventScroll: true }); el.scrollTop = 0; }
     if (!name && el.open) {
       el.close();
@@ -242,6 +245,8 @@ window.web = (() => {
 <sc-for list="{{ g.selects }}" as="x"><label class="sel"><span class="cap">{{ x.name }}</span><select class="field" data-own data-v="{{ x.v }}" data-list="{{ x.list }}" disabled="{{ x.off }}" onChange="{{ x.set }}"></select>${icon('caret-down', 16)}</label></sc-for>
 </div></sc-for></div>
 <div class="narrow filter-foot"><button type="button" class="btn main press" onClick="{{ cat.apply }}">{{ cat.show }}</button></div></dialog>`,
+    // One photo on the whole screen, see album()
+    show: `<dialog class="show" aria-label="{{ gallery }}"><sc-if value="{{ shot }}"><p role="status">{{ shot.n }}</p><img src="{{ shot.img }}" alt=""><button type="button" class="round prev" aria-label="Попереднє фото" onClick="{{ shot.prev }}">${icon('caret-left')}</button><button type="button" class="round next" aria-label="Наступне фото" onClick="{{ shot.next }}">${icon('caret-right')}</button><button type="button" class="round x" aria-label="Закрити" onClick="{{ shot.close }}">${icon('x')}</button></sc-if></dialog>`,
   };
   const tpl = document.getElementById('dc-tpl');
   if (tpl) for (const el of tpl.content.querySelectorAll('[data-part]')) el.outerHTML = PARTS[el.dataset.part];
@@ -367,6 +372,43 @@ window.web = (() => {
     return me;
   }
 
+  // ── The page of a place (a park, a route)
+  // Photos: the small ones open one on the whole screen, <i data-part="show">; after() is for every render
+  const pic = (x) => (x.includes('/') ? x : `img/ap-${x}.jpg`); // a photo of the demo, or one taken in the form of a route
+  function album(c, gallery, files) {
+    const n = files.length, turn = (by) => c.setState({ shot: (c.state.shot + by + n) % n }), i = c.state.shot;
+    return {
+      gallery, photos: files.map((x, k) => ({ img: pic(x), name: `Фото ${k + 1} з ${n}`, see: () => c.setState({ shot: k }) })),
+      shot: files[i] && { img: pic(files[i]), n: `${i + 1} / ${n}`, prev: () => turn(-1), next: () => turn(1), close: () => document.querySelector('.show').close() },
+      after() {
+        const el = document.querySelector('.show');
+        if (!el) return;
+        if (!el.__show) {
+          el.__show = true;
+          el.addEventListener('close', () => c.setState({ shot: -1 }));
+          el.addEventListener('keydown', (e) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (by) { e.preventDefault(); turn(by); } });
+          let x = null;
+          el.addEventListener('touchstart', (e) => { x = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+          el.addEventListener('touchend', (e) => { const by = x == null ? 0 : x - e.changedTouches[0].clientX; if (Math.abs(by) > 40) turn(by > 0 ? 1 : -1); });
+        }
+        if (c.state.shot >= 0 && !el.open) el.showModal();
+      },
+    };
+  }
+  // ref of the card of actions: a card higher than the window goes up until its end is seen, then stays
+  function stick() {
+    let size = null;
+    return (el) => {
+      if (size) size.disconnect();
+      if (!el) return;
+      const fit = () => { el.style.top = Math.min(88, innerHeight - el.offsetHeight - 16) + 'px'; };
+      size = new ResizeObserver(fit);
+      size.observe(el);
+      size.observe(document.documentElement);
+      addEventListener('resize', fit);
+    };
+  }
+
   // ── A big map of a page, <div data-map="…" data-own>: map.js comes when the map is needed.
   // camera — how it opens; ready(map); without WebGL or network state.noMap is set, and the page says so
   function world(c, camera, ready) {
@@ -391,6 +433,34 @@ window.web = (() => {
     for (const g of all) g.at = [0, 1].map((i) => g.list.reduce((n, x) => n + x.at[i], 0) / g.list.length);
     return all;
   }
+  // A route on a map: its edge, line and arrows as in the editor (web-route.js), then its ends. way is from rivne.route()
+  function line(map, { line: at, closed }) {
+    const g = document.createElement('canvas').getContext('2d'), round = { 'line-cap': 'round', 'line-join': 'round' };
+    g.canvas.width = g.canvas.height = 40;
+    g.scale(2, 2);
+    Object.assign(g, { fillStyle: '#0b627c', strokeStyle: '#fff', lineWidth: 3, lineJoin: 'round' });
+    for (const [x, y] of [[5, 4], [16, 10], [5, 16], [7.5, 10]]) g.lineTo(x, y);
+    g.closePath(); g.stroke(); g.fill();
+    map.addImage('along', g.getImageData(0, 0, 40, 40), { pixelRatio: 2 });
+    map.addSource('way', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: at } } });
+    map.addLayer({ id: 'edge', type: 'line', source: 'way', layout: round, paint: { 'line-color': '#ffffff', 'line-width': 9 } });
+    map.addLayer({ id: 'way', type: 'line', source: 'way', layout: round, paint: { 'line-color': '#0b627c', 'line-width': 6 } });
+    map.addLayer({ id: 'along', type: 'symbol', source: 'way', layout: { 'symbol-placement': 'line', 'symbol-spacing': 110, 'icon-image': 'along', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+    const end = (p, name, cls) => {
+      const n = document.createElement('div');
+      n.className = 'end-mark ' + cls;
+      n.innerHTML = `<span>${name}</span>`;
+      n.setAttribute('role', 'img');
+      n.setAttribute('aria-label', name);
+      new maplibregl.Marker({ element: n }).setLngLat(p).addTo(map);
+    };
+    // One mark for both ends of a loop; the labels of two ends never lie on each other: the lower end has its label below
+    const a = at[0], b = at[at.length - 1], low = a[1] < b[1];
+    if (closed) { end(a, 'Старт і фініш', 'both'); return; }
+    end(a, 'Старт', low ? 'below' : '');
+    end(b, 'Фініш', 'finish' + (low ? '' : ' below'));
+  }
+  const bounds = (at) => { const x = at.map((p) => p[0]), y = at.map((p) => p[1]); return [[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]]; };
   // The map comes to these things
   function closer(map, things) {
     const x = things.map((c) => c.at[0]), y = things.map((c) => c.at[1]);
@@ -400,5 +470,5 @@ window.web = (() => {
   // Coordinates or an address in a map service, in a new tab
   const route = (place) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(place);
 
-  return { who, guest, coach, state, act, to, park, here, keep, login, when, short, full, brief, day, iso, month, TODAY, DAYS, many, plain, far, dist, allowed, catalog, world, groups, closer, toast, copy, app, win, tabs, route, retry: () => { location.href = here({ state: null }); } };
+  return { who, guest, coach, state, act, to, park, track, here, keep, login, when, short, full, brief, day, iso, month, TODAY, DAYS, many, plain, far, dist, allowed, catalog, album, pic, stick, stores: STORES.map(([, name, url]) => ({ name: 'Завантажити в ' + name, url })), world, line, bounds, groups, closer, toast, copy, app, win, tabs, route, retry: () => { location.href = here({ state: null }); } };
 })();
