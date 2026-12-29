@@ -6,11 +6,12 @@ window.apMap = (() => {
   const box = document.querySelector('[data-map]');
   const none = { run() {} };
   if (!box) return none;
-  const mode = box.dataset.map; // parks | park | route | here | run | club | track | edit | clubs
+  const mode = box.dataset.map; // parks | park | route | here | run | club | track | edit | clubs | places
   const root = document.documentElement;
   const LAKE = '#0b627c';
   const BOUNDS = [[26.08, 50.55], [26.42, 50.69]];
-  const CLUB = [26.2406, 50.6130]; // Гідропарк
+  const POINT = (box.dataset.at || '').split(',').map(Number); // data-at="26.24,50.613": another place for the mode club
+  const CLUB = POINT[1] ? POINT : [26.2406, 50.6130]; // Гідропарк
 
   const css = document.createElement('style');
   css.textContent = `
@@ -48,7 +49,7 @@ window.apMap = (() => {
   const RU_CRIMEA = ['Республика Крым', 'Севастополь'];
   const DROP = /^(natural_earth|landuse_(residential|hospital|school)|landcover_(ice|wetland)|aeroway|building-3d|poi_|highway-shield|road_shield|road_one_way|airport|label_city)|hatching$/;
   function ours(style) {
-    const drop = (id) => DROP.test(id) && !(mode === 'clubs' && /^label_city/.test(id)); // the map of the whole country needs its cities
+    const drop = (id) => DROP.test(id) && !(/^(clubs|places)$/.test(mode) && /^label_city/.test(id)); // the map of the whole country needs its cities
     const b3 = style.layers.find((l) => l.id === 'boundary_3');
     style.layers = style.layers.filter((l) => !drop(l.id));
     for (const l of style.layers) {
@@ -131,11 +132,12 @@ window.apMap = (() => {
   // Where the map of parks was left, so that the sheets open over the same place
   function camera() {
     const R = rivne;
-    if (mode === 'edit' || mode === 'clubs') return box.camera(); // the web editor of routes frames its own line, the web map of clubs the country
+    if (/^(edit|clubs|places)$/.test(mode)) return box.camera(); // the web editor of routes frames its own line, the web maps of clubs and parks the country
     const small = 'small' in box.dataset; // a map in a card, not behind a sheet
     if (mode === 'park') return { center: R.park().at, zoom: 13.4 };
     if (mode === 'route') return { bounds: around(R.loop), fitBoundsOptions: { padding: 34 } };
     if (mode === 'track') return { bounds: around(R.walked(+box.dataset.m)), fitBoundsOptions: { padding: 44, maxZoom: 17 } };
+    if (mode === 'club' && POINT[1]) return { center: CLUB, zoom: 14 };
     if (mode === 'club' && small) return { center: [26.2406, 50.6120], zoom: 12.6 };
     if (mode === 'club') return { center: [26.2435, 50.6072], zoom: 12.1 };
     if (mode === 'here') return { center: R.loop[0], zoom: 15.6 };
@@ -219,7 +221,7 @@ window.apMap = (() => {
       map.addLayer({ id: 'track', type: 'line', source: 'track', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': LAKE, 'line-width': 5 } });
       marker(el('map-dot'), way[way.length - 1]);
     }
-    if (mode === 'edit' || mode === 'clubs') box.dispatchEvent(new CustomEvent('map', { detail: map }));
+    if (/^(edit|clubs|places)$/.test(mode)) box.dispatchEvent(new CustomEvent('map', { detail: map }));
     if (mode === 'parks') {
       map.on('moveend', () => { const c = map.getCenter(); try { sessionStorage.setItem('ap-map', JSON.stringify({ center: [c.lng, c.lat], zoom: map.getZoom() })); } catch (e) {} });
     }

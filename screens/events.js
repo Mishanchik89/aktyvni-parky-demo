@@ -1,11 +1,11 @@
 /* Events the demo opens. Only what is known about each: the sample of «Липа» and four of the live
    app's calendar of 1 December 2026; no people but the owner of the demo.
    day, from, to and kind are for the web page, which writes the date itself;
-   at, oblast, raion and hromada, where the place is known, are for its calendar (OpenStreetMap). */
+   park is the place's id in rivne.js; at, oblast, raion and hromada, where the place is known, are for its calendar (OpenStreetMap). */
 window.apEvents = (() => {
   'use strict';
   const list = {
-    nordic: { title: 'Скандинавська ходьба', kind: 'Скандинавська ходьба', day: '2026-11-25', from: '08:00', to: '09:30', when: 'Сьогодні, середа 25 листопада, 08:00–09:30', place: 'Гідропарк, головний вхід', about: 'Коло навколо озера. Палиці видаємо на місці.', club: 'Клуб «Липа»', clubHref: 'FLOW-Club.dc.html', coach: 'Ірина Мельник', img: 'img/ap-group.jpg', pos: '50% 40%', taken: 18, seats: 25, map: true, at: [26.2406, 50.6130], oblast: 'Рівненська область', raion: 'Рівненський район', hromada: 'Рівненська міська громада', remind: 'Нагадаємо о 07:00.' },
+    nordic: { title: 'Скандинавська ходьба', kind: 'Скандинавська ходьба', day: '2026-11-25', from: '08:00', to: '09:30', when: 'Сьогодні, середа 25 листопада, 08:00–09:30', place: 'Гідропарк, головний вхід', park: 'hidropark', about: 'Коло навколо озера. Палиці видаємо на місці.', club: 'Клуб «Липа»', clubHref: 'FLOW-Club.dc.html', coach: 'Ірина Мельник', img: 'img/ap-group.jpg', pos: '50% 40%', taken: 18, seats: 25, map: true, at: [26.2406, 50.6130], oblast: 'Рівненська область', raion: 'Рівненський район', hromada: 'Рівненська міська громада', remind: 'Нагадаємо о 07:00.' },
     swim: { title: 'плавання', day: '2026-12-01', from: '11:00', to: '12:00', when: '01/12/26, 11:00–12:00', img: 'img/ap-group.jpg', pos: '50% 40%' },
     archery: { title: 'Адаптивна стрільба з лука', day: '2026-12-01', from: '11:00', to: '12:00', when: '01/12/26, 11:00–12:00', img: 'img/ap-trainer.jpg', pos: '50% 35%' },
     gym: { title: 'Оздоровча гімнастика, настільний теніс, новус, дартс', day: '2026-12-01', from: '12:00', to: '14:00', when: '01/12/26, 12:00–14:00', img: 'img/ap-listen.jpg', pos: '45% 35%' },

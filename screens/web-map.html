@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Мапа парків і маршрутів — Активні парки</title>
+<link rel="stylesheet" href="web.css">
+<style>
+/* What only the map has; the rest is in web.css */
+.board{position:relative;display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100vh - var(--head));min-height:480px}
+.panel{position:relative;z-index:6;display:flex;flex-direction:column;min-height:0;padding:16px 0 0;background:var(--bg);box-shadow:0.5px 0 0 var(--line)}
+.panel>*{flex:none}
+.ask{position:relative;margin:0 16px}
+.ask input{text-overflow:ellipsis}
+.hits{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:3;max-height:min(480px,calc(100vh - var(--head) - 100px));overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:22px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line),var(--float);font-size:15px;line-height:20px;letter-spacing:0}
+.hits h2{padding:8px 12px 4px;font-size:13px;line-height:18px;font-weight:600;letter-spacing:0.006em;color:var(--muted)}
+.hits [role=option]{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:14px;cursor:pointer;overflow-wrap:anywhere}
+.hits [role=option]:hover{background:var(--bg)}
+.hits [aria-selected=true]{background:var(--lake-soft)}
+.hits p{padding:8px 12px;color:var(--muted)}
+.hits p:first-child{color:var(--ink)}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 16px 0}
+.layers .chip{justify-content:center;min-height:40px;padding:0 8px;border-radius:20px;background:var(--surface);font-weight:600;letter-spacing:-0.004em;text-align:center}
+.layers .chip:hover{background:var(--lake-soft)}
+.layers .chip[aria-pressed=true]{background:var(--lake)}
+.layers .chip::after{inset:-2px 0}
+.no{animation:no 320ms ease}
+@keyframes no{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.under{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 16px}
+.under .btn{background:var(--surface)}
+.under .btn:hover{background:var(--lake-soft)}
+.panel>.found{flex:1;min-height:0;overflow-y:auto;padding:0 16px 24px}
+.spot{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:10px;font-size:15px;line-height:20px;letter-spacing:0;color:var(--muted);overflow-wrap:anywhere;transition:background-color 180ms ease}
+.spot+.spot{margin-top:8px}
+.spot img{width:96px;height:96px;border-radius:14px;object-fit:cover}
+.spot>div{align-self:center;display:grid;gap:2px}
+.spot h3{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.008em;color:var(--ink)}
+.spot h3 a{color:inherit;text-decoration:none}
+.spot h3 a::after{content:"";position:absolute;inset:0;border-radius:22px}
+.spot h3 a:focus-visible{outline:none}
+.spot h3 a:focus-visible::after{outline:2px solid var(--lake);outline-offset:-2px}
+.spot .far{color:var(--ink);font-weight:600}
+.spot .tag{justify-self:start;margin-top:4px}
+.spot.hot{background:var(--lake-soft)}
+.spot.hot .tag{background:var(--surface)}
+.spot.on{box-shadow:inset 0 0 0 2px var(--lake)}
+.world{position:relative;min-width:0;overflow:hidden;background:#e6e9e4;isolation:isolate}
+.world [data-map]{position:absolute!important;inset:0}
+.world .maplibregl-canvas-container{isolation:isolate} /* names of the places stay under the buttons */
+.world .map-credit{top:auto!important;left:auto;right:8px;bottom:6px}
+.world .none{position:absolute;inset:0;align-content:center}
+.over{position:absolute;left:76px;right:76px;top:16px;z-index:4;display:grid;justify-items:center;gap:12px;pointer-events:none}
+.over>*{pointer-events:auto}
+.over .btn,.ctl button{background:var(--surface);box-shadow:var(--float)}
+.over .btn:hover,.ctl button:hover{background:var(--lake-soft)}
+.say,.over .place{margin:0;padding:12px 16px;border-radius:22px;background:var(--surface);box-shadow:var(--float);font-size:15px;line-height:20px;letter-spacing:0;text-align:center}
+.over .place .btn{box-shadow:none;background:var(--lake-soft)}
+.ctl{position:absolute;right:16px;bottom:36px;z-index:4;display:grid;gap:8px;color:var(--lake)}
+.pin.route{border-radius:14px;background:#fff;color:var(--lake);border-color:var(--lake)}
+.pin.shut{background:#7d8b92}
+.pin.shut::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:#fff;box-shadow:0 0 0 1.5px #7d8b92;transform:rotate(-45deg)}
+.pin.on{background:var(--ink);color:#fff;border-color:#fff}
+.pin.hot,.pin:hover{z-index:2;box-shadow:0 0 0 4px rgba(11,98,124,0.35),0 4px 10px rgba(15,28,34,0.22)}
+.pin[data-name]::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 8px);padding:5px 12px;border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:var(--float);font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;transform:translateX(-50%);opacity:0;pointer-events:none}
+.pin.low::after{bottom:auto;top:calc(100% + 8px)}
+.pin.east::after{left:-3px;transform:none}
+.pin.west::after{left:auto;right:-3px;transform:none}
+.pin.hot::after,.pin:hover::after,.pin:focus-visible::after{opacity:1}
+/* The filter opens over the list in the same panel */
+@media (min-width:1024px){
+.ask .field{font-size:15px;letter-spacing:-0.01em}
+.panel>.filter{display:none}
+.panel.sift>.filter{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:12px;border-radius:0}
+.panel.sift>.under,.panel.sift>.found{display:none}
+.panel .filter-in{flex:1;min-height:0;overflow-y:auto}
+.panel .filter-foot{display:block;padding:12px 16px;border-top:0.5px solid var(--line)}
+.under .seg{display:none}
+}
+/* A narrow window: the map or the catalogue, the search is over both */
+@media (max-width:1023px){
+.board{display:block;height:calc(100svh - var(--head) - var(--strip,0px));min-height:400px}
+.panel{display:block;padding-top:12px;background:none;box-shadow:none}
+.ask,.layers,.under{margin-left:var(--side);margin-right:var(--side)}
+.layers{display:flex}
+.layers .chip{padding:0 16px}
+.under{flex-wrap:wrap;margin-bottom:0}
+.world{position:absolute;inset:0;height:calc(100svh - var(--head) - var(--strip,0px));min-height:400px}
+.on-map .panel{pointer-events:none}
+.on-map .panel>*>*,.on-map .panel>.filter{pointer-events:auto}
+.on-map .found,.on-map .under h2{display:none}
+.on-map .field,.on-map .layers .chip,.on-map .under .btn,.on-map .seg{box-shadow:var(--float)}
+.on-map .field:focus-within{box-shadow:inset 0 0 0 2px var(--lake),var(--float)}
+.on-map .seg{background:#dfe5e7}
+.on-map .over{top:176px;left:16px;right:72px}
+.on-list.board{height:auto}
+.on-list .world{visibility:hidden}
+.on-list .under h2{order:1;flex:1 1 100%}
+.on-list .found{padding:12px var(--side) 40px}
+.world .none{padding-top:180px}
+}
+@media (min-width:768px) and (max-width:1023px){.found{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.found>:not(.spot){grid-column:1/-1}.spot+.spot{margin-top:0}}
+@media (max-width:359px){.world .map-credit{left:8px}.world .map-credit span{white-space:normal;text-align:center}.ctl{bottom:44px}.layers .chip{flex:1 1 auto;padding:0 6px}.under .seg.fit button{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.no{animation:none;outline:2px solid var(--lake)}}
+</style>
+</head>
+<body data-section="map">
+<main id="dc-root"></main>
+<template id="dc-tpl"><h1 class="vh">Мапа</h1><div class="{{ boardCls }}">
+<section class="{{ panelCls }}" aria-label="Пошук, фільтр і список">
+<div class="ask"><span class="field"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-search"/></svg><input type="search" id="ask" role="combobox" aria-label="Місто, адреса, назва парку або координати" placeholder="Місто, адреса, назва парку або координати" value="{{ text }}" autocomplete="off" enterkeyhint="search" aria-autocomplete="list" aria-expanded="{{ open }}" aria-controls="hits" aria-activedescendant="{{ active }}" onInput="{{ type }}" onKeydown="{{ keys }}" onFocus="{{ focus }}" onBlur="{{ blur }}"><sc-if value="{{ text }}"><button type="button" class="round" aria-label="Очистити пошук" onClick="{{ clear }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></sc-if></span>
+<sc-if value="{{ open }}"><div class="hits" onPointerdown="{{ hold }}"><div id="hits" role="listbox" aria-label="Результати пошуку"><sc-for list="{{ hits }}" as="g"><div role="group" aria-label="{{ g.title }}"><sc-if value="{{ g.title }}"><h2 aria-hidden="true">{{ g.title }}</h2></sc-if><sc-for list="{{ g.rows }}" as="h"><div role="option" id="{{ h.id }}" aria-selected="{{ h.on }}" onClick="{{ h.pick }}">{{ h.name }}</div></sc-for></div></sc-for></div><div role="status"><sc-for list="{{ notes }}" as="n"><p>{{ n }}</p></sc-for></div></div></sc-if></div>
+<div class="layers" role="group" aria-label="Шари"><sc-for list="{{ layers }}" as="l"><button type="button" class="chip" aria-pressed="{{ l.on }}" onClick="{{ l.flip }}">{{ l.name }}</button></sc-for></div>
+<div class="under"><h2 class="h2" role="status">{{ heading }}</h2><div class="seg fit" role="group" aria-label="Вигляд"><button type="button" aria-pressed="{{ map }}" onClick="{{ toMap }}">Мапа</button><button type="button" aria-pressed="{{ list }}" onClick="{{ toList }}">Каталог</button></div><button type="button" class="btn fit press" id="sift" onClick="{{ sift }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-sliders"/></svg>{{ siftName }}</button></div>
+<i data-part="filter"></i>
+<div class="found">
+<sc-if value="{{ loading }}"><div role="status" aria-label="Завантаження"><div class="bone" style="height: 116px"></div><div class="bone" style="height: 116px; margin-top: 8px"></div><div class="bone" style="height: 116px; margin-top: 8px"></div></div></sc-if>
+<sc-if value="{{ error }}"><div class="card none" role="alert"><p class="read">Щось пішло не так. Спробуйте пізніше або напишіть у підтримку</p><button type="button" class="btn main press" onClick="{{ retry }}">Спробувати ще раз</button></div></sc-if>
+<sc-if value="{{ nothing }}"><div class="card none"><p class="read">Тут поки немає парків і маршрутів. Віддаліть мапу або змініть фільтр</p></div></sc-if>
+<sc-for list="{{ cards }}" as="c"><article class="{{ c.cls }}" data-card="{{ c.id }}" onMouseenter="{{ c.over }}" onMouseleave="{{ c.out }}" onFocusin="{{ c.over }}" onFocusout="{{ c.out }}"><img src="{{ c.img }}" alt="" style="object-position: {{ c.pos }}"><div><h3><a href="{{ c.href }}" onClick="{{ c.go }}">{{ c.name }}</a></h3><p>{{ c.what }}</p><sc-if value="{{ c.addr }}"><p>{{ c.addr }}</p></sc-if><sc-if value="{{ c.away }}"><p class="far">{{ c.away }}</p></sc-if><sc-if value="{{ c.shut }}"><span class="tag">Тимчасово закрита</span></sc-if></div></article></sc-for>
+<sc-if value="{{ more }}"><button type="button" class="btn soft press" style="margin-top: 16px" onClick="{{ showMore }}">Показати ще</button></sc-if>
+</div></section>
+<div class="world"><sc-if value="{{ noMap }}"><div class="none" role="alert"><p class="read">Мапа тимчасово недоступна. Спробуйте за кілька хвилин. Каталог працює</p></div></sc-if>
+<div data-map="places" data-own></div>
+<sc-if value="{{ yesMap }}"><div class="over"><sc-if value="{{ moved }}"><button type="button" class="btn fit press" onClick="{{ load }}">Шукати в цьому районі</button></sc-if><sc-if value="{{ nothing }}"><p class="say">Тут поки немає парків і маршрутів. Віддаліть мапу або змініть фільтр</p></sc-if><sc-if value="{{ error }}"><p class="say narrow">Щось пішло не так. Спробуйте пізніше або напишіть у підтримку</p></sc-if><i data-part="place"></i></div>
+<div class="ctl"><button type="button" class="round" aria-label="Наблизити" onClick="{{ zoomIn }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-plus"/></svg></button><button type="button" class="round" aria-label="Віддалити" onClick="{{ zoomOut }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-minus"/></svg></button><button type="button" class="round" aria-label="Моє місце" onClick="{{ toMe }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-navigation-arrow"/></svg></button></div></sc-if></div>
+</div></template>
+<script type="text/x-dc" id="dc-logic">
+const PAGE = 20, UKRAINE = [[22.1, 44.3], [40.3, 52.4]], KEYS = ['kind', 'light', 'access', 'open', 'coach', 'act', 'hard', 'len', 'flat', 'fav'];
+const KINDS = { act: 'Активності', ground: 'Майданчик', single: 'Одиночний об’єкт', park: 'Парк', other: 'Інше' };
+const ACCESS = { free: 'Безкоштовний', paid: 'За додаткову плату', mixed: 'Змішаний', other: 'Інше' };
+const ACTS = { walk: 'Ходьба', nordic: 'Скандинавська ходьба', run: 'Біг', bike: 'Велоспорт' };
+const HARD = { easy: 'Легкий', middle: 'Середній', hard: 'Складний' };
+const LENGTH = { short: 'До 3 км', middle: '3–10 км', long: 'Понад 10 км' };
+const wide = matchMedia('(min-width:1024px)');
+class Component extends DCLogic {
+  constructor() {
+    super();
+    this.cat = web.catalog(this, { keys: KEYS, sort: 'near', title: 'Фільтр', live: true });
+    // The place in the address, else the last one looked at, else the whole country
+    const at = (kit.param('at') || '').split(',').map(Number), last = kit.load('ap-web-map');
+    this.view = at.length === 2 && at.every(Number.isFinite) ? { center: at, zoom: +kit.param('z') || 14 } : last;
+    this.told = !!kit.param('at');
+    const only = kit.param('layers');
+    this.state = { on: { parks: only !== 'routes', routes: only !== 'parks' }, map: kit.param('view') !== 'list', size: PAGE, pick: kit.param('pick') || '', hot: '', text: '', query: '', row: -1, noMap: web.state === 'tiles' };
+  }
+  componentDidMount() {
+    web.app('L1Map');
+    this.fit();
+    if (!this.state.noMap) web.world(this, Object.assign({ maxBounds: undefined, minZoom: 2, locale: { 'Map.Title': 'Мапа парків і маршрутів', 'Marker.Title': 'Місце' } }, this.view || { bounds: UKRAINE, fitBoundsOptions: { padding: 24 } }), (map) => this.ready(map));
+    new ResizeObserver(() => this.fit()).observe(document.body);
+    wide.addEventListener('change', () => this.forceUpdate());
+    this.after();
+    const card = this.state.pick && document.querySelector(`[data-card="${CSS.escape(this.state.pick)}"]`);
+    if (card) this.show(card);
+  }
+  componentDidUpdate() { this.after(); }
+  // The strip above the header takes its part of a phone screen
+  fit() { const s = document.querySelector('.toapp'); document.documentElement.style.setProperty('--strip', (s ? s.offsetHeight : 0) + 'px'); }
+  after() {
+    this.cat.after();
+    if (!this.map) return;
+    this.draw();
+    if (this.cat.at && !this.me) {
+      const el = document.createElement('span');
+      el.className = 'map-me';
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', 'Ви тут');
+      this.me = new maplibregl.Marker({ element: el }).setLngLat(this.cat.at).addTo(this.map);
+      if (!this.told) this.home(0); // allowed before: the map opens at the person
+    }
+  }
+
+  // ── The map: map.js draws it, the places on it are links
+  ready(map) {
+    this.map = map;
+    map.addSource('walk', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: rivne.loop } } });
+    map.addLayer({ id: 'walk', type: 'line', source: 'walk', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0b627c', 'line-width': 4, 'line-dasharray': [0.4, 2] } });
+    // The person moved it: the list waits for the button. A search, a circle or «Моє місце»: it follows by itself
+    map.on('moveend', (e) => {
+      this.told = true;
+      this.keep();
+      if (e.originalEvent || e.person) { this.cat.asks = ''; this.key = ''; this.setState({ moved: true }); } else this.load();
+    });
+    this.load();
+  }
+  keep() {
+    const c = this.map.getCenter(), z = +this.map.getZoom().toFixed(2);
+    web.keep({ at: `${c.lng.toFixed(5)},${c.lat.toFixed(5)}`, z });
+    kit.save('ap-web-map', { center: [c.lng, c.lat], zoom: z });
+  }
+  // Places of the area on the screen
+  load() { this.area = this.map.getBounds().toArray(); this.key = ''; this.setState({ moved: false, size: PAGE }); }
+  // Before the map comes the area is counted from the place and the scale
+  seen() {
+    if (this.area) return this.area;
+    const box = document.querySelector('.world'), v = this.view;
+    if (!v || !box || this.state.noMap) return null;
+    const k = 360 / (512 * 2 ** v.zoom) / 2, x = box.clientWidth * k, y = box.clientHeight * k * Math.cos(v.center[1] * Math.PI / 180);
+    return [[v.center[0] - x, v.center[1] - y], [v.center[0] + x, v.center[1] + y]];
+  }
+  draw() {
+    const map = this.map, w = map.getContainer().clientWidth, list = this.found || [];
+    map.setLayoutProperty('walk', 'visibility', list.some((x) => x.route) ? 'visible' : 'none');
+    const groups = web.groups(map, list), key = groups.map((g) => g.list.map((x) => x.id + (x.shut ? '!' : '')).join() + (g.list[1] ? '' : [g.p.y < 70, g.p.x < 120, g.p.x > w - 120].join())).join('|') + '#' + this.state.pick;
+    if (key !== this.key) {
+      this.key = key;
+      const held = document.activeElement && document.activeElement.classList.contains('pin') ? document.activeElement.dataset.ids : '';
+      for (const m of this.pins || []) m.remove();
+      this.pins = groups.map(({ list, at, p }) => {
+        const x = list[0], many = list.length > 1, b = document.createElement(many ? 'button' : 'a');
+        b.className = ['pin', many ? 'many' : x.route ? 'route' : 'park', !many && x.shut && 'shut', !many && x.id === this.state.pick && 'on', p.y < 70 && 'low', p.x < 120 && 'east', p.x > w - 120 && 'west'].filter(Boolean).join(' ');
+        b.dataset.ids = list.map((y) => y.id).join(' ');
+        if (many) {
+          b.type = 'button';
+          b.textContent = list.length;
+          b.setAttribute('aria-label', `Поруч: ${list.length}`);
+          b.onclick = () => web.closer(map, list);
+        } else {
+          b.href = x.href;
+          b.dataset.name = x.name;
+          b.setAttribute('aria-label', (x.route ? 'Маршрут: ' : '') + x.name + (x.shut ? ', тимчасово закрита' : ''));
+          b.innerHTML = `<svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-${x.route ? 'path' : 'tree'}"/></svg>`;
+          b.onclick = x.go;
+          b.onmouseenter = b.onfocus = () => { this.setState({ hot: x.id }); const c = document.querySelector(`[data-card="${x.id}"]`); if (c) this.show(c); };
+          b.onmouseleave = b.onblur = () => this.setState({ hot: '' });
+        }
+        return new maplibregl.Marker({ element: b }).setLngLat(at).addTo(map);
+      });
+      if (held) { const b = [...document.querySelectorAll('.pin')].find((y) => y.dataset.ids === held); if (b) b.focus({ preventScroll: true }); }
+    }
+    for (const b of document.querySelectorAll('.pin')) b.classList.toggle('hot', !!this.state.hot && b.dataset.ids.split(' ').includes(this.state.hot));
+  }
+  // The list moves to the card, the page does not
+  show(card) {
+    const box = card.parentNode, a = box.getBoundingClientRect(), b = card.getBoundingClientRect();
+    if (b.top < a.top) box.scrollTop += b.top - a.top - 8; else if (b.bottom > a.bottom) box.scrollTop += b.bottom - a.bottom + 8;
+  }
+  // About two kilometres across the map
+  home(ms) {
+    const at = this.cat.at, w = this.map.getContainer().clientWidth;
+    this.told = true;
+    this.map.flyTo({ center: at, zoom: Math.log2(78271.5 * Math.cos(at[1] * Math.PI / 180) * w / 2000), duration: kit.calm() ? 0 : ms });
+  }
+  toMe() { this.cat.locate(() => this.home(1200), 'list', () => web.toast('Не вдалося визначити ваше місце. Увімкніть геолокацію або знайдіть місто в пошуку')); }
+
+  // ── Parks and routes
+  all() {
+    if (web.state && web.state !== 'closed' && web.state !== 'tiles') return [];
+    const F = rivne.facts, W = rivne.walk, km = rivne.length / 1000, coached = Object.values(apEvents.list).filter((e) => e.park && e.coach).map((e) => e.park);
+    const go = (id) => () => { web.keep({ pick: id }); this.key = ''; this.setState({ pick: id }); };
+    return rivne.parks.map((p) => {
+      const shut = web.state === 'closed' && p.id === 'shevchenka';
+      return { id: p.id, name: p.name, at: p.at, what: F.type, addr: F.city, img: `img/ap-${rivne.pics[p.id][0]}.jpg`, pos: rivne.pics[p.id][1], href: web.park(p.id, shut ? 'state=closed' : ''), go: go(p.id), shut, coach: coached.includes(p.id) };
+    }).concat({ id: W.id, route: true, name: W.name, at: rivne.loop[0], what: `${W.act} · ${web.dist(km)} · ${W.level}`, km, img: 'img/ap-trainer.jpg', pos: '50% 30%', href: '#', go: go(W.id) });
+  }
+  fits(x) {
+    const f = this.cat.f, F = rivne.facts, W = rivne.walk, some = (k, names, value) => !f[k].length || f[k].some((v) => [].concat(value).includes(names[v]));
+    if (!x.route) return this.state.on.parks && some('kind', KINDS, F.type) && some('access', ACCESS, F.access) && (!f.light.length || F.light === 'Є') && (!f.open.length || !x.shut) && (!f.coach.length || x.coach);
+    const len = x.km <= 3 ? 'short' : x.km <= 10 ? 'middle' : 'long';
+    return this.state.on.routes && some('act', ACTS, W.acts) && some('hard', HARD, W.level) && (!f.len.length || f.len.includes(len)) && !f.flat.length && (!f.fav.length || web.guest || !!kit.load('ap-route'));
+  }
+
+  // ── Search: places and addresses move the map, a park opens its page
+  look() {
+    const q = this.state.query, has = (n) => web.plain(n).includes(web.plain(q)), at = this.cat.at || this.middle(), groups = [];
+    if (q.length < 3) return groups;
+    const add = (title, rows) => { if (rows.length) groups.push({ title, rows: rows.slice(0, 5) }); };
+    const near = (route) => this.all().filter((x) => !!x.route === route && has(x.name)).sort((a, b) => web.far(at, a.at) - web.far(at, b.at));
+    const c = q.match(/^(-?\d{1,2}(?:\.\d+)?)(?:\s*,\s*|\s+)(-?\d{1,3}(?:\.\d+)?)$/);
+    if (c && Math.abs(c[1]) <= 85 && Math.abs(c[2]) <= 180) add('', [{ name: `Перейти до точки ${c[1]}, ${c[2]}`, pick: () => this.move([+c[2], +c[1]], 16, true) }]);
+    const [town, ...rest] = rivne.places, short = (n) => n.replace(/(, \d{5})?, Україна$/, '');
+    add('Населені пункти', [town].filter((p) => has(p.name)).map((p) => ({ name: short(p.name), pick: () => this.move(p.at, wide.matches ? 12.4 : 11.6) })));
+    add('Адреси', rest.filter((p) => has(p.name) && !rivne.parks.some((x) => p.name.startsWith(x.name))).map((p) => ({ name: short(p.name), pick: () => this.move(p.at, 16, true) })));
+    add('Парки', near(false).map((x) => ({ name: x.name, pick: () => { x.go(); location.href = x.href; } })));
+    add('Маршрути', near(true).map((x) => ({ name: x.name, pick: () => { x.go(); this.move(x.at, 15); } }))); // the page of a route is not drawn yet
+    return groups;
+  }
+  middle() { if (this.map) { const c = this.map.getCenter(); return [c.lng, c.lat]; } return this.view ? this.view.center : rivne.places[0].at; }
+  move(at, zoom, dot) {
+    this.setState({ open: false, map: true });
+    web.keep({ view: null });
+    if (this.dot) { this.dot.remove(); this.dot = null; }
+    if (!this.map) return;
+    if (dot) { const el = document.createElement('span'); el.className = 'map-dot'; this.dot = new maplibregl.Marker({ element: el }).setLngLat(at).addTo(this.map); }
+    this.map.flyTo({ center: at, zoom, duration: kit.calm() ? 0 : 1200 });
+  }
+  type(e) {
+    clearTimeout(this.timer);
+    this.setState({ text: e.target.value, row: -1 });
+    this.timer = setTimeout(() => this.setState({ query: this.state.text.trim(), open: this.state.text.trim().length > 0 }), 300);
+  }
+  keys(e, rows) {
+    const n = rows.length, row = this.state.row;
+    if (e.key === 'Escape' && this.state.open) { e.preventDefault(); this.setState({ open: false, row: -1 }); return; }
+    if (e.key === 'Enter') { if (this.state.open && rows[Math.max(row, 0)]) rows[Math.max(row, 0)].pick(); return; }
+    if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || !n) return;
+    e.preventDefault();
+    const next = !this.state.open ? 0 : e.key === 'ArrowDown' ? (row + 1) % n : (row <= 0 ? n : row) - 1;
+    this.setState({ open: true, row: next });
+    setTimeout(() => { const el = document.getElementById('hit-' + next); if (el) el.scrollIntoView({ block: 'nearest' }); });
+  }
+
+  layer(id, e) {
+    const on = Object.assign({}, this.state.on, { [id]: !this.state.on[id] }), b = e.currentTarget;
+    if (!on.parks && !on.routes) { b.classList.remove('no'); b.getBoundingClientRect(); b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 400); return; }
+    web.keep({ layers: on.parks && on.routes ? null : on.parks ? 'parks' : 'routes' });
+    this.setState({ on });
+  }
+  renderVals() {
+    const s = this.state, cat = this.cat, ready = !web.state || ['empty', 'closed', 'tiles'].includes(web.state), at = cat.at || this.middle(), area = this.seen();
+    const inside = (x) => !area || (x.at[0] >= area[0][0] && x.at[0] <= area[1][0] && x.at[1] >= area[0][1] && x.at[1] <= area[1][1]);
+    const list = this.found = this.all().filter((x) => inside(x) && this.fits(x)).map((x) => Object.assign(x, { m: web.far(at, x.at) })).sort((a, b) => a.m - b.m);
+    const hits = this.look(), rows = hits.flatMap((g) => g.rows), short = s.query.length < 3;
+    rows.forEach((h, i) => { h.id = 'hit-' + i; h.on = i === s.row; });
+    const n = cat.count(cat.f), groups = [], head = (name, list) => { list[0].head = name; groups.push(...list); };
+    if (s.on.parks) head('Активні парки', [cat.chips('kind', 'Тип', KINDS), cat.flag('light', 'Лише з освітленням'), cat.chips('access', 'Доступ', ACCESS), cat.flag('open', 'Приховати тимчасово закриті'), cat.flag('coach', 'Лише з тренерами')]);
+    if (s.on.routes) head('Активні маршрути', [cat.chips('act', 'Активність', ACTS, 'Всі'), cat.chips('hard', 'Важкість', HARD, 'Всі'), cat.chips('len', 'Довжина', LENGTH), cat.flag('flat', 'Лише безбар’єрні')].concat(web.guest ? [] : cat.flag('fav', 'Лише обрані')));
+    const view = (map) => () => { web.keep({ view: map ? null : 'list' }); this.setState({ map }); };
+    const zoom = (by) => (e) => { if (this.map) this.map.easeTo({ zoom: Math.round(this.map.getZoom() + by), duration: kit.calm() ? 0 : 300 }, { person: true }); };
+    return {
+      boardCls: 'board ' + (s.map ? 'on-map' : 'on-list'), panelCls: 'panel' + (s.sift ? ' sift' : ''), map: s.map, list: !s.map, toMap: view(true), toList: view(false),
+      text: s.text, open: !!s.open, active: s.open && s.row >= 0 ? 'hit-' + s.row : null, hits, notes: short ? ['Введіть щонайменше 3 символи'] : rows.length ? [] : ['Нічого не знайдено. Перевірте назву або посуньте мапу', 'Адреси шукаємо лише в Україні. За кордоном знайдіть місце на мапі'],
+      type: (e) => this.type(e), keys: (e) => this.keys(e, rows), focus: () => { if (s.query) this.setState({ open: true }); }, blur: () => this.setState({ open: false, row: -1 }), hold: (e) => e.preventDefault(),
+      clear: () => { clearTimeout(this.timer); if (this.dot) { this.dot.remove(); this.dot = null; } this.setState({ text: '', query: '', open: false, row: -1 }); document.getElementById('ask').focus(); },
+      layers: [['parks', 'Активні парки'], ['routes', 'Активні маршрути']].map(([id, name]) => ({ name, on: s.on[id], flip: (e) => this.layer(id, e) })),
+      cat: Object.assign(cat.view(groups), {
+        show: wide.matches ? 'Готово' : `Показати (${list.length})`, allow: () => this.toMe(),
+        apply: () => { if (wide.matches) { this.setState({ sift: false }); setTimeout(() => document.getElementById('sift').focus()); } else cat.view([]).drop(); },
+      }),
+      siftName: 'Фільтр' + (n ? ` · ${n}` : ''), sift: () => { if (wide.matches) { this.setState({ sift: true }); setTimeout(() => document.querySelector('.filter .chip').focus()); } else cat.view([]).open(); },
+      heading: ready ? `Знайдено: ${list.length}` : '', loading: web.state === 'loading', error: web.state === 'error', retry: web.retry, nothing: ready && !list.length,
+      cards: list.slice(0, s.size).map((x) => ({
+        id: x.id, name: x.name, what: x.what, addr: x.addr, img: x.img, pos: x.pos, href: x.href, go: x.go, shut: x.shut, away: cat.at ? web.dist(x.m) + (x.route ? ' до старту' : ' від вас') : '',
+        cls: 'card spot' + (x.id === s.hot ? ' hot' : '') + (x.id === s.pick ? ' on' : ''), over: () => this.setState({ hot: x.id }), out: () => this.setState({ hot: '' }),
+      })),
+      more: list.length > s.size, showMore: () => this.setState({ size: s.size + PAGE }),
+      noMap: !!s.noMap, yesMap: !s.noMap, moved: !!s.moved && ready, load: () => { this.load(); this.keep(); }, zoomIn: zoom(1), zoomOut: zoom(-1), toMe: () => this.toMe(),
+    };
+  }
+}
+</script>
+<script src="rivne.js"></script>
+<script src="events.js"></script>
+<script src="kit.js"></script>
+<script src="web.js"></script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

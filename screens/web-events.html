@@ -63,7 +63,7 @@ class Component extends DCLogic {
     super();
     this.day = kit.param('day') || '';
     this.cat = web.catalog(this, {
-      keys: ['date', 'from', 'to', 'near', 'cat', 'form', 'by', 'free', 'oblast', 'raion', 'hromada'], sort: 'time',
+      keys: ['date', 'from', 'to', 'near', 'place', 'cat', 'form', 'by', 'free', 'oblast', 'raion', 'hromada'], sort: 'time',
       ask: 'Пошук заходів', title: 'Фільтр заходів', button: 'Фільтр',
       // A day of the calendar and «Дата» answer the same question: the last one chosen stays
       changed: () => { if (this.cat.f.date.length) this.day = ''; if (this.cat.f.date[0] !== 'period') this.cat.f.from = this.cat.f.to = []; web.keep({ day: this.day || null }); },
@@ -98,7 +98,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, cat = this.cat, f = cat.f, day = this.day, all = this.all(), span = this.span();
     const found = all.filter((e) => cat.has(e.title) || cat.has(e.about)).filter((e) => cat.fits(e) && (!span || (e.day >= span[0] && e.day <= span[1]))
-      && (!f.near[0] || (e.km != null && e.km <= +f.near[0])) && (!f.cat.length || f.cat.includes(e.kind))
+      && (!f.near[0] || (e.km != null && e.km <= +f.near[0])) && (!f.place.length || f.place.includes(e.park)) && (!f.cat.length || f.cat.includes(e.kind))
       && (!f.form.length || f.form.includes(e.route ? 'route' : 'plain')) && (!f.by.length || (f.by.includes('clubs') && !!e.club))
       && (!f.free.length || !e.seats || e.n < e.seats));
     // The list starts from now; what is over is shown for a day or a period that was asked for
@@ -127,6 +127,7 @@ class Component extends DCLogic {
     if (cur.date[0] === 'period') for (const k of ['from', 'to']) date[k] = { v: cur[k][0] || '', set: (e) => cat.set(k, e.target.value ? [e.target.value] : []) };
     return {
       cat: cat.view([
+        ...(cur.place.length ? [cat.one('place', 'Місце проведення', { [cur.place[0]]: (rivne.parks.find((p) => p.id === cur.place[0]) || {}).name || cur.place[0] })] : []),
         date, cat.near('Відстань', { 1: 'До 1 км', 3: 'До 3 км', 10: 'До 10 км' }), cat.many('cat', 'Категорія', names(apClubs.ACTS), 'Пошук категорії'),
         cat.many('form', 'Вид', { plain: 'Звичайний', route: 'З маршрутом' }), cat.many('by', 'Хто проводить', { agency: 'Агенція масового спорту', clubs: 'Клуби' }),
         cat.flag('free', 'Лише з вільними місцями'), cat.region(Object.values(apEvents.list), apClubs.OBLASTS),
@@ -141,6 +142,7 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script src="rivne.js"></script>
 <script src="events.js"></script>
 <script src="clubs.js"></script>
 <script src="kit.js"></script>

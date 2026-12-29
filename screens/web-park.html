@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Парк — Активні парки</title>
+<link rel="stylesheet" href="web.css">
+<style>
+/* What only the page of a park has; the rest is in web.css */
+.cover{height:420px}
+.cover .see{position:absolute;inset:0;width:100%;cursor:zoom-in}
+.cover .see img{width:100%;height:100%;object-fit:cover}
+.cover .see:focus-visible{outline-offset:-6px;outline-color:#fff}
+.cover .shade,.cover .foot{pointer-events:none}
+.strip{display:flex;gap:12px;margin-top:12px}
+.strip button{width:120px;height:80px;border-radius:16px;overflow:hidden;cursor:zoom-in}
+.strip img{width:100%;height:100%;object-fit:cover}
+.blocks{display:grid;gap:24px}
+.blocks h2{margin-bottom:10px}
+.blocks .act{display:flex;width:fit-content}
+.act2{display:grid;grid-template-columns:1fr;gap:8px}
+.mini>a{position:absolute;inset:0;z-index:1;border-radius:16px}
+.mini>a:focus-visible{outline-offset:-4px}
+.mini .map-drawn{display:grid;place-items:center;color:var(--lake)}
+.kv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:8px 0;border-top:0.5px solid var(--line);font-size:15px;line-height:20px;letter-spacing:0;overflow-wrap:anywhere}
+.kv dt{color:var(--muted)}
+.kv.all{grid-template-columns:minmax(0,1fr) auto;border-bottom:0}
+.kv .pop{margin:-12px 0}
+.kv .pop>button{min-height:44px;padding:12px 0;color:var(--lake);font-weight:600;letter-spacing:-0.004em;text-align:left}
+.kv .pop>button:hover{text-decoration:underline;text-underline-offset:3px}
+.week li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:15px;line-height:20px;letter-spacing:0;color:var(--muted);font-variant-numeric:tabular-nums}
+.week .now{color:var(--ink);font-weight:600}
+.near .t::after{content:"";position:absolute;inset:0}
+.near:hover .t{text-decoration:underline;text-underline-offset:3px}
+.near .t:focus-visible{outline:none}
+.near .t:focus-visible::after{outline:2px solid var(--lake);outline-offset:-2px;border-radius:22px}
+.count-of{margin-left:auto}
+/* A photo on the whole screen */
+.show{width:100%;height:100%;max-width:none;max-height:none;background:#0b1418;color:#fff}
+.show[open]{animation:win 320ms var(--ease)}
+.show img{position:absolute;left:0;right:0;top:72px;bottom:72px;width:100%;height:calc(100% - 144px);object-fit:contain}
+.show .round{position:absolute;z-index:1;background:rgba(255,255,255,0.16)}
+.show .round:hover{background:rgba(255,255,255,0.28)}
+.show :focus-visible{outline-color:#fff}
+.show .x{right:16px;top:14px}
+.show .prev,.show .next{top:calc(50% - 22px)}
+.show .prev{left:16px}
+.show .next{right:16px}
+.show p{position:absolute;left:0;right:0;top:26px;text-align:center;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}
+@media (max-width:1023px){.cover{height:340px}.cols>aside{top:auto!important}}
+@media (max-width:767px){.cover{height:260px}.strip{gap:8px}.strip button{flex:1;min-width:0;height:72px}.show .prev,.show .next{top:auto;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.show[open]{animation:none}}
+</style>
+</head>
+<body data-section="map">
+<main id="dc-root"></main>
+<template id="dc-tpl">
+<sc-if value="{{ loading }}"><div class="wrap" role="status" aria-label="Завантаження"><div class="cover" style="background: rgba(15,28,34,0.07)"></div><div class="cols"><aside><div class="bone" style="height: 420px"></div></aside><section><div class="bone line" style="margin-top: 28px"></div><div class="bone line" style="margin-top: 12px; width: 90%"></div><div class="bone line" style="margin-top: 12px; width: 60%"></div><div class="bone" style="height: 180px; margin-top: 28px"></div></section></div></div></sc-if>
+<sc-if value="{{ error }}"><div class="wrap"><div class="wrong" role="alert"><p class="read">Щось пішло не так. Спробуйте пізніше або напишіть у підтримку</p><button type="button" class="btn main press" onClick="{{ retry }}">Спробувати ще раз</button></div></div></sc-if>
+<sc-if value="{{ lost }}"><div class="wrap"><div class="wrong"><h1 class="h2">{{ lost }}</h1><a href="{{ back }}" class="btn main press">{{ backName }}</a></div></div></sc-if>
+<sc-if value="{{ ready }}"><div class="wrap">
+<div class="cover"><button type="button" class="see" aria-label="Відкрити фото на весь екран" onClick="{{ see }}"><img src="{{ cover.img }}" alt="" style="object-position: {{ cover.pos }}"></button><span class="shade" aria-hidden="true"></span><div class="foot"><p class="tags"><sc-for list="{{ tags }}" as="t"><span class="tag">{{ t }}</span></sc-for></p><h1>{{ p.name }}</h1></div></div>
+<div class="strip" role="group" aria-label="Галерея"><sc-for list="{{ photos }}" as="f"><button type="button" aria-label="{{ f.name }}" onClick="{{ f.see }}"><img src="{{ f.img }}" alt=""></button></sc-for></div>
+<div class="cols">
+<aside ref="{{ aside }}"><div class="card">
+  <div class="pad act2">
+    <a href="{{ way }}" target="_blank" rel="noopener" class="btn main press"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-navigation-arrow"/></svg>Прокласти шлях</a>
+    <button type="button" class="btn soft press" onClick="{{ copy }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-export"/></svg>Поділитися</button>
+    <sc-if value="{{ mine }}"><a href="#" class="btn soft press">Редагувати</a></sc-if>
+    <sc-if value="{{ mayAsk }}"><button type="button" class="btn soft press" id="ask" onClick="{{ ask }}">Подати заявку на закріплення</button></sc-if>
+    <sc-if value="{{ sent }}"><button type="button" class="btn" disabled>Заявку надіслано</button><div class="pair"><button type="button" class="act" onClick="{{ askRecall }}">Відкликати заявку</button></div></sc-if>
+  </div>
+  <div style="padding: 0 20px 16px"><div class="mini"><div class="map-drawn"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-map-pin"/></svg></div><div data-map="club" data-at="{{ p.at }}" data-own data-still data-small></div><a href="{{ onMap }}" aria-label="Показати на мапі"></a></div><sc-if value="{{ away }}"><p class="sub" style="margin-top: 8px">{{ away }}</p></sc-if></div>
+  <div style="padding: 0 20px 16px"><h2 class="h2" style="margin-bottom: 8px">Інформаційний блок</h2>
+    <dl><div class="kv"><dt>Адреса</dt><dd>{{ facts.addr }}</dd></div>
+    <div class="kv"><dt>Координати</dt><dd class="pop"><button type="button" data-pop aria-expanded="false">{{ at }}</button><div class="menu" hidden><button type="button" onClick="{{ copyAt }}">Скопіювати координати</button><a href="{{ other }}" target="_blank" rel="noopener">Відкрити на іншій мапі</a></div></dd></div>
+    <sc-for list="{{ info }}" as="r"><div class="kv"><dt>{{ r.name }}</dt><dd>{{ r.v }}</dd></div></sc-for>
+    <div class="kv all"><dt>Режим роботи</dt><dd><span class="{{ hours.cls }}">{{ hours.now }}</span></dd></div></dl>
+    <ul class="week"><sc-for list="{{ hours.week }}" as="d"><li class="{{ d.cls }}"><span>{{ d.name }}</span><span>{{ d.time }}</span></li></sc-for></ul></div>
+</div></aside>
+<section class="blocks">
+<div><a href="#" class="btn soft fit press" style="display: inline-flex"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-play-fill"/></svg>Відео для тренувань</a></div>
+<div><h2 class="h2">Тренери</h2><div class="card"><sc-if value="{{ mine }}"><div class="row"><img class="dot" src="img/ap-avatar.jpg" alt="" width="34" height="34"><span><a href="#" class="t">Миша Онищук</a></span><button type="button" class="act red" onClick="{{ askOff }}">Відкріпитися</button></div></sc-if>
+<sc-for list="{{ coaches }}" as="c"><div class="row"><span class="dot" aria-hidden="true">{{ c.letter }}</span><span><a href="#" class="t">{{ c.name }}</a><small><a href="{{ c.href }}">{{ c.club }}</a></small></span></div></sc-for>
+<sc-if value="{{ nobody }}"><div class="row"><span class="dot" aria-hidden="true">А</span><span class="t">Агенція масового спорту</span></div></sc-if></div><sc-if value="{{ nobody }}"><p class="sub" style="margin-top: 10px">У цьому парку поки немає закріплених тренерів</p></sc-if></div>
+<div><h2 class="h2">Найближчі заходи</h2><sc-if value="{{ events.length }}"><div class="card"><sc-for list="{{ events }}" as="e"><div class="row near"><span class="dot"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-calendar-blank"/></svg></span><span><a href="{{ e.href }}" class="t">{{ e.title }}</a><small>{{ e.when }}</small><small>{{ e.club }}</small></span></div></sc-for></div><p style="margin-top: 12px"><a href="{{ allEvents }}" class="btn soft fit press" style="display: inline-flex">Усі заходи тут</a></p></sc-if>
+<sc-if value="{{ noEvents }}"><p class="sub">Найближчим часом заходів тут не заплановано</p></sc-if></div>
+<div><button type="button" class="act" onClick="{{ how }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-info"/></svg>Щось пошкоджено? Як повідомити</button><button type="button" class="act" onClick="{{ wrong }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-warning-circle"/></svg>Помилка в даних локації</button></div>
+</section></div></div>
+<dialog class="show" aria-label="Галерея"><sc-if value="{{ shot }}"><p role="status">{{ shot.n }}</p><img src="{{ shot.img }}" alt=""><button type="button" class="round prev" aria-label="Попереднє фото" onClick="{{ shot.prev }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-left"/></svg></button><button type="button" class="round next" aria-label="Наступне фото" onClick="{{ shot.next }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-caret-right"/></svg></button><button type="button" class="round x" aria-label="Закрити" onClick="{{ shot.close }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></sc-if></dialog>
+<dialog class="win" aria-labelledby="win-t"><div><sc-if value="{{ is.login }}"><h2 id="win-t" tabindex="-1">Щоб продовжити, увійдіть або зареєструйтеся</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ login }}">Увійти</button><a href="#" class="btn soft press">Зареєструватися</a><button type="button" class="btn press" onClick="{{ close }}">Скасувати</button></div></sc-if>
+<sc-if value="{{ is.how }}"><h2 id="win-t" tabindex="-1">Щось пошкоджено? Як повідомити</h2><div class="read" style="display: grid; gap: 12px; margin-top: 12px; font-size: 15px; line-height: 22px"><p>Обладнання цього парку не на балансі Агенції масового спорту. Про пошкодження повідомте відповідальну особу вашої громади</p><p>Агенція не ремонтує обладнання й не приймає повідомлень про пошкодження</p><p>Як знайти контакт: сайт вашої громади, центр надання адміністративних послуг (ЦНАП) або гаряча лінія громади</p><p>Що вказати в повідомленні: назву й адресу парку, що саме пошкоджено, фото</p></div>
+  <div class="btns"><button type="button" class="btn soft press" onClick="{{ copyName }}">Скопіювати назву й адресу парку</button><button type="button" class="btn main press" onClick="{{ close }}">Зрозуміло</button></div></sc-if>
+<sc-if value="{{ is.wrong }}"><h2 id="win-t" tabindex="-1">Помилка в даних локації «{{ p.name }}»</h2>
+  <div role="radiogroup" aria-labelledby="l-why" style="margin-top: 16px"><span class="cap" id="l-why">Що не так?</span><sc-for list="{{ whys }}" as="w"><button type="button" class="check yes" style="margin-top: 0" role="radio" aria-checked="{{ w.on }}" onClick="{{ w.pick }}"><span class="tick"><svg class="k-i" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true"><use href="#k-check"/></svg></span><span>{{ w.name }}</span></button></sc-for></div>
+  <sc-if value="{{ whyErr }}"><p class="note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ whyErr }}</p></sc-if>
+  <div class="lab" style="margin-top: 12px"><span class="cap" id="l-w">Коментар</span><button type="button" class="{{ note.cls }}" aria-labelledby="l-w v-w" onClick="{{ note.tap }}"><span class="k-v" id="v-w">{{ note.text }}</span></button><p class="note"><span class="count-of">{{ note.count }}</span></p><sc-if value="{{ noteErr }}"><p class="note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>{{ noteErr }}</p></sc-if></div>
+  <button type="button" class="act" onClick="{{ how }}">Обладнання пошкоджено? Як повідомити</button><br><a href="#" class="act">Написати в підтримку</a>
+  <sc-if value="{{ told }}"><p class="note err" role="alert"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-warning-circle"/></svg>Ви вже повідомили про цю локацію. Тренери перевіряють інформацію</p></sc-if>
+  <div class="btns" style="margin-top: 12px"><button type="button" class="btn main press" onClick="{{ send }}">Надіслати</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<sc-if value="{{ is.ask }}"><h2 id="win-t" tabindex="-1">Заявка на закріплення за локацією «{{ p.name }}»</h2><p class="sub">Менеджер перевірить заявку. Після схвалення ви з’явитеся в картці локації й зможете редагувати її дані</p>
+  <div class="lab"><span class="cap" id="l-a">Коментар для менеджера</span><button type="button" class="{{ why.cls }}" aria-labelledby="l-a v-a" onClick="{{ why.tap }}"><span class="k-v" id="v-a">{{ why.text }}</span></button><p class="note"><span class="count-of">{{ why.count }}</span></p></div>
+  <div class="btns"><button type="button" class="btn main press" onClick="{{ sendAsk }}">Надіслати заявку</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<sc-if value="{{ is.recall }}"><h2 id="win-t" tabindex="-1">Відкликати заявку на закріплення за локацією «{{ p.name }}»?</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ recall }}">Відкликати заявку</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<sc-if value="{{ is.off }}"><h2 id="win-t" tabindex="-1">Відкріпитися від локації «{{ p.name }}»?</h2><p class="sub">Ви більше не зможете її редагувати</p><sc-if value="{{ nobody2 }}"><p class="sub" style="margin-top: 8px">Ви останній тренер цієї локації. Після відкріплення вона перейде службовому обліковому запису «Агенція масового спорту»</p></sc-if><div class="btns"><button type="button" class="btn stop press" onClick="{{ takeOff }}">Відкріпитися</button><button type="button" class="btn press" onClick="{{ close }}">Назад</button></div></sc-if>
+<button type="button" class="round x" aria-label="Закрити" onClick="{{ close }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></div></dialog>
+</sc-if>
+</template>
+<script type="text/x-dc" id="dc-logic">
+const NOW = kit.param('now') || apEvents.now, ID = kit.param('park') || 'hidropark', PARK = rivne.parks.find((p) => p.id === ID); // ?now=19:30 — another time of the same day
+const WHYS = ['Локації вже немає', 'Мітка не на тому місці', 'Неправильний режим роботи', 'Неправильні фото, тренажери чи опис', 'Інше'];
+const has = (key) => (kit.load(key) || []).includes(ID), put = (key, on) => kit.save(key, (kit.load(key) || []).filter((x) => x !== ID).concat(on ? ID : []));
+class Component extends DCLogic {
+  constructor() {
+    super();
+    this.state = { mine: web.who === 'owner', shot: -1 };
+    // The card is higher than the window: it goes up until its end is seen, then stays
+    this.aside = (el) => {
+      if (this.size) this.size.disconnect();
+      if (!el) return;
+      const fit = () => { el.style.top = Math.min(88, innerHeight - el.offsetHeight - 16) + 'px'; };
+      this.size = new ResizeObserver(fit);
+      this.size.observe(el);
+      this.size.observe(document.documentElement);
+      addEventListener('resize', fit);
+    };
+  }
+  componentDidMount() {
+    web.win(this);
+    web.app('L3Park');
+    if (!PARK) return;
+    // The distance is shown only to a person who allowed the place before: this page does not ask
+    web.allowed(() => navigator.geolocation.getCurrentPosition((p) => this.setState({ km: web.far([p.coords.longitude, p.coords.latitude], PARK.at) }), () => {}, { timeout: 10000, maximumAge: 6e5 }), () => {});
+    if (web.act === 'wrong' && !web.guest) this.setState({ win: 'wrong' });
+  }
+  componentDidUpdate() {
+    web.win(this);
+    const el = document.querySelector('.show');
+    if (!el) return;
+    if (!el.__show) {
+      el.__show = true;
+      el.addEventListener('close', () => this.setState({ shot: -1 }));
+      el.addEventListener('keydown', (e) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (by) { e.preventDefault(); this.turn(by); } });
+      let x = null;
+      el.addEventListener('touchstart', (e) => { x = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+      el.addEventListener('touchend', (e) => { const by = x == null ? 0 : x - e.changedTouches[0].clientX; if (Math.abs(by) > 40) this.turn(by > 0 ? 1 : -1); });
+    }
+    if (this.state.shot >= 0 && !el.open) el.showModal();
+  }
+  turn(by) { this.setState({ shot: (this.state.shot + by + 3) % 3 }); }
+  // The whole week from Monday; today with «Відкрито зараз» or «Зачинено зараз»
+  hours(shut) {
+    const week = rivne.facts.week, now = web.day(web.TODAY).getDay(), today = week[now], open = !shut && !!today && NOW >= today[0] && NOW < today[1];
+    return { now: open ? 'Відкрито зараз' : 'Зачинено зараз', cls: 'tag' + (open ? '' : ' grey'), week: [1, 2, 3, 4, 5, 6, 0].map((d) => ({ name: web.DAYS[d], time: week[d] ? week[d].join('\u2060–\u2060') : 'Зачинено', cls: d === now ? 'now' : '' })) };
+  }
+  renderVals() {
+    const s = this.state, p = PARK, F = rivne.facts, gone = web.state === 'gone', ready = !!p && !gone && web.state !== 'loading' && web.state !== 'error';
+    const base = { loading: web.state === 'loading', error: web.state === 'error', retry: web.retry, ready, // A park that is not there gets the common page, its button leads to the home page, not drawn yet
+      back: gone ? web.to('web-map.html') : '#', backName: gone ? 'Перейти до мапи' : 'На головну', lost: gone ? 'Цей парк більше недоступний' : p ? '' : 'Сторінку не знайдено. Можливо, її видалено' };
+    if (!ready) return base;
+    document.title = `${p.name} — ${F.city} — Активні парки`;
+    const shut = web.state === 'closed', at = `${p.at[1].toFixed(5)}, ${p.at[0].toFixed(5)}`, say = (text, done) => () => { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {}); web.toast(done); };
+    // The cover is the same photo as in the list of the map
+    const [first, pos] = rivne.pics[p.id], files = ['group', 'trainer', 'listen'], photos = [first, ...files.filter((x) => x !== first)].map((x, i) => ({ img: `img/ap-${x}.jpg`, name: `Фото ${i + 1} з 3`, see: () => this.setState({ shot: i }) }));
+    const clock = web.TODAY + NOW, here = Object.keys(apEvents.list).map((k) => Object.assign({ k }, apEvents.list[k])).filter((e) => e.park === p.id).sort((a, b) => (a.day + a.from).localeCompare(b.day + b.from));
+    const events = web.state === 'empty' ? [] : here.filter((e) => !e.over && e.day + e.to > clock).slice(0, 5), club = (e) => web.to('web-club.html', e.clubHref.split('?')[1]);
+    const coaches = web.state === 'empty' ? [] : here.filter((e, i) => here.findIndex((x) => x.coach === e.coach) === i).map((e) => ({ name: e.coach, letter: e.coach[0], club: e.club, href: club(e) }));
+    const coach = web.coach && !s.mine, sent = coach && has('ap-attach'), win = s.win || '', close = () => this.setState({ win: '', focus: null });
+    // Sample fields: a press types the example of the hint
+    const area = (key, sample) => { const f = kit.field(this, key, { good: sample, ph: 'Наприклад: ' + sample[0].toLowerCase() + sample.slice(1) }); return Object.assign(f, { cls: f.cls + ' tall', count: `${f.v.length} / 500` }); };
+    const note = area('note', 'Майданчик перенесли на 100 м ближче до школи'), why = area('why', 'Проводжу тут тренування клубу щосуботи'), shot = photos[s.shot];
+    return Object.assign(base, {
+      p, facts: F, cover: { img: photos[0].img, pos }, photos, see: photos[0].see, tags: [F.type, shut && `Тимчасово закрита: ${F.shut}`].filter(Boolean),
+      shot: shot && { img: shot.img, n: `${s.shot + 1} / ${photos.length}`, prev: () => this.turn(-1), next: () => this.turn(1), close: () => document.querySelector('.show').close() },
+      aside: this.aside, way: web.route(p.at.slice().reverse().join()), copy: web.copy, away: s.km == null ? '' : web.dist(s.km) + ' від вас', onMap: web.to('web-map.html', [`at=${p.at}`, 'z=15', 'pick=' + p.id, web.coach ? 'who=' + web.who : ''].filter(Boolean).join('&')),
+      at, copyAt: say(at, 'Координати скопійовано'), other: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(at),
+      info: [['Місткість', F.room], ['Освітлення', F.light], ['Тип доступу', F.access], ['Вид майданчика', F.type], ['Форма власності', F.owner]].map(([name, v]) => ({ name, v })), hours: this.hours(shut),
+      mine: s.mine, coaches, nobody: !s.mine && !coaches.length, nobody2: !coaches.length, mayAsk: coach && !sent, sent,
+      events: events.map((e) => ({ title: e.title, when: web.when(e), club: e.club, href: web.to('web-event.html', e.k === 'nordic' ? '' : 'e=' + e.k) })), noEvents: !events.length, allEvents: web.to('web-events.html', 'place=' + p.id),
+
+      is: { [win]: true }, close, login: () => web.login('wrong'), how: () => this.setState({ win: 'how' }), copyName: say(`${p.name}, ${F.addr}`, 'Назву й адресу скопійовано'),
+      wrong: () => this.setState({ win: web.guest ? 'login' : 'wrong', what: -1, note: null, whyErr: '', noteErr: '', told: false }),
+      whys: WHYS.map((name, i) => ({ name, on: s.what === i, pick: () => this.setState({ what: i, whyErr: '', noteErr: '' }) })), whyErr: s.whyErr, note, noteErr: note.v ? '' : s.noteErr, told: s.told,
+      send: () => {
+        const none = !(s.what >= 0), bare = s.what === WHYS.length - 1 && !note.v, told = has('ap-told');
+        if (none || bare || told) { this.setState({ whyErr: none ? 'Оберіть, що не так' : '', noteErr: bare ? 'Опишіть, що саме не так' : '', told: !none && !bare }); return; }
+        put('ap-told', true); close(); web.toast('Дякуємо. Тренери парку перевірять інформацію');
+      },
+      ask: () => this.setState({ win: 'ask', why: null }), why, sendAsk: () => { put('ap-attach', true); close(); web.toast('Заявку надіслано. Ми повідомимо, коли менеджер її розгляне'); },
+      askRecall: () => this.setState({ win: 'recall' }), recall: () => { put('ap-attach', false); close(); web.toast('Заявку відкликано'); },
+      askOff: () => this.setState({ win: 'off' }), takeOff: () => { web.keep({ who: 'coach' }); this.setState({ win: '', mine: false }); web.toast('Ви відкріпилися від локації'); },
+    });
+  }
+}
+</script>
+<script src="rivne.js"></script>
+<script src="events.js"></script>
+<script src="kit.js"></script>
+<script src="web.js"></script>
+<script src="dc-lite.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

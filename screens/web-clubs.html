@@ -47,10 +47,6 @@
 .world .about .btn{margin-top:12px}
 .world .maplibregl-ctrl-group{margin:16px 0 0 16px;border-radius:14px;box-shadow:var(--float)}
 .world .maplibregl-ctrl-group button{width:40px;height:40px}
-.pin{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--lake);color:#fff;border:3px solid #fff;box-shadow:0 4px 10px rgba(15,28,34,0.22);font-size:15px;line-height:20px;font-weight:700;cursor:pointer}
-.pin.many{background:#fff;color:var(--lake);border-color:var(--lake)}
-.pin.on{background:var(--ink)}
-.pin:focus-visible{outline-offset:3px}
 @media (max-width:1180px){.clubs{gap:12px}.bar-top .ways{flex:1 1 100%;justify-content:space-between}.lists.two{gap:16px;grid-template-columns:232px minmax(0,1fr)}}
 @media (max-width:1023px){.kinds .picks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px calc(-1 * var(--side)) -4px;padding:4px var(--side)}.kinds .picks::-webkit-scrollbar{display:none}.kinds .chip{flex:none}.lists.two{grid-template-columns:minmax(0,1fr);gap:12px}.world{height:calc(100svh - var(--head) - 96px)}}
 @media (max-width:767px){.clubs{grid-template-columns:minmax(0,1fr)}.bar-top,.bar-top .ways{display:grid;grid-template-columns:minmax(0,1fr)}.bar-top .seg{display:grid;width:100%}.top .btn{width:100%}.world .over{left:64px;right:12px;top:12px}.world .about{left:12px;max-width:calc(100% - 24px);width:auto;right:12px}}
@@ -128,56 +124,37 @@ class Component extends DCLogic {
   // ── The map: map.js draws it, the clubs on it are buttons
   start() {
     this.asked = true;
-    const box = document.querySelector('[data-map]'), html = document.documentElement;
-    box.camera = () => ({
+    web.world(this, {
       bounds: UKRAINE, fitBoundsOptions: { padding: 24 }, maxBounds: [[12, 40], [50, 56]], minZoom: 3.5,
       locale: { 'Map.Title': 'Мапа клубів', 'Marker.Title': 'Клуб', 'NavigationControl.ZoomIn': 'Наблизити', 'NavigationControl.ZoomOut': 'Віддалити' },
-    });
-    box.addEventListener('map', (e) => {
-      this.world = e.detail;
-      this.world.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
-      this.world.on('moveend', () => this.draw());
+    }, (map) => {
+      this.world = map;
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+      map.on('moveend', () => this.draw());
       this.draw();
     });
-    const s = document.createElement('script');
-    s.src = 'map.js';
-    s.onload = () => {
-      const look = () => { if (!html.classList.contains('map-try') && !this.state.noMap) this.setState({ noMap: true }); };
-      new MutationObserver(look).observe(html, { attributes: true, attributeFilter: ['class'] });
-      look();
-    };
-    document.body.append(s);
   }
   // Clubs closer than a button to each other become one circle with their number
   draw() {
-    const map = this.world, here = (this.found || []).filter((c) => c.at), groups = [];
-    for (const c of here) {
-      const p = map.project(c.at), g = groups.find((x) => Math.hypot(x.p.x - p.x, x.p.y - p.y) < 48);
-      if (g) g.clubs.push(c); else groups.push({ p, clubs: [c] });
-    }
+    const map = this.world, here = (this.found || []).filter((c) => c.at), groups = web.groups(map, here);
     const bounds = map.getBounds(), far = !here.some((c) => bounds.contains(c.at));
     if (far !== !!this.state.far) this.setState({ far });
-    const key = groups.map((g) => g.clubs.map((c) => c.title).join()).join('|') + '#' + (this.state.sel || '');
+    const key = groups.map((g) => g.list.map((c) => c.title).join()).join('|') + '#' + (this.state.sel || '');
     if (key === this.key) return;
     this.key = key;
     const held = document.activeElement && document.activeElement.classList.contains('pin') ? document.activeElement.dataset.id : '';
     for (const m of this.pins || []) m.remove();
-    this.pins = groups.map(({ clubs }) => {
+    this.pins = groups.map(({ list: clubs, at }) => {
       const b = document.createElement('button'), many = clubs.length > 1, c = clubs[0];
-      const at = [0, 1].map((i) => clubs.reduce((s, x) => s + x.at[i], 0) / clubs.length);
       b.type = 'button';
       b.className = 'pin' + (many ? ' many' : c.title === this.state.sel ? ' on' : '');
       b.dataset.id = c.title;
       b.setAttribute('aria-label', many ? `Клубів поруч: ${clubs.length}` : c.title);
       if (many) b.textContent = clubs.length; else b.innerHTML = '<svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-users-three"/></svg>';
-      b.onclick = (e) => { e.stopPropagation(); if (many) this.closer(clubs); else { this.setState({ sel: c.title }); if (!map.getBounds().contains(c.at)) map.easeTo({ center: c.at, duration: kit.calm() ? 0 : 600 }); } };
+      b.onclick = (e) => { e.stopPropagation(); if (many) web.closer(map, clubs); else { this.setState({ sel: c.title }); if (!map.getBounds().contains(c.at)) map.easeTo({ center: c.at, duration: kit.calm() ? 0 : 600 }); } };
       return new maplibregl.Marker({ element: b }).setLngLat(at).addTo(map);
     });
     if (held) { const b = [...document.querySelectorAll('.pin')].find((x) => x.dataset.id === held); if (b) b.focus({ preventScroll: true }); }
-  }
-  closer(clubs) {
-    const x = clubs.map((c) => c.at[0]), y = clubs.map((c) => c.at[1]), box = [[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]], duration = kit.calm() ? 0 : 900;
-    this.world.fitBounds(box, { padding: 90, maxZoom: 16, duration });
   }
   toMe() {
     this.cat.locate(() => {
