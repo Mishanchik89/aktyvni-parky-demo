@@ -58,7 +58,7 @@
     <ul class="week"><sc-for list="{{ hours.week }}" as="d"><li class="{{ d.cls }}"><span>{{ d.name }}</span><span>{{ d.time }}</span></li></sc-for></ul></div>
 </div></aside>
 <section class="blocks">
-<div><a href="#" class="btn soft fit press" style="display: inline-flex"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-play-fill"/></svg>Відео для тренувань</a></div>
+<div><a href="{{ videos }}" class="btn soft fit press" style="display: inline-flex"><svg class="k-i" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><use href="#k-play-fill"/></svg>Відео для тренувань</a></div>
 <div><h2 class="h2">Тренери</h2><div class="card"><sc-if value="{{ mine }}"><div class="row"><img class="dot" src="img/ap-avatar.jpg" alt="" width="34" height="34"><span><a href="#" class="t">Миша Онищук</a></span><button type="button" class="act red" onClick="{{ askOff }}">Відкріпитися</button></div></sc-if>
 <sc-for list="{{ coaches }}" as="c"><div class="row"><span class="dot" aria-hidden="true">{{ c.letter }}</span><span><a href="#" class="t">{{ c.name }}</a><small><a href="{{ c.href }}">{{ c.club }}</a></small></span></div></sc-for>
 <sc-if value="{{ nobody }}"><div class="row"><span class="dot" aria-hidden="true">А</span><span class="t">Агенція масового спорту</span></div></sc-if></div><sc-if value="{{ nobody }}"><p class="sub" style="margin-top: 10px">У цьому парку поки немає закріплених тренерів</p></sc-if></div>
@@ -134,7 +134,7 @@ class Component extends DCLogic {
       at, copyAt: say(at, 'Координати скопійовано'), other: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(at),
       info: [['Місткість', F.room], ['Освітлення', F.light], ['Тип доступу', F.access], ['Вид майданчика', F.type], ['Форма власності', F.owner]].map(([name, v]) => ({ name, v })), hours: this.hours(shut),
       mine: s.mine, coaches, nobody: !s.mine && !coaches.length, nobody2: !coaches.length, mayAsk: coach && !sent, sent,
-      events: events.map((e) => ({ title: e.title, when: web.when(e), club: e.club, href: web.to('web-event.html', e.k === 'nordic' ? '' : 'e=' + e.k) })), noEvents: !events.length, allEvents: web.to('web-events.html', 'place=' + p.id),
+      events: events.map((e) => ({ title: e.title, when: web.when(e), club: e.club, href: web.to('web-event.html', e.k === 'nordic' ? '' : 'e=' + e.k) })), noEvents: !events.length, allEvents: web.to('web-events.html', 'place=' + p.id), videos: web.to('web-videos.html', 'park=' + p.id),
 
       is: { [win]: true }, close, login: () => web.login('wrong'), how: () => this.setState({ win: 'how' }), copyName: say(`${p.name}, ${F.addr}`, 'Назву й адресу скопійовано'),
       wrong: () => this.setState({ win: web.guest ? 'login' : 'wrong', what: -1, note: null, whyErr: '', noteErr: '', told: false }),

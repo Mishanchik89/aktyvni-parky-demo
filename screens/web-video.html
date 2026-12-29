@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Відео — Активні парки</title>
+<link rel="stylesheet" href="web.css">
+<style>
+/* What only the page of a video has; the rest is in web.css */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-top:16px;font-size:15px;line-height:20px;letter-spacing:0;color:var(--muted)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
+.cols{margin-top:4px}
+.cols>aside{position:static;gap:0}
+@media (min-width:1024px){.cols{grid-template-columns:minmax(0,66fr) minmax(0,34fr);grid-template-rows:auto 1fr;row-gap:28px}.cols>aside{grid-row:1/3}.cols>section{grid-row:2}}
+.watch h1{margin-top:20px;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.022em;overflow-wrap:anywhere;text-wrap:balance}
+.watch>.sub{margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.acts .btn{min-height:44px;border-radius:22px;font-variant-numeric:tabular-nums}
+.acts .btn.only{width:44px;padding:0}
+.acts .round{background:var(--lake-soft);color:var(--lake)}
+.acts .round:hover{background:#d3e5eb}
+.acts .menu{left:0;right:auto}
+
+/* The player: always dark, 16:9 */
+.player{position:relative;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#0b1418;color:#fff;isolation:isolate}
+.player :focus-visible{outline-color:#fff}
+.player>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.player:fullscreen{border-radius:0;aspect-ratio:auto}
+.player:fullscreen>img{object-fit:contain}
+.player .mid{position:absolute;inset:0;z-index:1;pointer-events:none;display:grid;place-items:center;align-content:center;gap:16px;padding:24px;text-align:center}
+.player .mid :is(a,button){pointer-events:auto}
+.player .veil{position:absolute;inset:0;background:rgba(8,24,30,0.28)}
+.player .veil.dark{background:rgba(8,24,30,0.72)}
+.player .big{width:80px;height:80px;border-radius:40px;display:grid;place-items:center;background:#fff;color:var(--lake);box-shadow:var(--float)}
+.player .big:hover{background:var(--lake-soft)}
+.player .big .k-i{margin-left:4px}
+.player .btn.light{width:auto;background:#fff}
+.player .btn.light:hover{background:var(--lake-soft)}
+.player p{max-width:460px}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 8px;background:linear-gradient(rgba(8,24,30,0),rgba(8,24,30,0.78));transition:opacity 200ms ease}
+.idle:not(:focus-within) .bar{opacity:0}
+.idle{cursor:none}
+.bar>div{display:flex;align-items:center;gap:4px}
+.bar .round:hover{background:rgba(255,255,255,0.16)}
+.bar .time{margin:0 auto 0 8px;white-space:nowrap;font-size:15px;line-height:20px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.bar input{-webkit-appearance:none;appearance:none;display:block;height:24px;margin:0;border-radius:12px;background:none;cursor:pointer;touch-action:none;--t:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,0.36) var(--p))}
+.bar input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--t)}
+.bar input::-moz-range-track{height:4px;border-radius:2px;background:var(--t)}
+.bar input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:8px;background:#fff}
+.bar input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:8px;background:#fff}
+.bar .seek{width:100%}
+.bar .vol{width:88px;margin-right:8px}
+.hd{display:flex;padding:3px;margin-right:4px;border-radius:17px;background:rgba(255,255,255,0.2)}
+.hd button{position:relative;min-width:36px;height:28px;padding:0 8px;border-radius:14px;font-size:13px;line-height:18px;font-weight:600;letter-spacing:0.006em;text-align:center}
+.hd button::after{content:"";position:absolute;inset:-8px 0}
+.hd [aria-checked=true]{background:#fff;color:var(--ink)}
+.spin{width:44px;height:44px;border-radius:22px;border:4px solid rgba(255,255,255,0.28);border-top-color:#fff;animation:spin 900ms linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.next{display:grid;grid-template-columns:160px minmax(0,1fr);gap:4px 16px;align-items:center;max-width:460px;text-align:left}
+.next .pic{grid-row:1/4}
+.next b{font-size:20px;line-height:25px;letter-spacing:-0.015em}
+.next .btn{justify-self:start;margin-top:8px}
+
+/* «Схожі відео»: a list on the right, a strip on a narrow screen */
+.more{display:grid;gap:4px;margin:10px 0 0 -8px}
+.more a{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:center;padding:8px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600}
+.more a>span:last-child{min-width:0;overflow-wrap:anywhere}
+.more a:hover{background:var(--fill)}
+.more a[aria-current]{background:var(--surface)}
+.more small{display:block;margin-top:2px;font-size:13px;line-height:18px;font-weight:400;letter-spacing:0.006em;color:var(--muted)}
+.pic{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--fill)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic i{position:absolute;right:6px;bottom:6px;padding:1px 6px;border-radius:6px;background:rgba(15,28,34,0.76);color:#fff;font-size:13px;line-height:16px;font-weight:600;font-style:normal;letter-spacing:0;font-variant-numeric:tabular-nums}
+.moves{padding:20px 24px}
+.moves p+p{margin-top:16px}
+@media (max-width:1023px){
+.watch{grid-column:1}
+.cols{row-gap:24px}
+.more{display:flex;gap:12px;margin:10px calc(-1 * var(--side)) 0;padding:0 var(--side);overflow-x:auto;scroll-padding:0 var(--side);scroll-snap-type:x proximity;scrollbar-width:none}
+.more::-webkit-scrollbar{display:none}
+.more a{flex:none;width:216px;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;scroll-snap-align:start;background:var(--surface)}
+.more a[aria-current]{box-shadow:inset 0 0 0 2px var(--lake)}
+.more a>span:last-child{padding:0 6px 6px}
+}
+@media (max-width:767px){
+.crumbs{margin-top:4px}
+.player{margin:0 calc(-1 * var(--side));border-radius:0}
+.player .big{width:64px;height:64px}
+.player .mid{gap:12px;padding:16px;font-size:15px;line-height:20px}
+.player .mid .btn{min-height:44px}
+.bar{padding:24px 8px 2px}
+.bar .seek{margin:0 8px;width:calc(100% - 16px)}
+.bar .vol{display:none}
+.watch h1{font-size:22px;line-height:28px;letter-spacing:-0.018em;margin-top:16px}
+.next{grid-template-columns:112px minmax(0,1fr);column-gap:12px}
+.player .end{padding:8px 16px 68px}
+.next b{font-size:17px;line-height:22px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.player .next .btn{min-height:40px;margin-top:4px}
+.moves{padding:16px 20px}
+}
+@media (max-width:359px){.player .big{width:56px;height:56px;margin-bottom:28px}.bar>div{gap:0}.bar .time{margin-left:2px}.acts{gap:6px}.acts .btn:not(.only){padding:0 12px}.next{grid-template-columns:minmax(0,1fr)}.next .pic{display:none}.next b{-webkit-line-clamp:1}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+</style>
+</head>
+<body data-section="video">
+<main id="dc-root"></main>
+<template id="dc-tpl">
+<div class="wrap">
+<nav class="crumbs" aria-label="Шлях"><sc-for list="{{ path }}" as="p"><sc-if value="{{ p.more }}"><span aria-hidden="true">›</span></sc-if><a href="{{ p.href }}">{{ p.name }}</a></sc-for></nav>
+<sc-if value="{{ lost }}"><div class="wrong"><h1 class="h2">Це відео більше недоступне</h1><a href="{{ back.href }}" class="btn main press">{{ back.name }}</a></div></sc-if>
+<sc-if value="{{ loading }}"><div class="cols" role="status" aria-label="Завантаження"><div class="watch"><div class="player"><div class="mid"><div class="spin"></div></div></div><div class="bone" style="height: 34px; max-width: 420px; margin-top: 20px; border-radius: 12px"></div><div class="bone line" style="width: 220px; margin-top: 12px"></div></div><aside><div class="bone line" style="width: 130px; margin: 4px 0 18px"></div><div class="bone" style="height: 90px"></div><div class="bone" style="height: 90px; margin-top: 12px"></div></aside></div></sc-if>
+<sc-if value="{{ ready }}"><div class="cols">
+<div class="watch">
+<div class="{{ frame }}" role="region" aria-label="Відеоролик" onPointermove="{{ awake }}" onPointerleave="{{ asleep }}">
+<sc-if value="{{ broken }}"><div class="mid" role="alert"><p>{{ broken }}</p><sc-if value="{{ offline }}"><button type="button" class="btn light press" onClick="{{ retry }}">Спробувати ще раз</button></sc-if></div></sc-if>
+<sc-if value="{{ fine }}"><img src="{{ v.img }}" alt="" onClick="{{ toggle }}">
+<sc-if value="{{ fresh }}"><div class="veil" aria-hidden="true" onClick="{{ toggle }}"></div></sc-if>
+<sc-if value="{{ after }}"><div class="veil dark" aria-hidden="true"></div><div class="mid end"><div class="next"><span class="pic"><img src="{{ after.img }}" alt=""><sc-if value="{{ after.len }}"><i>{{ after.len }}</i></sc-if></span><span>Наступне відео</span><b>{{ after.title }}</b><a href="{{ after.go }}" id="next" class="btn light fit press">Дивитися</a></div></div></sc-if>
+<sc-if value="{{ fresh }}"><div class="mid"><button type="button" id="big" class="big press" aria-label="Відтворити" onClick="{{ start }}"><svg class="k-i" viewBox="0 0 256 256" width="32" height="32" aria-hidden="true"><use href="#k-play-fill"/></svg></button></div></sc-if>
+<div class="bar"><input type="range" class="seek" min="0" max="{{ end }}" step="1" value="{{ t }}" style="{{ done }}" aria-label="Час відтворення" aria-valuetext="{{ clock }}" onInput="{{ seek }}">
+<div><button type="button" id="play" class="round" aria-label="{{ playName }}" onClick="{{ toggle }}"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="{{ playIcon }}"/></svg></button><span class="time">{{ clock }}</span>
+<button type="button" class="round" aria-label="{{ muteName }}" onClick="{{ mute }}"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="{{ muteIcon }}"/></svg></button><input type="range" class="vol" min="0" max="100" step="5" value="{{ vol }}" style="{{ loud }}" aria-label="Гучність" onInput="{{ volume }}">
+<div class="hd" role="radiogroup" aria-label="Якість"><button type="button" role="radio" aria-checked="{{ sd }}" onClick="{{ toSd }}">SD</button><button type="button" role="radio" aria-checked="{{ hd }}" onClick="{{ toHd }}">HD</button></div>
+<button type="button" class="round" aria-label="{{ fullName }}" onClick="{{ full }}"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="{{ fullIcon }}"/></svg></button></div></div></sc-if>
+</div>
+<h1>{{ v.title }}</h1><p class="sub">{{ facts }}</p>
+<div class="acts"><button type="button" class="{{ like.cls }}" aria-label="Подобається" aria-pressed="{{ like.on }}" onClick="{{ like.flip }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="{{ like.icon }}"/></svg><sc-if value="{{ like.n }}">{{ like.n }}</sc-if></button>
+<button type="button" class="btn soft fit press" onClick="{{ copy }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-link"/></svg>Копіювати посилання</button>
+<div class="pop"><button type="button" class="round" data-pop aria-expanded="false" aria-label="Інші дії"><svg class="k-i" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true"><use href="#k-dots"/></svg></button><div class="menu" hidden><a href="#">Повідомити про проблему</a></div></div></div>
+</div>
+<aside><h2 class="h2">Схожі відео</h2><sc-if value="{{ alone }}"><p class="sub" style="margin-top: 8px">Інших відео в цьому розділі поки немає</p></sc-if><sc-if value="{{ list }}"><div class="more"><sc-for list="{{ list }}" as="x"><a href="{{ x.href }}" aria-current="{{ x.now }}" class="press"><span class="pic"><img src="{{ x.img }}" alt=""><sc-if value="{{ x.len }}"><i>{{ x.len }}</i></sc-if></span><span>{{ x.title }}<sc-if value="{{ x.level }}"><small>{{ x.level }}</small></sc-if></span></a></sc-for></div></sc-if></aside>
+<sc-if value="{{ moves }}"><section class="blocks"><div><h2 class="h2">Рухові активності</h2><div class="card moves"><sc-for list="{{ moves }}" as="m"><p class="read"><b>{{ m.name }}</b><br><sc-for list="{{ m.rows }}" as="r">{{ r }}<br></sc-for></p></sc-for></div></div></section></sc-if>
+</div></sc-if>
+</div>
+<dialog class="win" aria-labelledby="win-t"><div><sc-if value="{{ is.login }}"><h2 id="win-t" tabindex="-1">Щоб продовжити, увійдіть або зареєструйтеся</h2><div class="btns"><button type="button" class="btn main press" onClick="{{ login }}">Увійти</button><a href="#" class="btn soft press">Зареєструватися</a><button type="button" class="btn press" onClick="{{ close }}">Скасувати</button></div></sc-if>
+<button type="button" class="round x" aria-label="Закрити" onClick="{{ close }}"><svg class="k-i" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><use href="#k-x"/></svg></button></div></dialog>
+</template>
+<script type="text/x-dc" id="dc-logic">
+// ?v=0-0-1 — the video; s, park, gear — how the person came, the list follows them. There is no video in the demo: the player runs its clock.
+// ?moves shows «Рухові активності» with the empty template of the TZ: the live videos have no text yet
+const V = apVideos, v = V.shelf.find((x) => x.id === (kit.param('v') || '0-0-0')), SUB = kit.param('s'), PARK = kit.param('park'), GEAR = PARK && kit.param('gear') !== 'off', LIKE = 'ap-web-like-' + (v && v.id);
+const LIST = v ? V.shelf.filter((x) => (v.set ? x.set === v.set : x.r === v.r && x.l === v.l && (!SUB || x.sub === SUB) && (!GEAR || x.gear))) : [], END = v && v.sec || 180;
+const FROM = [SUB && 's=' + SUB, PARK && 'park=' + PARK, PARK && !GEAR && 'gear=off', kit.param('qr') && 'qr=' + kit.param('qr')].filter(Boolean), open = (x, more) => web.to('web-video.html', ['v=' + x.id, ...FROM, more].filter(Boolean).join('&'));
+const PLAY = kit.param('play') != null; // «Дивитися» on the card «Наступне відео» starts it at once
+const time = (s) => `${Math.floor(s / 60)}:${V.two(s % 60)}`;
+class Component extends DCLogic {
+  constructor() {
+    super();
+    // The quality is chosen by the width of the screen until the person chooses it
+    this.state = { t: 0, on: PLAY, begun: PLAY, vol: 100, mute: false, hd: innerWidth * devicePixelRatio >= 1000 };
+    if (web.act === 'like' && !web.guest) kit.save(LIKE, true);
+  }
+  componentDidMount() {
+    web.win(this);
+    web.app('L3Player');
+    if (PLAY) { web.keep({ play: null }); this.awake(); }
+    setInterval(() => { if (this.state.on) this.to(this.state.t + 1); }, 1000);
+    document.addEventListener('fullscreenchange', () => this.setState({ full: !!document.fullscreenElement }));
+    // The keys of the player work on the whole page: space, the arrows, F
+    document.addEventListener('keydown', (e) => {
+      const at = e.target;
+      if (e.ctrlKey || e.metaKey || e.altKey || !document.querySelector('.bar') || document.querySelector('.win').open || at.closest('.head,.menu,.more') || at.classList.contains('vol')) return;
+      const by = { ArrowLeft: -5, ArrowRight: 5 }[e.key];
+      if (by && !at.closest('.hd')) { e.preventDefault(); this.awake(); this.to(this.state.t + by); }
+      if (e.key === ' ' && !at.closest('button,a')) { e.preventDefault(); this.toggle(); }
+      if (e.code === 'KeyF') this.full();
+    });
+    const now = document.querySelector('.more [aria-current]');
+    if (now) now.parentNode.scrollLeft = now.offsetLeft - now.parentNode.offsetLeft - 16;
+  }
+  componentDidUpdate(props, was) {
+    web.win(this);
+    const s = this.state, back = document.activeElement === document.body || !document.activeElement; // the pressed button is gone
+    if (back && s.begun && !was.begun) document.getElementById('play').focus({ preventScroll: true });
+    if (back && s.over && !was.over) { const n = document.getElementById('next'); if (n) n.focus({ preventScroll: true }); }
+  }
+  // At the end the next video is offered, it does not start by itself
+  to(t) {
+    t = Math.max(0, Math.min(END, t));
+    this.setState({ t, begun: true, over: t === END, on: this.state.on && t < END });
+  }
+  toggle() { const s = this.state; this.awake(); if (s.over) this.setState({ t: 0, on: true, over: false }); else this.setState({ on: !s.on, begun: true }); }
+  full() { const el = document.querySelector('.player'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
+  // The buttons go when the video plays and the mouse rests
+  awake() {
+    clearTimeout(this.rest);
+    if (this.state.still) this.setState({ still: false });
+    this.rest = setTimeout(() => this.setState({ still: true }), 2500);
+  }
+  renderVals() {
+    const s = this.state, gone = !v || web.state === 'gone', loading = !gone && web.state === 'loading', x = v || V.shelf[0], name = x.set ? V.SETS[x.set] : V.RUBRICS[x.r];
+    const home = web.to('web-videos.html', FROM.filter((q) => !q.startsWith('s=')).join('&')), rubric = x.set ? open(V.shelf.find((y) => y.set === x.set)) : web.to('web-videos.html', ['r=' + x.r, ...FROM].join('&'));
+    const path = [{ name: 'Відео', href: home }, { name, href: rubric, more: true }];
+    if (!x.set && !gone) path.push({ name: V.LEVELS[x.l], href: open(LIST[0] || x), more: true });
+    const base = { path: v ? path : path.slice(0, 1), lost: gone, loading, ready: !gone && !loading, is: { [s.win || '']: true }, close: () => this.setState({ win: '' }), login: () => web.login('like'),
+      back: v && !v.set ? { name: 'Відео › ' + name, href: rubric } : { name: 'Відеотренування', href: home } };
+    if (!base.ready) return base;
+    document.title = `${v.title} — Активні парки`;
+    const offline = web.state === 'offline', broken = offline ? 'Не вдалося завантажити відео: немає з’єднання з інтернетом. Перевірте з’єднання й спробуйте ще раз' : web.state === 'error' ? `Це відео тимчасово недоступне. Перегляньте інші відео рубрики «${name}»` : '';
+    const liked = !web.guest && !!kit.load(LIKE), quiet = s.mute || !s.vol, i = LIST.indexOf(v), after = s.over && LIST.length > 1 && LIST[(i + 1) % LIST.length];
+    return Object.assign(base, {
+      v, broken, offline, fine: !broken, retry: web.retry, frame: 'player' + (s.on && s.still ? ' idle' : ''), awake: () => this.awake(), asleep: () => { if (s.on) this.setState({ still: true }); },
+      fresh: !s.begun, after: after && Object.assign({ go: open(after, 'play=1') }, after), start: (e) => { e.stopPropagation(); this.toggle(); }, toggle: () => this.toggle(),
+      t: s.t, end: END, clock: time(s.t) + (v.len ? ' / ' + v.len : ''), done: `--p:${(s.t / END * 100).toFixed(1)}%`, seek: (e) => this.to(+e.target.value),
+      playName: s.on ? 'Пауза' : 'Відтворити', playIcon: s.on ? '#k-pause-fill' : '#k-play-fill',
+      muteName: quiet ? 'Увімкнути звук' : 'Вимкнути звук', muteIcon: quiet ? '#k-mute' : '#k-sound', mute: () => this.setState(quiet ? { mute: false, vol: s.vol || 50 } : { mute: true }), vol: quiet ? 0 : s.vol, loud: `--p:${quiet ? 0 : s.vol}%`, volume: (e) => this.setState({ vol: +e.target.value, mute: false }),
+      sd: !s.hd, hd: s.hd, toSd: () => this.setState({ hd: false }), toHd: () => this.setState({ hd: true }),
+      full: () => this.full(), fullName: s.full ? 'Вийти з повноекранного режиму' : 'На весь екран', fullIcon: s.full ? '#k-corners-in' : '#k-corners-out',
+      facts: [name, V.SUBS[v.sub], V.LEVELS[v.l], v.len].filter(Boolean).join(' · '), copy: web.copy,
+      like: { on: liked, n: liked ? '1' : '', icon: liked ? '#k-heart-fill' : '#k-heart', cls: 'btn soft fit press' + (liked ? '' : ' only'), flip: () => { if (web.guest) { this.setState({ win: 'login' }); return; } kit.save(LIKE, liked ? null : true); this.forceUpdate(); } },
+      alone: LIST.length < 2, list: LIST.length > 1 && LIST.map((y) => ({ title: y.title, len: y.len, img: y.img, level: V.LEVELS[y.l], href: open(y), now: y === v || undefined })),
+      moves: kit.param('moves') != null && [1, 2, 3].map((n) => ({ name: `Вправа ${n}. Назва: …`, rows: ['Тренажер або інвентар: …', 'М’язи чи навичка: …', 'Вихідне положення: …', 'Техніка (кроками): …', 'Повторення й підходи: …', 'Типові помилки: …', 'Безпека: …', 'Початок у відео (хв:с): …'] })),
+    });
+  }
+}
+</script>
+<script src="videos.js"></script>
+<script src="kit.js"></script>
+<script src="web.js"></script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
